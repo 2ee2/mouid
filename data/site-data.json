@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 2,
-    "updatedAt": "2026-12-14T20:07:39.511Z",
+    "updatedAt": "2026-12-14T20:08:30.716Z",
     "auth": {
       "githubOnlyLogin": false,
       "passwordSalt": "royal-physics-2027",
@@ -38,6 +38,19 @@
   },
   "posts": [
     {
+      "id": "post-1797278910712",
+      "title": "df",
+      "category": "announcement",
+      "chapter": "sdf",
+      "date": "2026-12-14",
+      "summary": "sdf",
+      "imageUrl": "sdf",
+      "ctaLabel": "",
+      "ctaUrl": "",
+      "published": true,
+      "pinned": false
+    },
+    {
       "id": "post-welcome-2027",
       "title": "انطلاق منهج فيزياء السادس العلمي لدفعة 2026 - 2027",
       "category": "announcement",
@@ -66,7 +79,7 @@
   ],
   "hero": {
     "liveTag": "شروحات وتحديثات المنهج الوزاري لدفعة 2026 - 2027",
-    "titleLine1": "الفيزيا كما لم",
+    "titleLine1": "الفيزياء كما لم",
     "titleLine2": "ترَها من قبل مع",
     "titleHighlight": "الأستاذ مؤيد سليم",
     "lead": "الفيزياء تجربة عقلية ممتعة قائمة على الفهم والمشاهدة، وليست مادة جامدة للحفظ. هنا نصنع أوائل العراق ونكسر حاجز الخوف من الامتحان الوزاري.",
