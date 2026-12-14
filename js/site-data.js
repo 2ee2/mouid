@@ -1,7 +1,7 @@
 window.__DEFAULT_SITE_DATA__ = {
   "meta": {
     "version": 4,
-    "updatedAt": "2026-12-14T20:13:41.774Z",
+    "updatedAt": "2026-12-14T20:13:46.583Z",
     "auth": {
       "githubOnlyLogin": false,
       "passwordSalt": "royal-physics-2027",
@@ -28,7 +28,7 @@ window.__DEFAULT_SITE_DATA__ = {
     "enabled": true,
     "badge": "تبليغ هام",
     "text": "انطلاق التسجيل والتحديثات الرسمية لمنهج فيزياء السادس العلمي — دفعة 2026 - 2027",
-    "linkText": "التفاصيل عبر التليكراssم",
+    "linkText": "التفاصيل عبر التليكرام",
     "linkUrl": "https://t.me/Muaid92"
   },
   "updatesSection": {
