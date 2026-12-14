@@ -5,6 +5,7 @@
   const GH_SESSION_KEY = "royal_physics_gh_session_v1";
   const GH_CFG_KEY = "royal_physics_gh_cfg_v1";
   const ADMIN_DRAFT_KEY = "royal_physics_admin_draft_v1";
+  const PUBLISHED_CACHE_KEY = "royal_physics_published_cache_v1";
 
   if (sessionStorage.getItem(ADMIN_SESSION_KEY) !== "1" || !window.__RP_SITE__) {
     return;
@@ -144,6 +145,16 @@
     s = s.replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/^\/+|\/+$/g, "");
     const parts = s.split("/").filter(Boolean);
     return parts.length >= 2 ? parts[0] + "/" + parts[1] : s;
+  }
+
+  function parseArabicInt(str, fallback) {
+    const normalized = String(str || "")
+      .replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); })
+      .replace(/[۰-۹]/g, function (d) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); })
+      .replace(/[^\d]/g, "");
+    if (!normalized) return fallback || 0;
+    const n = parseInt(normalized, 10);
+    return isNaN(n) ? (fallback || 0) : n;
   }
 
   function getData() {
@@ -303,17 +314,74 @@
 
       for (const k of Object.keys(stagedImages)) delete stagedImages[k];
       localStorage.removeItem(ADMIN_DRAFT_KEY);
-      updateDockStatus("is-synced", "✓ تم الحفظ والنشر للجميع (" + new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) + ")");
-      if (manualClick) showToast("تم حفظ التعديلات ونشرها على الموقع لجميع الزوار!", "ok");
+      try {
+        localStorage.setItem(PUBLISHED_CACHE_KEY, JSON.stringify({
+          version: clean.meta.version,
+          data: clean,
+          ts: Date.now()
+        }));
+      } catch (_) {}
+
+      const isPagesOrigin = window.location.protocol !== "file:";
+      updateDockStatus(
+        "is-synced",
+        isPagesOrigin
+          ? "✓ تم الرفع لـ GitHub — جاري تحديث الموقع (30-60 ثانية)"
+          : "✓ تم الحفظ والنشر للجميع (" + new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) + ")"
+      );
+      if (manualClick) {
+        showToast(
+          isPagesOrigin
+            ? "تم الرفع إلى GitHub! جاري بناء التحديث ليظهر لجميع الزوار (يستغرق عادة 30-60 ثانية)."
+            : "تم حفظ التعديلات ونشرها على المستودع!",
+          "ok"
+        );
+      }
+      monitorLiveDeployment(gh, clean.meta.version);
     } catch (err) {
-      updateDockStatus("is-local", "⚠ تعذر النشر التلقائي — اضغط للمحاولة");
-      if (manualClick) showToast("خطأ في النشر: " + (err.message || "تحقق من رمز GitHub"), "err");
+      updateDockStatus("is-local", "⚠ تعذر النشر — اضغط للمحاولة");
+      showToast("خطأ في النشر: " + (err.message || "تحقق من رمز GitHub أو الصلاحيات"), "err");
     } finally {
       isPublishing = false;
       if (queuedPublish) {
         publishNow(false);
       }
     }
+  }
+
+  let deployPollTimer = null;
+  function monitorLiveDeployment(gh, expectedVersion) {
+    clearInterval(deployPollTimer);
+    if (window.location.protocol === "file:") return;
+
+    ghRequest("/repos/" + gh.repo + "?_ts=" + Date.now(), gh.token)
+      .then(function (repoInfo) {
+        if (repoInfo && repoInfo.private && !repoInfo.has_pages) {
+          showToast("تنبيه: المستودع خاص (Private) و GitHub Pages غير مفعّل عليه في الحساب المجاني — حوّل المستودع إلى Public لكي يظهر التعديل للزوار.", "err");
+        }
+      })
+      .catch(function () {});
+
+    let checks = 0;
+    deployPollTimer = setInterval(function () {
+      checks++;
+      if (checks > 24 || isPublishing) {
+        clearInterval(deployPollTimer);
+        return;
+      }
+      fetch("data/site-data.json?v=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (live) {
+          const liveVer = (live && live.meta && parseInt(live.meta.version, 10)) || 0;
+          if (liveVer >= expectedVersion) {
+            clearInterval(deployPollTimer);
+            try { localStorage.removeItem(PUBLISHED_CACHE_KEY); } catch (_) {}
+            updateDockStatus("is-synced", "✓ تم النشر والتحديث للجميع (" + new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) + ")");
+            showToast("تم تطبيق التحديث على الموقع العام بنجاح لجميع الزوار!", "ok");
+          }
+        })
+        .catch(function () {});
+    }, 5000);
   }
 
   function saveDraftAndScheduleSync(immediateGitHub) {
@@ -502,8 +570,7 @@
       if (strongEl) {
         strongEl.textContent = String(st.count != null ? st.count : 0);
         bindEditable(strongEl, () => String(st.count || 0), (v) => {
-          const parsed = parseInt(String(v).replace(/[^\d]/g, ""), 10);
-          st.count = isNaN(parsed) ? 0 : parsed;
+          st.count = parseArabicInt(v, 0);
           strongEl.setAttribute("data-count", String(st.count));
         });
       }
@@ -801,7 +868,7 @@
       const pctSpan = row.querySelector(".rating-bar-pct");
       const fill = row.querySelector(".rating-bar-fill");
       bindEditable(pctSpan, () => String(barObj.pct), (v) => {
-        const num = Math.max(0, Math.min(100, parseInt(String(v).replace(/[^\d]/g, ""), 10) || 0));
+        const num = Math.max(0, Math.min(100, parseArabicInt(v, 0)));
         barObj.pct = num;
         if (fill) {
           fill.setAttribute("data-pct", String(num));

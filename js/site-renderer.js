@@ -1,6 +1,7 @@
 (function () {
   const ADMIN_SESSION_KEY = "rp_admin_active";
   const ADMIN_DRAFT_KEY = "royal_physics_admin_draft_v1";
+  const PUBLISHED_CACHE_KEY = "royal_physics_published_cache_v1";
 
   const CATEGORY_META = {
     announcement: { label: "تبليغ وإعلان", icon: "fas fa-bullhorn", cls: "cat-announcement" },
@@ -658,12 +659,32 @@
     document.body.appendChild(script);
   }
 
+  function getPublishedCache() {
+    try {
+      const raw = localStorage.getItem(PUBLISHED_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.data || !parsed.ts) return null;
+      if (Date.now() - parsed.ts > 10 * 60 * 1000) {
+        localStorage.removeItem(PUBLISHED_CACHE_KEY);
+        return null;
+      }
+      return parsed;
+    } catch (_) {
+      return null;
+    }
+  }
+
   setupPostFilters();
 
   const adminMode = isAdminSession();
   const initialDraft = adminMode ? getAdminDraft() : null;
+  const pubCache = !initialDraft ? getPublishedCache() : null;
+
   if (initialDraft) {
     applySiteData(initialDraft);
+  } else if (pubCache) {
+    applySiteData(pubCache.data);
   } else if (window.__DEFAULT_SITE_DATA__) {
     applySiteData(window.__DEFAULT_SITE_DATA__);
   }
@@ -680,6 +701,14 @@
         return res.json();
       })
       .then(function (remoteData) {
+        const remoteVer = (remoteData && remoteData.meta && parseInt(remoteData.meta.version, 10)) || 0;
+        const freshCache = getPublishedCache();
+        if (freshCache && remoteVer < (parseInt(freshCache.version, 10) || 0)) {
+          return;
+        }
+        if (freshCache) {
+          localStorage.removeItem(PUBLISHED_CACHE_KEY);
+        }
         if (!adminMode || !getAdminDraft()) {
           applySiteData(remoteData);
           if (window.__RP_INLINE_EDITOR__ && typeof window.__RP_INLINE_EDITOR__.syncFromData === "function") {
