@@ -1,7 +1,7 @@
 window.__DEFAULT_SITE_DATA__ = {
   "meta": {
     "version": 3,
-    "updatedAt": "2026-12-14T20:11:21.076Z",
+    "updatedAt": "2026-12-14T20:11:24.895Z",
     "auth": {
       "githubOnlyLogin": false,
       "passwordSalt": "royal-physics-2027",
