@@ -1,7 +1,7 @@
 window.__DEFAULT_SITE_DATA__ = {
   "meta": {
-    "version": 4,
-    "updatedAt": "2026-12-14T20:14:30.029Z",
+    "version": 5,
+    "updatedAt": "2026-12-14T20:15:08.648Z",
     "auth": {
       "githubOnlyLogin": false,
       "passwordSalt": "royal-physics-2027",
@@ -37,19 +37,6 @@ window.__DEFAULT_SITE_DATA__ = {
     "subtitle": "آخر التبليغات الوزارية، المحاضرات الجديدة، الملازم الحصرية، وجداول الامتحانات لطلبة السادس العلمي"
   },
   "posts": [
-    {
-      "id": "post-1797278910712",
-      "title": "df",
-      "category": "announcement",
-      "chapter": "sdf",
-      "date": "2026-12-14",
-      "summary": "sdf",
-      "imageUrl": "sdf",
-      "ctaLabel": "",
-      "ctaUrl": "",
-      "published": true,
-      "pinned": false
-    },
     {
       "id": "post-welcome-2027",
       "title": "انطلاق منهج فيزياء السادس العلمي لدفعة 2026 - 2027",
