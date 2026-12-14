@@ -205,6 +205,7 @@
     if (o.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
     const res = await fetch("https://api.github.com" + path, {
       method: o.method || "GET",
+      cache: "no-store",
       headers: headers,
       body: o.body ? JSON.stringify(o.body) : undefined
     });
@@ -243,47 +244,62 @@
       const jsonText = JSON.stringify(clean, null, 2) + "\n";
       const jsText = "window.__DEFAULT_SITE_DATA__ = " + jsonText.trimEnd() + ";\n";
 
-      const refObj = await ghRequest("/repos/" + gh.repo + "/git/ref/heads/" + encodeURIComponent(gh.branch || "main"), gh.token);
-      const latestCommitSha = refObj.object.sha;
-      const commitObj = await ghRequest("/repos/" + gh.repo + "/git/commits/" + latestCommitSha, gh.token);
-      const baseTreeSha = commitObj.tree.sha;
-
-      const treeEntries = [
-        { path: "data/site-data.json", mode: "100644", type: "blob", content: jsonText },
-        { path: "js/site-data.js", mode: "100644", type: "blob", content: jsText }
-      ];
-
       const usedPaths = new Set();
       (clean.posts || []).forEach(function (p) { if (p && p.imageUrl) usedPaths.add(p.imageUrl.trim()); });
       if (clean.hero && clean.hero.teacherImage) usedPaths.add(clean.hero.teacherImage.trim());
 
+      const uploadedImageEntries = [];
       for (const imgPath of Object.keys(stagedImages)) {
         if (!usedPaths.has(imgPath)) continue;
         const blob = await ghRequest("/repos/" + gh.repo + "/git/blobs", gh.token, {
           method: "POST",
           body: { content: stagedImages[imgPath].base64, encoding: "base64" }
         });
-        treeEntries.push({ path: imgPath, mode: "100644", type: "blob", sha: blob.sha });
+        uploadedImageEntries.push({ path: imgPath, mode: "100644", type: "blob", sha: blob.sha });
       }
 
-      const newTree = await ghRequest("/repos/" + gh.repo + "/git/trees", gh.token, {
-        method: "POST",
-        body: { base_tree: baseTreeSha, tree: treeEntries }
-      });
+      const treeEntries = [
+        { path: "data/site-data.json", mode: "100644", type: "blob", content: jsonText },
+        { path: "js/site-data.js", mode: "100644", type: "blob", content: jsText }
+      ].concat(uploadedImageEntries);
 
-      const newCommit = await ghRequest("/repos/" + gh.repo + "/git/commits", gh.token, {
-        method: "POST",
-        body: {
-          message: "Live edit via Admin Mode (" + clean.meta.updatedAt.slice(0, 16) + ")",
-          tree: newTree.sha,
-          parents: [latestCommitSha]
+      const getRefPath = "/repos/" + gh.repo + "/git/ref/heads/" + encodeURIComponent(gh.branch || "main");
+      const patchRefPath = "/repos/" + gh.repo + "/git/refs/heads/" + encodeURIComponent(gh.branch || "main");
+      let committed = false;
+      for (let attempt = 0; attempt < 3 && !committed; attempt++) {
+        const refRaw = await ghRequest(getRefPath + "?_ts=" + Date.now(), gh.token);
+        const refObj = Array.isArray(refRaw)
+          ? (refRaw.find(function (r) { return r.ref === "refs/heads/" + (gh.branch || "main"); }) || refRaw[0])
+          : refRaw;
+        const latestCommitSha = refObj.object.sha;
+        const commitObj = await ghRequest("/repos/" + gh.repo + "/git/commits/" + latestCommitSha, gh.token);
+        const baseTreeSha = commitObj.tree.sha;
+
+        const newTree = await ghRequest("/repos/" + gh.repo + "/git/trees", gh.token, {
+          method: "POST",
+          body: { base_tree: baseTreeSha, tree: treeEntries }
+        });
+
+        const newCommit = await ghRequest("/repos/" + gh.repo + "/git/commits", gh.token, {
+          method: "POST",
+          body: {
+            message: "Live edit via Admin Mode (" + clean.meta.updatedAt.slice(0, 16) + ")",
+            tree: newTree.sha,
+            parents: [latestCommitSha]
+          }
+        });
+
+        try {
+          await ghRequest(patchRefPath, gh.token, {
+            method: "PATCH",
+            body: { sha: newCommit.sha }
+          });
+          committed = true;
+        } catch (patchErr) {
+          const isFastForwardErr = patchErr && patchErr.status === 422 && /fast\s*forward/i.test(patchErr.message || "");
+          if (!isFastForwardErr || attempt === 2) throw patchErr;
         }
-      });
-
-      await ghRequest("/repos/" + gh.repo + "/git/refs/heads/" + encodeURIComponent(gh.branch || "main"), gh.token, {
-        method: "PATCH",
-        body: { sha: newCommit.sha }
-      });
+      }
 
       for (const k of Object.keys(stagedImages)) delete stagedImages[k];
       localStorage.removeItem(ADMIN_DRAFT_KEY);
@@ -1400,7 +1416,7 @@
           throw new Error("الرمز للقراءة فقط ولا يملك صلاحية الكتابة.");
         }
         const branch = branchInp.value.trim() || repoInfo.default_branch || "main";
-        await ghRequest("/repos/" + repo + "/git/ref/heads/" + encodeURIComponent(branch), token);
+        await ghRequest("/repos/" + repo + "/git/ref/heads/" + encodeURIComponent(branch) + "?_ts=" + Date.now(), token);
 
         const cfg = { repo: repo, branch: branch, token: token };
         sessionStorage.setItem(GH_SESSION_KEY, JSON.stringify(cfg));

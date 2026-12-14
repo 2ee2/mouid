@@ -125,7 +125,9 @@
   }
 
   async function ghGet(path, token) {
-    const res = await fetch("https://api.github.com" + path, {
+    const sep = path.includes("?") ? "&" : "?";
+    const res = await fetch("https://api.github.com" + path + sep + "_ts=" + Date.now(), {
+      cache: "no-store",
       headers: {
         Accept: "application/vnd.github+json",
         Authorization: "Bearer " + token,

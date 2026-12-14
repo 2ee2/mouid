@@ -1,7 +1,7 @@
 window.__DEFAULT_SITE_DATA__ = {
   "meta": {
-    "version": 2,
-    "updatedAt": "2026-12-14T20:00:48.703Z",
+    "version": 1,
+    "updatedAt": "2026-12-14T18:15:00Z",
     "auth": {
       "githubOnlyLogin": false,
       "passwordSalt": "royal-physics-2027",
@@ -119,26 +119,10 @@ window.__DEFAULT_SITE_DATA__ = {
       "معسكر الفيزياء – طريقك نحو الـ100"
     ],
     "stats": [
-      {
-        "count": 1800,
-        "plus": true,
-        "label": "طالب حصل على 100 (لسنة 2026 فقط)"
-      },
-      {
-        "count": 245,
-        "plus": false,
-        "label": "طالب الأول على العراق للدورين (لسنة 2026 فقط)"
-      },
-      {
-        "count": 1,
-        "plus": true,
-        "label": "مليون مشترك يوتيوب"
-      },
-      {
-        "count": 228,
-        "plus": false,
-        "label": "مليون مشاهدة"
-      }
+      { "count": 1800, "plus": true, "label": "طالب حصل على 100 (لسنة 2026 فقط)" },
+      { "count": 245, "plus": false, "label": "طالب الأول على العراق للدورين (لسنة 2026 فقط)" },
+      { "count": 1, "plus": true, "label": "مليون مشترك يوتيوب" },
+      { "count": 228, "plus": false, "label": "مليون مشاهدة" }
     ],
     "tags": [
       "📌 المادة: فيزياء السادس العلمي 2027",
@@ -160,21 +144,9 @@ window.__DEFAULT_SITE_DATA__ = {
     "name": "الفيزياء أ. مؤيد سليم الزيدي",
     "description": "قناة مخصصة لشرح الفيزياء للثالث والرابع والخامس والسادس العلمي",
     "stats": [
-      {
-        "count": 1,
-        "plus": true,
-        "label": "مليون مشترك"
-      },
-      {
-        "count": 1000,
-        "plus": true,
-        "label": "فيديو"
-      },
-      {
-        "count": 228,
-        "plus": false,
-        "label": "مليون مشاهدة"
-      }
+      { "count": 1, "plus": true, "label": "مليون مشترك" },
+      { "count": 1000, "plus": true, "label": "فيديو" },
+      { "count": 228, "plus": false, "label": "مليون مشاهدة" }
     ],
     "subscribeText": "اشترك الآن مجاناً"
   },
@@ -325,26 +297,11 @@ window.__DEFAULT_SITE_DATA__ = {
     "ratingScore": "4.9",
     "ratingSubtitle": "من 5 • بناءً على تقييمات الطلبة",
     "ratingBars": [
-      {
-        "stars": 5,
-        "pct": 91
-      },
-      {
-        "stars": 4,
-        "pct": 6
-      },
-      {
-        "stars": 3,
-        "pct": 2
-      },
-      {
-        "stars": 2,
-        "pct": 1
-      },
-      {
-        "stars": 1,
-        "pct": 0
-      }
+      { "stars": 5, "pct": 91 },
+      { "stars": 4, "pct": 6 },
+      { "stars": 3, "pct": 2 },
+      { "stars": 2, "pct": 1 },
+      { "stars": 1, "pct": 0 }
     ],
     "testimonials": [
       {
