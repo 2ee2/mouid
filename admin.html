@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>دخول الإدارة | أ. مؤيد سليم الزيدي</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🔐</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo"><i class="fas fa-atom"></i></div>
+        <div>
+          <h1>تسجيل دخول الإدارة</h1>
+          <p>ادخل لتعديل الموقع ونشر المنشورات مباشرة على الصفحة</p>
+        </div>
+      </div>
+
+      <div class="gh-ready-pill" id="ghReadyPill" hidden>
+        <i class="fas fa-check-circle"></i>
+        <span id="ghReadyText">النشر التلقائي على GitHub جاهز</span>
+      </div>
+
+      <div class="auth-error" id="authError" hidden></div>
+
+      <form id="adminLoginForm" autocomplete="off">
+        <div class="form-group" id="pwdGroup">
+          <label for="adminPasswordInput">كلمة مرور الإدارة</label>
+          <div class="input-with-btn">
+            <input type="password" id="adminPasswordInput" class="form-control ltr-input" placeholder="أدخل كلمة المرور" required>
+            <button type="button" class="icon-btn" id="togglePwdBtn" aria-label="إظهار أو إخفاء كلمة المرور">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <details class="gh-setup-details" id="ghDetailsBox">
+          <summary>
+            <span><i class="fab fa-github"></i> ربط الحفظ التلقائي على GitHub (مرة واحدة فقط)</span>
+            <i class="fas fa-chevron-down"></i>
+          </summary>
+          <div class="gh-setup-body">
+            <div class="form-group">
+              <label for="ghRepoInput">المستودع (يُكتشف تلقائياً على GitHub Pages)</label>
+              <input type="text" id="ghRepoInput" class="form-control ltr-input" placeholder="username/repo">
+            </div>
+            <div class="form-group">
+              <label for="ghBranchInput">الفرع (Branch)</label>
+              <input type="text" id="ghBranchInput" class="form-control ltr-input" value="main">
+            </div>
+            <div class="form-group">
+              <label for="ghTokenInput">GitHub Token (بصلاحية Contents: Read and write)</label>
+              <div class="input-with-btn">
+                <input type="password" id="ghTokenInput" class="form-control ltr-input" placeholder="github_pat_... أو ghp_...">
+                <button type="button" class="icon-btn" id="toggleTokenBtn" aria-label="إظهار أو إخفاء الرمز">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <label class="checkbox-row" style="margin-bottom:0;">
+              <input type="checkbox" id="ghRememberCheck" checked>
+              <span>احفظ الربط على هذا الجهاز حتى تتحدث تعديلاتك تلقائياً مستقبلاً</span>
+            </label>
+          </div>
+        </details>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+          <i class="fas fa-sign-in-alt"></i>
+          <span>دخول وتعديل الموقع مباشرة</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/site-data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+/* Live On-Page Inline Admin Editor (Loaded ONLY when Admin Session is active) */
+
+body.rp-admin-mode {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  padding-bottom: 84px;
+}
+
+body.rp-admin-mode .fab-stack {
+  bottom: 82px;
+}
+
+.is-disabled-preview {
+  opacity: 0.55;
+  border-style: dashed !important;
+}
+
+.is-draft-card {
+  opacity: 0.72;
+  border: 1.5px dashed #f59e0b !important;
+}
+
+/* Editable elements */
+body.rp-admin-mode:not(.rp-visitor-preview) [data-rp-editable="1"] {
+  outline: 1.5px dashed rgba(0, 240, 255, 0.35);
+  outline-offset: 4px;
+  border-radius: 6px;
+  cursor: text;
+  transition: outline-color 0.2s, background-color 0.2s;
+}
+
+body.rp-admin-mode:not(.rp-visitor-preview) [data-rp-editable="1"]:hover {
+  outline-color: rgba(0, 240, 255, 0.85);
+  background-color: rgba(0, 240, 255, 0.05);
+}
+
+body.rp-admin-mode:not(.rp-visitor-preview) [data-rp-editable="1"]:focus {
+  outline: 2px solid #00f0ff;
+  background-color: rgba(0, 240, 255, 0.1);
+}
+
+body.rp-admin-mode:not(.rp-visitor-preview) [data-rp-link-editable="1"] {
+  position: relative;
+  outline: 1.5px dashed rgba(251, 191, 36, 0.55);
+  outline-offset: 3px;
+}
+
+/* Admin Floating Controls on Cards / Sections */
+.rp-section-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.rp-card-admin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.rp-mini-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(5, 10, 32, 0.88);
+  color: #f8fafc;
+  font-family: "Cairo", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: 0.18s;
+}
+
+.rp-mini-btn:hover {
+  border-color: #00f0ff;
+  color: #00f0ff;
+}
+
+.rp-mini-btn.danger:hover {
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.rp-inline-add-btn {
+  border: 1px dashed rgba(0, 240, 255, 0.6);
+  background: rgba(0, 240, 255, 0.08);
+  color: #00f0ff;
+  font-family: "Cairo", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: 0.2s;
+}
+
+[data-theme="light"] .rp-inline-add-btn {
+  color: #0284c7;
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.08);
+}
+
+.rp-inline-add-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 240, 255, 0.16);
+}
+
+.rp-item-del-chip {
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+
+.rp-stat-plus-toggle {
+  margin-top: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+body.rp-visitor-preview .rp-admin-ui-el {
+  display: none !important;
+}
+
+/* Bottom Floating Admin Dock */
+.rp-admin-dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100010;
+  max-width: calc(100vw - 20px);
+  background: rgba(5, 10, 32, 0.94);
+  border: 1px solid rgba(190, 24, 75, 0.55);
+  border-radius: 999px;
+  padding: 8px 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(190, 24, 75, 0.3);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.rp-dock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.rp-dock-status.is-synced {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+}
+
+.rp-dock-status.is-local {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+}
+
+.rp-dock-status.is-saving {
+  border-color: rgba(0, 240, 255, 0.55);
+  background: rgba(0, 240, 255, 0.14);
+  color: #00f0ff;
+}
+
+.rp-dock-btn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-family: "Cairo", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.18s;
+  flex-shrink: 0;
+}
+
+.rp-dock-btn:hover {
+  border-color: #be184b;
+  background: rgba(190, 24, 75, 0.25);
+}
+
+.rp-dock-btn.primary {
+  background: linear-gradient(135deg, #830e32, #be184b);
+  border-color: transparent;
+}
+
+.rp-dock-btn.success {
+  background: linear-gradient(135deg, #059669, #10b981);
+  border-color: transparent;
+}
+
+.rp-dock-btn.danger {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+/* Admin Modal Dialog */
+.rp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100020;
+  background: rgba(2, 4, 20, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.rp-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.rp-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #08102d;
+  color: #f8fafc;
+  border: 1px solid rgba(190, 24, 75, 0.5);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  direction: rtl;
+}
+
+.rp-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rp-modal-head h3 {
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.rp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.rp-field label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.rp-input {
+  width: 100%;
+  background: #04091d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: #fff;
+  font-family: "Cairo", sans-serif;
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.rp-input:focus {
+  border-color: #be184b;
+}
+
+.rp-input.ltr {
+  direction: ltr;
+  text-align: left;
+  font-family: "Fira Code", monospace;
+  font-size: 0.84rem;
+}
+
+textarea.rp-input {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.rp-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rp-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.rp-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: #be184b;
+}
+
+.rp-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.rp-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100030;
+  background: #08102d;
+  color: #fff;
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.rp-toast.err {
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+.rp-toast.ok {
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+@media (max-width: 768px) {
+  .rp-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .rp-admin-dock {
+    border-radius: 16px;
+    padding: 8px 10px;
+    bottom: 8px;
+  }
+  body.rp-admin-mode {
+    padding-bottom: 92px;
+  }
+}

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>أ. مؤيد سليم الزيدي | معمل فيزياء السادس العلمي التفاعلي</title>
+    <meta name="description" content="التجربة الفيزيائية الرقمية المتطورة للأستاذ مؤيد سليم الزيدي - منهج السادس العلمي، محاكاة تفاعلية، شروحات حصرية وخارطة طريق الـ 100">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>⚛️</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta name="keywords" content="المادة: فيزياء السادس العلمي 2027, الفصل الأول – المتسعات, شرح الفيزياء الوزاري, حل مسائل الفيزياء, مراجعة الفيزياء, أهم الأسئلة الوزارية, الفيزياء بسهولة وبدون تعقيد, أسئلة وزارية محلولة, السادس العلمي 2027, فيزياء العراق">
+  <meta name="theme-color" content="#020414">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_IQ">
+  <meta property="og:title" content="أ. مؤيد سليم الزيدي | معمل فيزياء السادس العلمي التفاعلي">
+  <meta property="og:description" content="محاكاة تفاعلية وشروحات ومنهج السادس العلمي في الفيزياء مع الأستاذ مؤيد سليم الزيدي">
+  <meta property="og:image" content="img/teacher.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Fira+Code:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"مؤيد سليم الزيدي","jobTitle":"مدرس فيزياء السادس العلمي","image":"img/teacher.jpg","knowsAbout":["الفيزياء","المتسعات والعوازل","الحث الكهرومغناطيسي","الفيزياء الحديثة"]}</script>
+  <noscript>
+    <style>.cinematic-intro-overlay{display:none}</style>
+  </noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/legends3d.css">
+  <link rel="stylesheet" href="css/updates.css">
+</head>
+<body>
+  <a class="skip-link" href="#home">تخطَّ إلى المحتوى</a>
+  <div class="cinematic-intro-overlay" id="cinematicIntro">
+    <canvas id="introParticleCanvas">
+    </canvas>
+    <div class="intro-content-hub">
+      <div class="einstein-stage">
+        <div class="einstein-ring">
+        </div>
+        <div class="einstein-ring-2">
+        </div>
+        <div class="einstein-avatar-circle">
+          <img class="einstein-photo" src="img/teacher.jpg" alt="الأستاذ مؤيد سليم الزيدي" width="160" height="160">
+        </div>
+        <i class="fas fa-lightbulb idea-bulb" aria-hidden="true">
+        </i>
+        <div class="floating-eq-tag eq-1">E = mc²</div>
+        <div class="floating-eq-tag eq-2">F = m · a</div>
+      </div>
+      <div class="intro-sub-tag">
+        <i class="fas fa-atom">
+        </i>
+        <span>مرحباً بك في المنصة الفيزيائية الكبرى • دفعة 2026 - 2027</span>
+      </div>
+      <h2 class="intro-title">
+        الفيزياء ليست حفظاً..
+        <br>
+        بل <span class="cosmic-text">فهمٌ واكتشاف</span>
+      </h2>
+      <div class="intro-quote-box">
+        <p>"التعليم ليس تعلّم الحقائق، بل تدريب العقل على التفكير والتحليل."</p>
+        <span class="intro-quote-author">— ألبرت آينشتاين • تحت إشراف الأستاذ مؤيد سليم الزيدي</span>
+      </div>
+      <div class="intro-progress-track">
+        <div class="intro-progress-bar" id="introBar">
+        </div>
+      </div>
+      <button class="intro-enter-btn" id="introEnterBtn">
+        <span>انطلق إلى المنصة</span>
+        <i class="fas fa-bolt">
+        </i>
+      </button>
+      <button class="intro-skip-link" id="introSkipBtn">تخطي المقدمة والدخول فوراً</button>
+    </div>
+  </div>
+  <canvas id="physicsCanvas">
+  </canvas>
+  <header class="holo-nav-container">
+    <nav class="holo-nav">
+      <a href="#home" class="brand-capsule">
+        <div class="holo-atom-core">
+          <i class="fas fa-atom">
+          </i>
+        </div>
+        <div class="brand-text">
+          <h1 id="navBrandName">أ. مؤيد سليم الزيدي</h1>
+          <span id="navBrandTagline">ROYAL PHYSICS • دفعة 2026 - 2027</span>
+        </div>
+      </a>
+      <ul class="holo-links">
+        <li>
+          <a href="#home" class="active">الرئيسية</a>
+        </li>
+        <li id="navUpdatesLinkItem">
+          <a href="#updates">التبليغات</a>
+        </li>
+        <li>
+          <a href="#about">نبذة</a>
+        </li>
+        <li>
+          <a href="#channel">القناة</a>
+        </li>
+        <li>
+          <a href="#lab">المعمل التفاعلي</a>
+        </li>
+        <li>
+          <a href="#matrix">فصول المنهج</a>
+        </li>
+        <li>
+          <a href="#legends">علماء الفيزياء</a>
+        </li>
+        <li>
+          <a href="#roadmap">طريق الـ 100</a>
+        </li>
+        <li>
+          <a href="#vip">الدورة الملكية</a>
+        </li>
+        <li>
+          <a href="#fame">لوحة الشرف</a>
+        </li>
+      </ul>
+      <div class="holo-actions">
+        <button class="theme-toggle-orb" id="themeOrb" aria-label="تبديل المود">
+          <i class="fas fa-moon">
+          </i>
+        </button>
+        <a href="https://t.me/Muaid92" target="_blank" class="btn-quantum-pulse" id="navTelegramBtn">
+          <i class="fab fa-telegram-plane">
+          </i>
+          <span id="navTelegramText">التليكرام</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <a href="#home">الرئيسية</a>
+      <a href="#updates">التبليغات</a>
+      <a href="#about">نبذة</a>
+      <a href="#channel">القناة</a>
+      <a href="#lab">المعمل التفاعلي</a>
+      <a href="#matrix">فصول المنهج</a>
+      <a href="#legends">علماء الفيزياء</a>
+      <a href="#roadmap">طريق الـ 100</a>
+      <a href="#vip">الدورة الملكية</a>
+      <a href="#fame">لوحة الشرف</a>
+    </div>
+  </header>
+  <section class="quantum-hero" id="home">
+    <div class="quantum-container">
+      <div class="live-announcement-bar" id="liveAnnouncementBar" hidden>
+        <div class="live-ann-main">
+          <span class="live-ann-badge">
+            <i class="fas fa-bullhorn"></i>
+            <span id="liveAnnBadgeText">تبليغ هام</span>
+          </span>
+          <span class="live-ann-text" id="liveAnnText"></span>
+        </div>
+        <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="live-ann-link" id="liveAnnLink" hidden>
+          <span id="liveAnnLinkText">التفاصيل</span>
+          <i class="fas fa-arrow-left"></i>
+        </a>
+      </div>
+      <div class="quantum-hero-grid">
+        <div>
+          <div class="live-tag-capsule">
+            <span class="live-beacon">
+            </span>
+            <span id="heroLiveTag">شروحات وتحديثات المنهج الوزاري لدفعة 2026 - 2027</span>
+          </div>
+          <h2 class="quantum-title">
+            <span id="heroTitle1">الفيزياء كما لم</span>
+            <br>
+            <span id="heroTitle2">ترَها من قبل مع</span>
+            <br>
+            <span class="cosmic-text" id="heroTitleHighlight">الأستاذ مؤيد سليم</span>
+          </h2>
+          <p class="quantum-lead" id="heroLead">
+            الفيزياء تجربة عقلية ممتعة قائمة على الفهم والمشاهدة، وليست مادة جامدة للحفظ. هنا نصنع أوائل العراق ونكسر حاجز الخوف من الامتحان الوزاري.
+          </p>
+          <div class="hero-actions-row">
+            <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-quantum-pulse" id="heroPrimaryBtn" style="padding: 14px 32px; font-size: 1rem;">
+              <i class="fab fa-youtube">
+              </i>
+              <span id="heroPrimaryBtnText">قناة اليوتيوب الرسمية</span>
+            </a>
+            <a href="#lab" class="btn-glass-holo" id="heroSecondaryBtn">
+              <i class="fas fa-flask">
+              </i>
+              <span id="heroSecondaryBtnText">دخول المعمل التفاعلي</span>
+            </a>
+          </div>
+          <div class="hero-trust-strip">
+            <span class="hero-trust-pill"><i class="fas fa-trophy"></i> +1800 درجة 100 (2026)</span>
+            <span class="hero-trust-pill"><i class="fas fa-medal"></i> 245 أول على العراق</span>
+            <span class="hero-trust-pill"><i class="fas fa-atom"></i> منهج السادس 2027</span>
+          </div>
+        </div>
+        <div class="holo-portrait-stage">
+          <div class="holo-card-3d">
+            <div class="holo-emblem-orbit">
+              <div class="holo-emblem-ring"></div>
+              <div class="holo-emblem-ring-2"></div>
+              <div class="holo-inner-image">
+                <img src="img/teacher.jpg" alt="الأستاذ مؤيد سليم الزيدي" id="heroTeacherImg">
+              </div>
+            </div>
+            <div class="holo-info-overlay">
+              <h3 id="heroCardName">أ. مؤيد الزيدي</h3>
+              <p id="heroCardSubtitle">بوابة أوائل العراق • الفيزياء للسادس العلمي</p>
+              <div class="holo-mini-badges">
+                <span class="holo-mini-badge">دفعة 2026 - 2027</span>
+                <span class="holo-mini-badge">بغداد • جميع المحافظات</span>
+              </div>
+            </div>
+          </div>
+          <div class="formula-orbit-chip chip-1">
+            <i class="fas fa-bolt">
+            </i>
+            <span>E = -N · (ΔΦ / Δt)</span>
+          </div>
+          <div class="formula-orbit-chip chip-2">
+            <i class="fas fa-microchip">
+            </i>
+            <span>C = (k · ε₀ · A) / d</span>
+          </div>
+          <div class="formula-orbit-chip chip-3">
+            <i class="fas fa-atom">
+            </i>
+            <span>λ = h / p</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="updates-section" id="updates">
+    <div class="quantum-container">
+      <div class="section-hero-title">
+        <span id="updatesEyebrow" style="color:var(--neon-cyan); font-family:var(--font-mono); font-weight:800; font-size:0.85rem;">UPDATES & ANNOUNCEMENTS</span>
+        <h2 id="updatesTitle">أحدث المنشورات والتبليغات</h2>
+        <p id="updatesSubtitle" style="color:var(--text-dim);">آخر التبليغات الوزارية، المحاضرات الجديدة، الملازم الحصرية، وجداول الامتحانات لطلبة السادس العلمي</p>
+      </div>
+      <div class="updates-filters" id="updatesFilterTabs">
+        <button type="button" class="updates-filter-btn active" data-filter="all">
+          <i class="fas fa-layer-group"></i>
+          <span>الكل</span>
+        </button>
+        <button type="button" class="updates-filter-btn" data-filter="announcement">
+          <i class="fas fa-bullhorn"></i>
+          <span>تبليغات</span>
+        </button>
+        <button type="button" class="updates-filter-btn" data-filter="lecture">
+          <i class="fas fa-video"></i>
+          <span>محاضرات</span>
+        </button>
+        <button type="button" class="updates-filter-btn" data-filter="notes">
+          <i class="fas fa-file-pdf"></i>
+          <span>ملازم وملفات</span>
+        </button>
+        <button type="button" class="updates-filter-btn" data-filter="exam">
+          <i class="fas fa-clipboard-check"></i>
+          <span>امتحانات ومراجعات</span>
+        </button>
+      </div>
+      <div class="updates-grid" id="updatesGrid"></div>
+    </div>
+  </section>
+  <section class="about-section" id="about">
+    <div class="quantum-container">
+      <div class="about-wrap">
+        <div class="about-copy">
+          <span class="about-badge">
+            <i class="fas fa-crown">
+            </i> <span id="aboutBadgeText">بوابة أوائل العراق</span></span>
+            <span class="about-kicker" id="aboutKicker">🔥 أقوى شرح فيزياء السادس العلمي 2027 في العراق 🔥</span>
+            <h2 id="aboutName">الأستاذ مؤيد سليم الزيدي</h2>
+            <p class="about-role" id="aboutRole">مدرّس الفيزياء الاختصاص وصاحب أكبر منصة تعليمية للفيزياء في العراق 🇮🇶</p>
+            <p id="aboutBio">أكثر مدرّس خرّج أوائل في العراق وأكثر مدرّس حصل طلابه على الدرجة الكاملة <strong>100</strong> في الفيزياء <strong>(إحصائيات لسنة 2026 فقط)</strong>. يقدّم شرحاً مبسّطاً ومضموناً وفق المنهج الوزاري عبر قناته التعليمية على يوتيوب منذ عام 2018، إلى جانب محاضراته الحضورية في مناطق زيونة والمنصور والصليخ.</p>
+            <div class="about-year-pill">
+              <i class="fas fa-calendar-check">
+              </i>
+              <span id="aboutYearPillText">إحصائيات ونتائج أوائل العراق لسنة 2026 فقط</span>
+            </div>
+            <div class="about-highlights-grid" id="aboutHighlightsGrid">
+              <div class="about-highlight-card">
+                <div class="highlight-icon">
+                  <i class="fas fa-trophy">
+                  </i>
+                </div>
+                <div class="highlight-text">
+                  <strong>🏆 أكثر من 1800 طالب (2026)</strong>
+                  <span>حصلوا على 100 كاملة في الفيزياء لسنة 2026 فقط</span>
+                </div>
+              </div>
+              <div class="about-highlight-card">
+                <div class="highlight-icon">
+                  <i class="fas fa-medal">
+                  </i>
+                </div>
+                <div class="highlight-text">
+                  <strong>🏆 245 طالب (2026)</strong>
+                  <span>أولاً على العراق للدورين لسنة 2026 فقط</span>
+                </div>
+              </div>
+              <div class="about-highlight-card">
+                <div class="highlight-icon">
+                  <i class="fab fa-youtube">
+                  </i>
+                </div>
+                <div class="highlight-text">
+                  <strong>🏆 أكثر من 1.19 مليون مشترك</strong>
+                  <span>على اليوتيوب</span>
+                </div>
+              </div>
+              <div class="about-highlight-card">
+                <div class="highlight-icon">
+                  <i class="fas fa-users">
+                  </i>
+                </div>
+                <div class="highlight-text">
+                  <strong>🏆 آلاف الطلبة المتفوقين (2026)</strong>
+                  <span>في جميع محافظات العراق لسنة 2026 فقط</span>
+                </div>
+              </div>
+            </div>
+            <ul class="about-features" id="aboutFeaturesList">
+              <li>
+                <i class="fas fa-check-circle">
+                </i>
+                <span>شرح مبسّط وسلس لجميع أفكار الفصل</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle">
+                </i>
+                <span>شرح مضمون وفق المنهج الوزاري</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle">
+                </i>
+                <span>حل أهم المسائل الوزارية والتطبيقية</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle">
+                </i>
+                <span>مراجعات مركّزة تضمن الفهم الكامل</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle">
+                </i>
+                <span>امتحانات يومية وأسبوعية</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle">
+                </i>
+                <span>متابعة مستمرة للطلاب</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle">
+                </i>
+                <span>ملازم الفيزياء الأكثر انتشاراً في العراق</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle">
+                </i>
+                <span>بوابة أوائل العراق</span>
+              </li>
+              <li>
+                <i class="fas fa-check-circle">
+                </i>
+                <span>معسكر الفيزياء – طريقك نحو الـ100</span>
+              </li>
+            </ul>
+            <div class="about-stats-row" id="aboutStatsRow">
+              <div class="about-stat">
+                <strong class="stat-plus" data-count="1800">0</strong>
+                <span>طالب حصل على 100 (لسنة 2026 فقط)</span>
+              </div>
+              <div class="about-stat">
+                <strong data-count="245">0</strong>
+                <span>طالب الأول على العراق للدورين (لسنة 2026 فقط)</span>
+              </div>
+              <div class="about-stat">
+                <strong class="stat-plus" data-count="1">0</strong>
+                <span>مليون مشترك يوتيوب</span>
+              </div>
+              <div class="about-stat">
+                <strong data-count="228">0</strong>
+                <span>مليون مشاهدة</span>
+              </div>
+            </div>
+            <div class="about-tags" id="aboutTags">
+              <span class="about-tag">📌 المادة: فيزياء السادس العلمي 2027</span>
+              <span class="about-tag">📌 الفصل الأول – المتسعات</span>
+              <span class="about-tag">📌 شرح الفيزياء الوزاري</span>
+              <span class="about-tag">📌 حل مسائل الفيزياء</span>
+              <span class="about-tag">📌 مراجعة الفيزياء</span>
+              <span class="about-tag">📌 أهم الأسئلة الوزارية</span>
+              <span class="about-tag">📌 الفيزياء بسهولة وبدون تعقيد</span>
+              <span class="about-tag">📌 أسئلة وزارية محلولة</span>
+              <span class="about-tag">📌 السادس العلمي 2027</span>
+              <span class="about-tag">📌 فيزياء العراق</span>
+            </div>
+          </div>
+          <div class="about-portrait">
+            <div class="about-portrait-ring">
+              <img src="img/teacher.jpg" alt="الأستاذ مؤيد سليم الزيدي" id="aboutTeacherImg">
+            </div>
+          </div>
+        </div>
+        <div class="royal-banner-showcase">
+          <div class="royal-banner-frame">
+            <img src="img/banner.jpg" alt="الأستاذ مؤيد سليم الزيدي - أماكن التدريس في المنصور وزيونة وصليخ الـ 600" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="channel-section" id="channel">
+      <div class="quantum-container">
+        <div class="section-hero-title">
+          <span id="channelEyebrow" style="color:var(--neon-gold, var(--maroon-glow)); font-family:var(--font-mono); font-weight:800; font-size:0.85rem;">YOUTUBE CHANNEL</span>
+          <h2 id="channelTitle">انضم إلى عائلة القناة</h2>
+          <p id="channelSubtitle" style="color:var(--text-dim);">محتوى تعليمي أسبوعي في الفيزياء لمنهج السادس العلمي، مجاناً بالكامل</p>
+        </div>
+        <div class="channel-card">
+          <div class="channel-id-row">
+            <img src="img/teacher.jpg" alt="شعار القناة" class="channel-avatar" id="channelAvatarImg">
+            <div class="channel-id-text">
+              <h3 id="channelName">الفيزياء أ. مؤيد سليم الزيدي</h3>
+              <p id="channelDesc">قناة مخصصة لشرح الفيزياء للثالث والرابع والخامس والسادس العلمي</p>
+            </div>
+          </div>
+          <div class="channel-stats-row" id="channelStatsRow">
+            <div class="channel-stat">
+              <strong class="stat-plus" data-count="1">0</strong>
+              <span>مليون مشترك</span>
+            </div>
+            <div class="channel-stat">
+              <strong class="stat-plus" data-count="1000">0</strong>
+              <span>فيديو</span>
+            </div>
+            <div class="channel-stat">
+              <strong data-count="228">0</strong>
+              <span>مليون مشاهدة</span>
+            </div>
+          </div>
+          <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-subscribe-big" id="channelSubscribeBtn">
+            <i class="fab fa-youtube">
+            </i>
+            <span id="channelSubscribeText">اشترك الآن مجاناً</span>
+          </a>
+          <div class="channel-social-row">
+            <a href="https://www.instagram.com/mouiad.92/?hl=ar" target="_blank" aria-label="انستغرام" id="channelInstaLink">
+              <i class="fab fa-instagram">
+              </i>
+            </a>
+            <a href="https://t.me/Muaid92" target="_blank" aria-label="تليكرام" id="channelTgLink">
+              <i class="fab fa-telegram-plane">
+              </i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="physics-lab-section" id="lab">
+      <div class="quantum-container">
+        <div class="lab-panel">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">LAB SIMULATION • الفصل الأول</span>
+              <h3 style="font-size: 1.8rem; font-weight:900; margin-top:8px;">محاكي تجربة إدخال العازل الكهربائي في المتسعة</h3>
+            </div>
+            <p style="color:var(--text-dim); max-width: 500px; font-size: 0.92rem;">
+              جرّب بنفسك زيادة ثابت العزل (k) أو تغيير المسافة (d) وشاهد كيف تتغير السعة والشحنة والمجال لحظياً:
+            </p>
+          </div>
+          <div class="lab-grid">
+            <div class="simulator-viewport">
+              <div class="capacitor-plate plate-positive">
+              </div>
+              <div class="dielectric-slab" id="dielectricSlab">k = 2.0</div>
+              <div class="electric-field-lines" id="electricFieldLines">
+                <div class="field-arrow">
+                </div>
+                <div class="field-arrow">
+                </div>
+                <div class="field-arrow">
+                </div>
+              </div>
+              <div class="capacitor-plate plate-negative">
+              </div>
+            </div>
+            <div class="lab-controls">
+              <div class="control-item">
+                <label>
+                  <span>ثابت العزل الكهربائي (Dielectric Constant k):</span>
+                  <span id="kVal" style="color:var(--neon-amber); font-family:var(--font-mono);">k = 2.0</span>
+                </label>
+                <input type="range" min="1" max="6" step="0.5" value="2" class="sim-slider" id="kSlider">
+              </div>
+              <div class="control-item">
+                <label>
+                  <span>البعد بين الصفيحتين (Distance d):</span>
+                  <span id="dVal" style="color:var(--neon-cyan); font-family:var(--font-mono);">5 mm</span>
+                </label>
+                <input type="range" min="2" max="10" step="1" value="5" class="sim-slider" id="dSlider">
+              </div>
+              <div class="control-item">
+                <label>
+                  <span>فرق الجهد الكهربائي للمصدر (Voltage V):</span>
+                  <span id="vVal" style="color:var(--neon-ruby); font-family:var(--font-mono);">50 V</span>
+                </label>
+                <input type="range" min="10" max="100" step="10" value="50" class="sim-slider" id="vSlider">
+              </div>
+              <div class="lab-readouts">
+                <div class="readout-box">
+                  <span class="readout-val" id="capReadout">24.0 µF</span>
+                  <span class="readout-lbl">السعة الناتجة (C)</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-val" id="qReadout" style="color:var(--neon-ruby);">120 µC</span>
+                  <span class="readout-lbl">الشحنة المختزنة (Q)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rc-panel">
+            <div class="rc-head">
+              <h4>منحنى شحن المتسعة مع الزمن (R = 10 kΩ)</h4>
+              <span>يتغير المنحنى لحظياً مع قيم k و d و V</span>
+            </div>
+            <canvas id="rcChart" role="img" aria-label="منحنى شحن المتسعة مع الزمن">
+            </canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="curriculum-3d" id="matrix">
+      <div class="quantum-container">
+        <div class="section-hero-title">
+          <span id="chaptersEyebrow" style="color:var(--neon-cyan); font-family:var(--font-mono); font-weight:800; font-size:0.85rem;">CURRICULUM MATRIX</span>
+          <h2 id="chaptersTitle">فصول فيزياء السادس العلمي</h2>
+          <p id="chaptersSubtitle" style="color:var(--text-dim);">استعرض جميع فصول المنهج الوزاري المقررة، مرتبة حسب ثقلها في الامتحان الوزاري</p>
+        </div>
+        <div class="chapters-matrix" id="chaptersMatrixGrid">
+          <div class="matrix-card">
+            <div>
+              <div class="matrix-card-top">
+                <span class="matrix-id">CH-01</span>
+                <span class="matrix-weight">20-25 درجة</span>
+              </div>
+              <h3>المتسعات</h3>
+              <div class="matrix-sub">Capacitance & Dielectrics</div>
+              <p>السعة الكهربائية، ربط التوالي والتوازي، العوازل، وشحن وتفريغ المتسعة مع كافة المسائل الوزارية.</p>
+            </div>
+            <div class="matrix-card-footer">
+              <span>
+                <i class="fas fa-video">
+                </i> 32 محاضرة</span>
+                <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-open-chap">مشاهدة <i class="fas fa-arrow-left">
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class="matrix-card">
+            <div>
+              <div class="matrix-card-top">
+                <span class="matrix-id">CH-02</span>
+                <span class="matrix-weight">20-25 درجة</span>
+              </div>
+              <h3>الحث الكهرومغناطيسي</h3>
+              <div class="matrix-sub">Electromagnetic Induction</div>
+              <p>قانون فاراداي، القوة الدافعة الحثية الحركية، قاعدة لنز، الحث الذاتي والمتبادل، والمحركات الكهربائية.</p>
+            </div>
+            <div class="matrix-card-footer">
+              <span>
+                <i class="fas fa-video">
+                </i> 28 محاضرة</span>
+                <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-open-chap">مشاهدة <i class="fas fa-arrow-left">
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class="matrix-card">
+            <div>
+              <div class="matrix-card-top">
+                <span class="matrix-id">CH-03</span>
+                <span class="matrix-weight">20-25 درجة</span>
+              </div>
+              <h3>التيار المتناوب</h3>
+              <div class="matrix-sub">Alternating Current Circuits</div>
+              <p>دوائر التيار المتناوب RLC، الممانعة والرادة الحثية والسعوية، الرنين، وعامل القدرة.</p>
+            </div>
+            <div class="matrix-card-footer">
+              <span>
+                <i class="fas fa-video">
+                </i> 26 محاضرة</span>
+                <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-open-chap">مشاهدة <i class="fas fa-arrow-left">
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class="matrix-card">
+            <div>
+              <div class="matrix-card-top">
+                <span class="matrix-id">CH-04</span>
+                <span class="matrix-weight">10-15 درجة</span>
+              </div>
+              <h3>الموجات الكهرومغناطيسية</h3>
+              <div class="matrix-sub">Electromagnetic Waves</div>
+              <p>توليد وانتشار الموجات، تيار الإزاحة، دوائر التذبذب، وتطبيقات الهوائيات والتحسس النائي.</p>
+            </div>
+            <div class="matrix-card-footer">
+              <span>
+                <i class="fas fa-video">
+                </i> 14 محاضرة</span>
+                <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-open-chap">مشاهدة <i class="fas fa-arrow-left">
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class="matrix-card">
+            <div>
+              <div class="matrix-card-top">
+                <span class="matrix-id">CH-05</span>
+                <span class="matrix-weight">15 درجة</span>
+              </div>
+              <h3>البصريات الفيزيائية</h3>
+              <div class="matrix-sub">Physical Optics</div>
+              <p>تداخل الضوء، تجربة شقي يونك، الأغشية الرقيقة، حيود الضوء ومحزوز الحيود، والاستقطاب.</p>
+            </div>
+            <div class="matrix-card-footer">
+              <span>
+                <i class="fas fa-video">
+                </i> 18 محاضرة</span>
+                <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-open-chap">مشاهدة <i class="fas fa-arrow-left">
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class="matrix-card">
+            <div>
+              <div class="matrix-card-top">
+                <span class="matrix-id">CH-06</span>
+                <span class="matrix-weight">15-20 درجة</span>
+              </div>
+              <h3>الفيزياء الحديثة</h3>
+              <div class="matrix-sub">Modern Physics</div>
+              <p>الظاهرة الكهروضوئية، فرضية بلانك، ثنائية الموجة-الجسيم، ومبدأ اللادقة لهايزنبرغ.</p>
+            </div>
+            <div class="matrix-card-footer">
+              <span>
+                <i class="fas fa-video">
+                </i> 20 محاضرة</span>
+                <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-open-chap">مشاهدة <i class="fas fa-arrow-left">
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class="matrix-card">
+            <div>
+              <div class="matrix-card-top">
+                <span class="matrix-id">CH-07</span>
+                <span class="matrix-weight">10-15 درجة</span>
+              </div>
+              <h3>إلكترونيات الحالة الصلبة</h3>
+              <div class="matrix-sub">Solid State Electronics</div>
+              <p>حزم الطاقة، أشباه الموصلات النقية والمشوبة، الثنائي البلوري p-n والترانزستور.</p>
+            </div>
+            <div class="matrix-card-footer">
+              <span>
+                <i class="fas fa-video">
+                </i> 15 محاضرة</span>
+                <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-open-chap">مشاهدة <i class="fas fa-arrow-left">
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class="matrix-card">
+            <div>
+              <div class="matrix-card-top">
+                <span class="matrix-id">CH-08</span>
+                <span class="matrix-weight">10-15 درجة</span>
+              </div>
+              <h3>الأطياف الذرية والليزر</h3>
+              <div class="matrix-sub">Atomic Spectra & Laser</div>
+              <p>نموذج بور، سلاسل الطيف الذري، الأشعة السينية، وتطبيقات تقنيات الليزر والميزر.</p>
+            </div>
+            <div class="matrix-card-footer">
+              <span>
+                <i class="fas fa-video">
+                </i> 16 محاضرة</span>
+                <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-open-chap">مشاهدة <i class="fas fa-arrow-left">
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class="matrix-card">
+            <div>
+              <div class="matrix-card-top">
+                <span class="matrix-id">CH-09</span>
+                <span class="matrix-weight">10-15 درجة</span>
+              </div>
+              <h3>الفيزياء النووية</h3>
+              <div class="matrix-sub">Nuclear Physics</div>
+              <p>طاقة الربط النووي، النشاط الإشعاعي وانحلالات النواة، والانشطار والاندماج النووي.</p>
+            </div>
+            <div class="matrix-card-footer">
+              <span>
+                <i class="fas fa-video">
+                </i> 15 محاضرة</span>
+                <a href="https://www.youtube.com/@Mouid92" target="_blank" class="btn-open-chap">مشاهدة <i class="fas fa-arrow-left">
+                </i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="legends-section" id="legends">
+      <div class="quantum-container">
+        <div class="section-hero-title">
+          <span style="color:var(--neon-cyan); font-family:var(--font-mono); font-weight:800; font-size:0.85rem;">HALL OF PHYSICS</span>
+          <h2>عمالقة الفيزياء عبر التاريخ</h2>
+          <p style="color:var(--text-dim);">العلماء الذين أرسوا القوانين التي نشرحها كل يوم في المعمل التفاعلي</p>
+        </div>
+        <div class="legends-grid">
+          <div class="legend-card">
+            <div class="legend-badge">
+              <i class="fas fa-apple-alt">
+              </i>
+            </div>
+            <h4>إسحاق نيوتن</h4>
+            <span class="legend-field">قوانين الحركة والجاذبية</span>
+            <p>وضع الأساس الرياضي للميكانيكا الكلاسيكية وقوانين الحركة الثلاثة.</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-badge">
+              <i class="fas fa-infinity">
+              </i>
+            </div>
+            <h4>ألبرت أينشتاين</h4>
+            <span class="legend-field">النسبية والطاقة</span>
+            <p>طوّر نظرية النسبية وربط الكتلة بالطاقة في معادلته الشهيرة.</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-badge">
+              <i class="fas fa-bolt">
+              </i>
+            </div>
+            <h4>مايكل فاراداي</h4>
+            <span class="legend-field">الحث الكهرومغناطيسي</span>
+            <p>اكتشف الحث الكهرومغناطيسي الذي قام عليه توليد الكهرباء حديثاً.</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-badge">
+              <i class="fas fa-wave-square">
+              </i>
+            </div>
+            <h4>جيمس كلارك ماكسويل</h4>
+            <span class="legend-field">نظرية الكهرومغناطيسية</span>
+            <p>وحّد الكهرباء والمغناطيسية والضوء في مجموعة معادلات واحدة.</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-badge">
+              <i class="fas fa-radiation">
+              </i>
+            </div>
+            <h4>ماري كوري</h4>
+            <span class="legend-field">النشاط الإشعاعي</span>
+            <p>رائدة في أبحاث النشاط الإشعاعي وأول من فازت بجائزة نوبل مرتين.</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-badge">
+              <i class="fas fa-atom">
+              </i>
+            </div>
+            <h4>نيلز بور</h4>
+            <span class="legend-field">النموذج الذري</span>
+            <p>قدّم نموذجاً للذرة فسّر طيف الهيدروجين وأسّس لميكانيكا الكم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="timeline-section" id="roadmap">
+      <div class="quantum-container">
+        <div class="section-hero-title">
+          <span id="roadmapEyebrow" style="color:var(--neon-ruby); font-family:var(--font-mono); font-weight:800; font-size:0.85rem;">ROADMAP TO 100</span>
+          <h2 id="roadmapTitle">خارطة طريق التفوّق مع الأستاذ مؤيد</h2>
+          <p id="roadmapSubtitle" style="color:var(--text-dim);">4 مراحل علمية مدروسة تقودك نحو أعلى معدل في الفيزياء بثقة واقتدار</p>
+        </div>
+        <div class="timeline-stepper" id="roadmapStepper">
+          <div class="timeline-step">
+            <div class="step-num">01</div>
+            <h4>التأسيس الرياضي</h4>
+            <p>البداية من الصفر الحقيقي للتحويلات، الأسس العشرية، والمتجهات لتفكيك أي مسألة معقدة بسهولة.</p>
+          </div>
+          <div class="timeline-step">
+            <div class="step-num">02</div>
+            <h4>إتقان الفصول الوزارية</h4>
+            <p>شرح تفصيلي معمّق لكل تجربة وقانون وكلاميات المنهج دون إهمال أي سطر في كتاب الوزارة.</p>
+          </div>
+          <div class="timeline-step">
+            <div class="step-num">03</div>
+            <h4>معسكر بنك الوزاريات</h4>
+            <p>حل جميع الأسئلة الوزارية من سنة 2013 حتى 2025 لجميع الأدوار مع كشف الأفكار المكررة والمرشحة.</p>
+          </div>
+          <div class="timeline-step">
+            <div class="step-num">04</div>
+            <h4>المراجعة المركزة الشاملة</h4>
+            <p>مراجعة شاملة ليلة الامتحان تختصر كامل المنهج بملزمة مركزة تضمن لك دخول قاعة الامتحان بدرجة الـ 100.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="vip-course-section" id="vip">
+      <div class="quantum-container">
+        <div class="vip-card-wrapper">
+          <div class="vip-foil-card">
+            <div class="vip-grid">
+              <div>
+                <span id="vipEyebrow" style="color:var(--neon-cyan); font-family:var(--font-mono); font-size:0.82rem; font-weight:800;">VIP ELECTRONIC PROGRAM</span>
+                <h3 id="vipTitle" style="font-size: 2.2rem; font-weight:900; margin: 10px 0;">الدورة الإلكترونية الشاملة</h3>
+                <p id="vipDesc" style="color:var(--text-dim); line-height: 1.8;">
+                  البرنامج التعليمي المتكامل لطلبة السادس العلمي في العراق — مع متابعة دقيقة وتصحيح امتحانات وتجهيز الملازم الحصرية.
+                </p>
+                <ul class="vip-perks-list" id="vipPerksList">
+                  <li>
+                    <i class="fas fa-check-circle">
+                    </i> بنك الأسئلة الوزارية الشامل لجميع الأدوار محلول بالتفصيل</li>
+                    <li>
+                      <i class="fas fa-check-circle">
+                      </i> كراس الواجبات والامتحانات الأسبوعية مع التصحيح الفردي</li>
+                      <li>
+                        <i class="fas fa-check-circle">
+                        </i> قناة خاصة للمناقشات والاستفسارات المباشرة مع الأستاذ</li>
+                        <li>
+                          <i class="fas fa-check-circle">
+                          </i> ملزمة المراجعة المركزة ليلة الامتحان مجاناً للمشتركين</li>
+                        </ul>
+                        <a href="https://t.me/Muaid92" target="_blank" class="btn-quantum-pulse" id="vipCtaBtn" style="padding: 14px 34px; font-size: 1rem;">
+                          <i class="fab fa-telegram-plane">
+                          </i>
+                          <span id="vipCtaText">الاشتراك المباشر عبر التليكرام: @Muaid92</span>
+                        </a>
+                      </div>
+                      <div style="text-align: center; background: rgba(0,0,0,0.25); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--border-maroon);">
+                        <i class="fas fa-crown" style="font-size: 3.5rem; color: var(--maroon-glow); margin-bottom: 16px;">
+                        </i>
+                        <h4 id="vipSideTitle" style="font-size: 1.3rem; font-weight:800;">بوابة أوائل العراق</h4>
+                        <p id="vipSideSubtitle" style="color:var(--text-dim); font-size: 0.88rem; margin: 8px 0 20px;">الخيار الأول للطلبة الطامحين للمجموعات الطبية والهندسية</p>
+                        <span id="vipSideBatch" style="font-family: var(--font-mono); color: var(--maroon-glow); font-size: 1.15rem; font-weight: 800;">دفعة 2026 - 2027</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="fame-wall-section" id="fame">
+              <div class="quantum-container">
+                <div class="section-hero-title">
+                  <span id="fameEyebrow" style="color:var(--neon-emerald); font-family:var(--font-mono); font-weight:800; font-size:0.85rem;">WALL OF FAME</span>
+                  <h2 id="fameTitle">شهادات وتجارب أوائل العراق</h2>
+                  <p id="fameSubtitle" style="color:var(--text-dim);">طلبة اعتمدوا على شروحات الأستاذ مؤيد سليم وحققوا أحلامهم بالقبول في كليات القمة</p>
+                </div>
+                <div class="rating-summary">
+                  <div class="rating-score">
+                    <strong id="fameRatingScore">4.9</strong>
+                    <div class="rating-stars">
+                      <i class="fas fa-star">
+                      </i>
+                      <i class="fas fa-star">
+                      </i>
+                      <i class="fas fa-star">
+                      </i>
+                      <i class="fas fa-star">
+                      </i>
+                      <i class="fas fa-star-half-alt">
+                      </i>
+                    </div>
+                    <span id="fameRatingSubtitle">من 5 • بناءً على تقييمات الطلبة</span>
+                  </div>
+                  <div class="rating-bars" id="fameRatingBars">
+                    <div class="rating-bar-row">
+                      <span>5</span>
+                      <div class="rating-bar-track">
+                        <div class="rating-bar-fill" data-pct="91">
+                        </div>
+                      </div>
+                      <span>91%</span>
+                    </div>
+                    <div class="rating-bar-row">
+                      <span>4</span>
+                      <div class="rating-bar-track">
+                        <div class="rating-bar-fill" data-pct="6">
+                        </div>
+                      </div>
+                      <span>6%</span>
+                    </div>
+                    <div class="rating-bar-row">
+                      <span>3</span>
+                      <div class="rating-bar-track">
+                        <div class="rating-bar-fill" data-pct="2">
+                        </div>
+                      </div>
+                      <span>2%</span>
+                    </div>
+                    <div class="rating-bar-row">
+                      <span>2</span>
+                      <div class="rating-bar-track">
+                        <div class="rating-bar-fill" data-pct="1">
+                        </div>
+                      </div>
+                      <span>1%</span>
+                    </div>
+                    <div class="rating-bar-row">
+                      <span>1</span>
+                      <div class="rating-bar-track">
+                        <div class="rating-bar-fill" data-pct="0">
+                        </div>
+                      </div>
+                      <span>0%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="fame-grid" id="fameGrid">
+                  <div class="fame-badge-card">
+                    <div class="fame-top-row">
+                      <div class="fame-avatar">ط</div>
+                      <div class="fame-details">
+                        <h4>د. حيدر أحمد</h4>
+                        <span>كلية الطب البشري • جامعة بغداد</span>
+                      </div>
+                    </div>
+                    <p style="color:var(--text-dim); font-size:0.92rem; line-height: 1.8;">
+                      "أستاذ مؤيد أسطورة مادة الفيزياء. مسائل التيار المتناوب اللي كان الكل يعتبرها لغز، حللناها بطريقته الذهبية بكل سلاسة. امتحاني الوزاري خلصته بساعة ونص مع المراجعة."
+                    </p>
+                    <span class="fame-score-pill">درجة الفيزياء: 100% وزاري</span>
+                  </div>
+                  <div class="fame-badge-card">
+                    <div class="fame-top-row">
+                      <div class="fame-avatar" style="background: var(--grad-plasma);">ز</div>
+                      <div class="fame-details">
+                        <h4>د. زينب محمد</h4>
+                        <span>طب أسنان • جامعة المستنصرية</span>
+                      </div>
+                    </div>
+                    <p style="color:var(--text-dim); font-size:0.92rem; line-height: 1.8;">
+                      "ملزمة أستاذ مؤيد والمراجعة المركزة كانت كنز حقيقي. ما احتجت أي مصدر خارجي أو خصوصي إضافي، الشرح من الصفر حرفياً يخلي الطالب يفهم أدق التفاصيل."
+                    </p>
+                    <span class="fame-score-pill">درجة الفيزياء: 99% وزاري</span>
+                  </div>
+                  <div class="fame-badge-card">
+                    <div class="fame-top-row">
+                      <div class="fame-avatar" style="background: var(--grad-gold);">م</div>
+                      <div class="fame-details">
+                        <h4>م. مصطفى كريم</h4>
+                        <span>هندسة النفط • جامعة البصرة</span>
+                      </div>
+                    </div>
+                    <p style="color:var(--text-dim); font-size:0.92rem; line-height: 1.8;">
+                      "الأستاذ مؤيد مو بس يشرح، الأستاذ مؤيد يبني شخصية الطالب وينطيك طاقة إيجابية رهيبة تستمر وياك لكل المواد. ممتن إله من كل قلبي."
+                    </p>
+                    <span class="fame-score-pill">درجة الفيزياء: 98% وزاري</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <footer class="quantum-footer">
+              <div class="quantum-container">
+                <div class="footer-inner-grid">
+                  <div>
+                    <a href="#home" class="brand-capsule" style="margin-bottom: 14px;">
+                      <div class="holo-atom-core">
+                        <i class="fas fa-atom">
+                        </i>
+                      </div>
+                      <div class="brand-text">
+                        <h3 id="footerBrandName">أ. مؤيد سليم الزيدي</h3>
+                        <span id="footerBrandTagline">المنصة الملكية لفيزياء السادس العلمي • دفعة 2026 - 2027</span>
+                      </div>
+                    </a>
+                    <p id="footerDesc" style="font-size:0.9rem; color:var(--text-dim); line-height: 1.8;">
+                      منصة فيزيائية متقدمة تهدف لتبسيط علوم الفيزياء لطلبة السادس العلمي في العراق بأساليب التفاعل والمحاكاة الرقمية.
+                    </p>
+                    <div class="footer-social-hubs">
+                      <a href="https://www.youtube.com/@Mouid92" target="_blank" class="hub-btn" title="يوتيوب" id="footerYtLink">
+                        <i class="fab fa-youtube">
+                        </i>
+                      </a>
+                      <a href="https://t.me/Muaid92" target="_blank" class="hub-btn" title="تليكرام" id="footerTgLink">
+                        <i class="fab fa-telegram-plane">
+                        </i>
+                      </a>
+                      <a href="https://mouaid-saleem.com" target="_blank" class="hub-btn" title="بوابة أوائل العراق" id="footerSiteLink">
+                        <i class="fas fa-globe">
+                        </i>
+                      </a>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 20px;">أقسام المنصة</h4>
+                    <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+                      <li>
+                        <a href="#home" style="text-decoration:none; color:var(--text-dim);">الرئيسية</a>
+                      </li>
+                      <li>
+                        <a href="#lab" style="text-decoration:none; color:var(--text-dim);">المعمل التفاعلي</a>
+                      </li>
+                      <li>
+                        <a href="#matrix" style="text-decoration:none; color:var(--text-dim);">فصول المنهج</a>
+                      </li>
+                      <li>
+                        <a href="#roadmap" style="text-decoration:none; color:var(--text-dim);">طريق الـ 100</a>
+                      </li>
+                      <li>
+                        <a href="#fame" style="text-decoration:none; color:var(--text-dim);">لوحة الشرف</a>
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 20px;">فصول المنهج</h4>
+                    <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+                      <li>
+                        <a href="#matrix" style="text-decoration:none; color:var(--text-dim);">المتسعات والعوازل</a>
+                      </li>
+                      <li>
+                        <a href="#matrix" style="text-decoration:none; color:var(--text-dim);">الحث الكهرومغناطيسي</a>
+                      </li>
+                      <li>
+                        <a href="#matrix" style="text-decoration:none; color:var(--text-dim);">دوائر التيار المتناوب</a>
+                      </li>
+                      <li>
+                        <a href="#matrix" style="text-decoration:none; color:var(--text-dim);">الفيزياء الحديثة</a>
+                      </li>
+                      <li>
+                        <a href="#matrix" style="text-decoration:none; color:var(--text-dim);">الفيزياء النووية</a>
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 id="footerChannelsTitle" style="font-size: 1.05rem; font-weight:800; margin-bottom: 20px;">القنوات الرسمية</h4>
+                    <p id="footerChannelsDesc" style="font-size:0.88rem; color:var(--text-dim); margin-bottom: 14px;">للتسجيل والمتابعة المباشرة مع إدارة الأستاذ مؤيد سليم الزيدي:</p>
+                    <a href="https://t.me/Muaid92" target="_blank" class="btn-quantum-pulse" id="footerChannelsBtn" style="font-size:0.85rem; padding: 10px 18px;">
+                      <i class="fab fa-telegram-plane">
+                      </i>
+                      <span id="footerChannelsBtnText">قناة التليكرام الرسمية</span>
+                    </a>
+                  </div>
+                </div>
+                <div style="padding-top: 25px; border-top: 1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--text-ghost); flex-wrap:wrap; gap:12px;">
+                  <p id="footerCopyright">© 2026 - 2027 الأستاذ مؤيد سليم الزيدي — جميع الحقوق محفوظة.</p>
+                  <p id="footerNote">صُمّم ببراعة لطلبة السادس العلمي في العراق 🇮🇶</p>
+                </div>
+              </div>
+            </footer>
+            <script src="js/site-data.js">
+            </script>
+            <script src="js/site-renderer.js">
+            </script>
+            <script src="js/main.js">
+            </script>
+            <script src="js/legends3d.js">
+            </script>
+          </body>
+        </html>
