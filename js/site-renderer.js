@@ -28,8 +28,13 @@
     const trimmed = url.trim();
     if (!trimmed) return fb;
     if (trimmed.startsWith("#")) return trimmed;
-    if (/^(https?:\/\/|\/|\.\/|img\/)/i.test(trimmed)) return trimmed;
+    if (/^(https?:\/\/|\/|\.\/)/i.test(trimmed)) return trimmed;
+    if (/^[a-z0-9][a-z0-9/_.-]*$/i.test(trimmed) && !/^[a-z]+:/i.test(trimmed)) return trimmed;
     return fb;
+  }
+
+  function isExternalHttpUrl(url) {
+    return /^https?:\/\//i.test(url || "");
   }
 
   function sanitizeImageUrl(url) {
@@ -61,7 +66,7 @@
     if (!el) return;
     const safe = sanitizeUrl(url, fallback || "#");
     el.setAttribute("href", safe);
-    if (safe.startsWith("#")) {
+    if (!isExternalHttpUrl(safe)) {
       el.removeAttribute("target");
       el.removeAttribute("rel");
     } else {
@@ -255,7 +260,7 @@
         if (safeHref) {
           const btn = createEl("a", "update-cta-btn");
           btn.href = safeHref;
-          if (!safeHref.startsWith("#")) {
+          if (isExternalHttpUrl(safeHref)) {
             btn.target = "_blank";
             btn.rel = "noopener noreferrer";
           }
@@ -461,9 +466,9 @@
       lecSpan.appendChild(createEl("span", "lectures-text", item.lectures || ""));
 
       const link = createEl("a", "btn-open-chap");
-      const safeHref = sanitizeUrl(item.linkUrl, "https://www.youtube.com/@Mouid92");
+      const safeHref = sanitizeUrl(item.linkUrl, "chapters/ch01.html");
       link.href = safeHref;
-      if (!safeHref.startsWith("#")) {
+      if (isExternalHttpUrl(safeHref)) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
       }
@@ -608,9 +613,26 @@
     setText("footerNote", brand.footerNote);
   }
 
+  function initAnalyticsFromConfig(data) {
+    const gid = data && data.seo && typeof data.seo.ga4MeasurementId === "string"
+      ? data.seo.ga4MeasurementId.trim()
+      : "";
+    if (!/^G-[A-Z0-9]{6,}$/i.test(gid) || document.getElementById("rpGa4Script") || document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
+    const s = document.createElement("script");
+    s.id = "rpGa4Script";
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gid);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", gid);
+  }
+
   function applySiteData(data) {
     if (!data || typeof data !== "object") return;
     currentData = data;
+    initAnalyticsFromConfig(data);
     renderBrandAndHero(data);
     renderAnnouncementBar(data.announcementBar);
     renderPostsGrid(data);

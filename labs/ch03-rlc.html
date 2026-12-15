@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>التجربة التفاعلية: التيار المتناوب | معمل أ. مؤيد سليم الزيدي</title>
+  <meta name="description" content="اختبار سلوك دائرة RLC المتوالية عند تغيير التردد f والمقاومة R والحث L والسعة C، ورصد تغير X_L و X_C والممانعة Z وعامل القدرة cosφ ونقطة الرنين f_r بيانياً.">
+  <link rel="canonical" href="https://2ee2.github.io/mouid/labs/ch03-rlc.html">
+  <link rel="alternate" hreflang="ar-IQ" href="https://2ee2.github.io/mouid/labs/ch03-rlc.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="google-site-verification" content="wGzYdjun5SB2AdBt3t5lPE3Clv3845Kvg0IFnVvQqvA">
+  <meta name="msvalidate.01" content="DA63EF9358EDD738744AE5A736B9E90F">
+  <meta name="theme-color" content="#020414">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>⚛️</text></svg>">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_IQ">
+  <meta property="og:site_name" content="مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء">
+  <meta property="og:url" content="https://2ee2.github.io/mouid/labs/ch03-rlc.html">
+  <meta property="og:title" content="التجربة التفاعلية: التيار المتناوب | معمل أ. مؤيد سليم الزيدي">
+  <meta property="og:description" content="اختبار سلوك دائرة RLC المتوالية عند تغيير التردد f والمقاومة R والحث L والسعة C، ورصد تغير X_L و X_C والممانعة Z وعامل القدرة cosφ ونقطة الرنين f_r بيانياً.">
+  <meta property="og:image" content="https://2ee2.github.io/mouid/img/teacher.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="التجربة التفاعلية: التيار المتناوب | معمل أ. مؤيد سليم الزيدي">
+  <meta name="twitter:description" content="اختبار سلوك دائرة RLC المتوالية عند تغيير التردد f والمقاومة R والحث L والسعة C، ورصد تغير X_L و X_C والممانعة Z وعامل القدرة cosφ ونقطة الرنين f_r بيانياً.">
+  <meta name="twitter:image" content="https://2ee2.github.io/mouid/img/teacher.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Fira+Code:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "محاكي الفصل الثالث: دوائر التيار المتناوب",
+      "description": "اختبار سلوك دائرة RLC المتوالية عند تغيير التردد f والمقاومة R والحث L والسعة C، ورصد تغير X_L و X_C والممانعة Z وعامل القدرة cosφ ونقطة الرنين f_r بيانياً.",
+      "learningResourceType": "Interactive Simulation",
+      "inLanguage": "ar-IQ",
+      "author": {
+        "@type": "Person",
+        "@id": "https://2ee2.github.io/mouid/#person",
+        "name": "مؤيد سليم الزيدي",
+        "url": "https://2ee2.github.io/mouid/about.html",
+        "jobTitle": "مدرّس فيزياء السادس العلمي",
+        "image": "https://2ee2.github.io/mouid/img/teacher.jpg"
+      },
+      "provider": {
+        "@type": "EducationalOrganization",
+        "@id": "https://2ee2.github.io/mouid/#organization",
+        "name": "بوابة أوائل العراق – معسكر الفيزياء",
+        "url": "https://2ee2.github.io/mouid/",
+        "logo": "https://2ee2.github.io/mouid/img/teacher.jpg"
+      },
+      "url": "https://2ee2.github.io/mouid/labs/ch03-rlc.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": "https://2ee2.github.io/mouid/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "المعمل التفاعلي الشامل",
+          "item": "https://2ee2.github.io/mouid/lab.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "تجربة التيار المتناوب",
+          "item": "https://2ee2.github.io/mouid/labs/ch03-rlc.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KR4SF2P59W"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KR4SF2P59W');</script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">تخطَّ إلى المحتوى</a>
+  <canvas id="physicsCanvas"></canvas>
+  <header class="holo-nav-container">
+    <nav class="holo-nav" aria-label="القائمة الرئيسية">
+      <a href="../index.html" class="brand-capsule">
+        <div class="holo-atom-core"><i class="fas fa-atom"></i></div>
+        <div class="brand-text">
+          <span style="font-size:0.96rem; font-weight:900; color:var(--text-pure);">أ. مؤيد سليم الزيدي</span>
+          <span>بوابة أوائل العراق • معسكر الفيزياء</span>
+        </div>
+      </a>
+      <ul class="holo-links">
+        <li><a href="../index.html" class="">الرئيسية</a></li>
+        <li><a href="../index.html#matrix" class="">فصول المنهج</a></li>
+        <li><a href="../lab.html" class="active">المعمل الشامل</a></li>
+        <li><a href="../library.html" class="">المكتبة المجانية</a></li>
+        <li><a href="../results.html" class="">نتائج الأوائل</a></li>
+        <li><a href="../about.html" class="">السيرة الذاتية</a></li>
+        <li><a href="../search.html" class="">بحث</a></li>
+      </ul>
+      <div class="holo-actions">
+        <button class="theme-toggle-orb" id="themeOrb" aria-label="تبديل المود"><i class="fas fa-moon"></i></button>
+        <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse">
+          <i class="fab fa-telegram-plane"></i>
+          <span>التليكرام</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <a href="../index.html">الرئيسية</a>
+      <a href="../index.html#matrix">فصول المنهج</a>
+      <a href="../lab.html">المعمل الشامل</a>
+      <a href="../library.html">المكتبة المجانية</a>
+      <a href="../results.html">نتائج الأوائل</a>
+      <a href="../about.html">السيرة الذاتية</a>
+      <a href="../search.html">بحث</a>
+    </div>
+  </header>
+<main class="page-shell" id="mainContent">
+  <div class="quantum-container">
+    <nav class="breadcrumbs" aria-label="مسار التنقل">
+    <a href="../index.html">الرئيسية</a> <span aria-hidden="true">/</span> <a href="../lab.html">المعمل التفاعلي الشامل</a> <span aria-hidden="true">/</span> <span aria-current="page" style="color:var(--maroon-glow);">تجربة التيار المتناوب</span>
+  </nav>
+    <article class="page-hero-card">
+      <span class="lab-badge">INTERACTIVE LAB • CH-03</span>
+      <h1>المعمل التفاعلي: الفصل الثالث: دوائر التيار المتناوب</h1>
+      <p class="page-hero-lead">اختبار سلوك دائرة RLC المتوالية عند تغيير التردد f والمقاومة R والحث L والسعة C، ورصد تغير X_L و X_C والممانعة Z وعامل القدرة cosφ ونقطة الرنين f_r بيانياً.</p>
+      <div class="subpage-links-row">
+        <a href="../lab.html#ch03" class="btn-glass-holo"><i class="fas fa-th-large"></i> <span>فتح المعمل الشامل لكل الفصول</span></a>
+        <a href="../chapters/ch03.html" class="btn-glass-holo"><i class="fas fa-book"></i> <span>العودة لصفحة الفصل</span></a>
+      </div>
+    </article>
+
+    <section class="lab-sim-shell" data-lab-root="1" data-lab-chapter="ch03"></section>
+
+    <section class="glass-panel accent" style="margin-top:28px;">
+      <h2><i class="fas fa-calculator"></i> مثال محلول ومدقق علمياً</h2>
+      <p>دائرة توالي تحتوي R = 30 Ω و X_L = 70 Ω و X_C = 30 Ω بمصدر V = 100 V: يكون (X_L - X_C) = 40 Ω، والممانعة Z = √(30² + 40²) = 50 Ω، والتيار I = 100 / 50 = 2 A، وعامل القدرة cosφ = 30 / 50 = 0.6.</p>
+    </section>
+
+    <section class="glass-panel">
+      <h2><i class="fas fa-square-root-alt"></i> المعادلات المستخدمة في التجربة</h2>
+      <div class="laws-grid">
+        <div class="law-card">
+          <div class="law-card-head"><strong>الرادة الحثية</strong><span class="law-unit">أوم (Ω)</span></div>
+          <div class="law-formula">X_L = ω · L = 2π · f · L</div>
+          <p class="law-notes">تتناسب طردياً مع التردد f ومعامل الحث الذاتي L</p>
+        </div>
+        <div class="law-card">
+          <div class="law-card-head"><strong>الرادة السعوية</strong><span class="law-unit">أوم (Ω)</span></div>
+          <div class="law-formula">X_C = 1 / (ω · C) = 1 / (2π · f · C)</div>
+          <p class="law-notes">تتناسب عكسياً مع التردد f والسعة C</p>
+        </div>
+        <div class="law-card">
+          <div class="law-card-head"><strong>الممانعة الكلية (توالي)</strong><span class="law-unit">أوم (Ω)</span></div>
+          <div class="law-formula">Z = √(R² + (X_L - X_C)²)</div>
+          <p class="law-notes">في الرنين تصبح X_L = X_C وتكون الممانعة Z = R أقل ما يمكن</p>
+        </div>
+        <div class="law-card">
+          <div class="law-card-head"><strong>زاوية فرق الطور وعامل القدرة</strong><span class="law-unit">بدون وحدة</span></div>
+          <div class="law-formula">tanφ = (X_L - X_C)/R | Pf = cosφ = R/Z</div>
+          <p class="law-notes">عندما X_L &gt; X_C تكون الخواص حثية (φ موجبة)، وعندما X_C &gt; X_L تكون سعوية (φ سالبة)</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="quantum-footer">
+    <div class="quantum-container">
+      <div class="footer-inner-grid">
+        <div>
+          <a href="../index.html" class="brand-capsule" style="margin-bottom: 14px;">
+            <div class="holo-atom-core"><i class="fas fa-atom"></i></div>
+            <div class="brand-text">
+              <h3>أ. مؤيد سليم الزيدي</h3>
+              <span>بوابة أوائل العراق • معسكر الفيزياء</span>
+            </div>
+          </a>
+          <p style="font-size:0.9rem; color:var(--text-dim); line-height: 1.8;">المرجع التعليمي المتكامل لفيزياء السادس العلمي في العراق: شرح المنهج الوزاري الموحد، محاكاة تفاعلية لجميع الفصول التسعة، مكتبة القوانين والوزاريات، وأرشيف نتائج الطلبة.</p>
+          <div class="footer-social-hubs">
+            <a href="https://www.youtube.com/@Mouid92" target="_blank" rel="noopener noreferrer" class="hub-btn" title="يوتيوب"><i class="fab fa-youtube"></i></a>
+            <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="hub-btn" title="تليكرام"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://www.instagram.com/mouiad.92/?hl=ar" target="_blank" rel="noopener noreferrer" class="hub-btn" title="انستغرام"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">أقسام المرجع</h4>
+          <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+            <li><a href="../about.html" style="text-decoration:none; color:var(--text-dim);">السيرة الذاتية والمؤهلات</a></li>
+            <li><a href="../lab.html" style="text-decoration:none; color:var(--text-dim);">المعمل التفاعلي الشامل</a></li>
+            <li><a href="../library.html" style="text-decoration:none; color:var(--text-dim);">مكتبة القوانين والوزاريات</a></li>
+            <li><a href="../results.html" style="text-decoration:none; color:var(--text-dim);">أرشيف نتائج الأوائل</a></li>
+            <li><a href="../search.html" style="text-decoration:none; color:var(--text-dim);">محرك البحث الداخلي</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">الفصول التسعة</h4>
+          <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+            <li><a href="../chapters/ch01.html" style="text-decoration:none; color:var(--text-dim);">1. المتسعات</a></li>
+            <li><a href="../chapters/ch02.html" style="text-decoration:none; color:var(--text-dim);">2. الحث الكهرومغناطيسي</a></li>
+            <li><a href="../chapters/ch03.html" style="text-decoration:none; color:var(--text-dim);">3. التيار المتناوب</a></li>
+            <li><a href="../chapters/ch04.html" style="text-decoration:none; color:var(--text-dim);">4. الموجات الكهرومغناطيسية</a></li>
+            <li><a href="../chapters/ch05.html" style="text-decoration:none; color:var(--text-dim);">5. البصريات الفيزيائية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">بقية الفصول والقنوات</h4>
+          <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem; margin-bottom: 14px;">
+            <li><a href="../chapters/ch06.html" style="text-decoration:none; color:var(--text-dim);">6. الفيزياء الحديثة</a></li>
+            <li><a href="../chapters/ch07.html" style="text-decoration:none; color:var(--text-dim);">7. إلكترونيات الحالة الصلبة</a></li>
+            <li><a href="../chapters/ch08.html" style="text-decoration:none; color:var(--text-dim);">8. الأطياف الذرية والليزر</a></li>
+            <li><a href="../chapters/ch09.html" style="text-decoration:none; color:var(--text-dim);">9. الفيزياء النووية</a></li>
+          </ul>
+          <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse" style="font-size:0.84rem; padding: 9px 16px;">
+            <i class="fab fa-telegram-plane"></i>
+            <span>قناة التليكرام الرسمية</span>
+          </a>
+        </div>
+      </div>
+      <div style="padding-top: 22px; border-top: 1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--text-ghost); flex-wrap:wrap; gap:12px;">
+        <p>© 2026 - 2027 مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء.</p>
+        <p>المرجع التعليمي الرقمي لطلبة السادس العلمي في العراق 🇮🇶</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script src="../js/labs-engine.js"></script>
+</body>
+</html>

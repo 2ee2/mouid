@@ -1,0 +1,32 @@
+# Robots Policy for مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /scripts/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+Disallow: /scripts/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+Disallow: /scripts/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin.html
+Disallow: /scripts/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin.html
+Disallow: /scripts/
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /scripts/
+
+Sitemap: https://2ee2.github.io/mouid/sitemap.xml
