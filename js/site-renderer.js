@@ -449,6 +449,7 @@
     chapters.items.forEach(function (item, idx) {
       const card = createEl("div", "matrix-card");
       card.dataset.chapterIndex = String(idx);
+      card.dataset.num = String(idx + 1).padStart(2, "0");
 
       const topWrap = createEl("div");
       const topBar = createEl("div", "matrix-card-top");
@@ -465,6 +466,17 @@
       lecSpan.appendChild(document.createTextNode(" "));
       lecSpan.appendChild(createEl("span", "lectures-text", item.lectures || ""));
 
+      const actions = createEl("div", "matrix-card-actions");
+
+      const courseUrl = sanitizeUrl(item.courseUrl, chapters.playlistsHubUrl || "https://www.youtube.com/@Mouid92/playlists");
+      const ytLink = createEl("a", "btn-course-yt");
+      ytLink.href = courseUrl;
+      ytLink.target = "_blank";
+      ytLink.rel = "noopener noreferrer";
+      ytLink.appendChild(createEl("i", "fab fa-youtube"));
+      ytLink.appendChild(document.createTextNode(" "));
+      ytLink.appendChild(createEl("span", "", item.courseText || "كورس الفصل"));
+
       const link = createEl("a", "btn-open-chap");
       const safeHref = sanitizeUrl(item.linkUrl, "chapters/ch01.html");
       link.href = safeHref;
@@ -476,8 +488,11 @@
       link.appendChild(document.createTextNode(" "));
       link.appendChild(createEl("i", "fas fa-arrow-left"));
 
+      actions.appendChild(ytLink);
+      actions.appendChild(link);
+
       footer.appendChild(lecSpan);
-      footer.appendChild(link);
+      footer.appendChild(actions);
 
       card.appendChild(topWrap);
       card.appendChild(footer);
@@ -485,6 +500,11 @@
 
       if (!isInitialSyncPass) attachCardTilt(card);
     });
+
+    const ytHubBtn = document.getElementById("chaptersPlaylistsHubBtn");
+    if (ytHubBtn) {
+      ytHubBtn.href = sanitizeUrl(chapters.playlistsHubUrl, "https://www.youtube.com/@Mouid92/playlists");
+    }
   }
 
   function renderRoadmap(data) {
@@ -643,6 +663,12 @@
     renderVip(data);
     renderFame(data);
     renderFooter(data);
+    if (typeof window.__RP_RENDER_BOOKSTORES__ === "function") {
+      window.__RP_RENDER_BOOKSTORES__();
+    }
+    if (typeof window.__RP_RENDER_SHOWCASE__ === "function") {
+      window.__RP_RENDER_SHOWCASE__();
+    }
   }
 
   function getAdminDraft() {

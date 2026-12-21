@@ -75,7 +75,7 @@ function renderHead({ title, description, relPath, prefix, ogType, schemaGraph, 
     : `<!-- Google Analytics 4: أضف G-XXXXXXXXXX في data/site-data.json لتفعيل التتبع تلقائياً -->`;
 
   return `<!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
@@ -85,7 +85,7 @@ function renderHead({ title, description, relPath, prefix, ogType, schemaGraph, 
   <link rel="alternate" hreflang="ar-IQ" href="${esc(canonical)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   ${verificationTags}
-  <meta name="theme-color" content="#020414">
+  <meta name="theme-color" content="#f5eddc">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>⚛️</text></svg>">
   <meta property="og:type" content="${esc(ogType || "website")}">
   <meta property="og:locale" content="ar_IQ">
@@ -100,20 +100,37 @@ function renderHead({ title, description, relPath, prefix, ogType, schemaGraph, 
   <meta name="twitter:image" content="${esc(`${baseUrl}/img/teacher.jpg`)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Fira+Code:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&family=Fira+Code:wght@500;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&family=Fira+Code:wght@500;800&display=swap"></noscript>
+  <script>(function(){try{var t=localStorage.getItem("quantum_theme_v3");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
   <link rel="stylesheet" href="${prefix}css/style.css">
   <link rel="stylesheet" href="${prefix}css/pages.css">
+  <link rel="stylesheet" href="${prefix}css/theme-v2.css">
   ${extraStyles || ""}
   ${jsonLdScript({ "@context": "https://schema.org", "@graph": schemaGraph })}
   ${gaSnippet}
 </head>`;
 }
 
+const ATOM_SVG = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(32 16 16)" stroke="#00f0ff" stroke-width="1.8" opacity=".95"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-32 16 16)" stroke="#fbbf24" stroke-width="1.8" opacity=".9"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(90 16 16)" stroke="#ffffff" stroke-width="1.6" opacity=".82"/><circle cx="16" cy="16" r="3.1" fill="#ffffff"/></svg>`;
+
+function renderChapterPager(idx, getUrl, getLabel) {
+  const prev = idx > 0 ? currData.chapters[idx - 1] : null;
+  const next = idx < currData.chapters.length - 1 ? currData.chapters[idx + 1] : null;
+  return `<nav class="chapter-pager" aria-label="التنقل بين الفصول">
+      ${prev ? `<a href="${getUrl(prev)}"><i class="fas fa-arrow-right"></i> <span>السابق: ${esc(getLabel(prev))}</span></a>` : `<span></span>`}
+      ${next ? `<a href="${getUrl(next)}"><span>التالي: ${esc(getLabel(next))}</span> <i class="fas fa-arrow-left"></i></a>` : `<span></span>`}
+    </nav>`;
+}
+
 function renderHeader(prefix, activeNav) {
   const nav = [
     { href: `${prefix}index.html`, label: "الرئيسية", key: "home" },
     { href: `${prefix}index.html#matrix`, label: "فصول المنهج", key: "chapters" },
+    { href: `${prefix}bookstores.html`, label: "مراكز الملازم", key: "bookstores" },
+    { href: `${prefix}galas.html`, label: "الحفلات والإنجازات", key: "galas" },
     { href: `${prefix}lab.html`, label: "المعمل الشامل", key: "lab" },
     { href: `${prefix}library.html`, label: "المكتبة المجانية", key: "library" },
     { href: `${prefix}results.html`, label: "نتائج الأوائل", key: "results" },
@@ -127,7 +144,7 @@ function renderHeader(prefix, activeNav) {
   <header class="holo-nav-container">
     <nav class="holo-nav" aria-label="القائمة الرئيسية">
       <a href="${prefix}index.html" class="brand-capsule">
-        <div class="holo-atom-core"><i class="fas fa-atom"></i></div>
+        <div class="holo-atom-core">${ATOM_SVG}</div>
         <div class="brand-text">
           <span style="font-size:0.96rem; font-weight:900; color:var(--text-pure);">أ. مؤيد سليم الزيدي</span>
           <span>بوابة أوائل العراق • معسكر الفيزياء</span>
@@ -159,7 +176,7 @@ function renderFooter(prefix, extraScripts) {
       <div class="footer-inner-grid">
         <div>
           <a href="${prefix}index.html" class="brand-capsule" style="margin-bottom: 14px;">
-            <div class="holo-atom-core"><i class="fas fa-atom"></i></div>
+            <div class="holo-atom-core">${ATOM_SVG}</div>
             <div class="brand-text">
               <h3>أ. مؤيد سليم الزيدي</h3>
               <span>بوابة أوائل العراق • معسكر الفيزياء</span>
@@ -176,6 +193,8 @@ function renderFooter(prefix, extraScripts) {
           <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">أقسام المرجع</h4>
           <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
             <li><a href="${prefix}about.html" style="text-decoration:none; color:var(--text-dim);">السيرة الذاتية والمؤهلات</a></li>
+            <li><a href="${prefix}bookstores.html" style="text-decoration:none; color:var(--text-dim);">مراكز بيع الملازم في العراق</a></li>
+            <li><a href="${prefix}galas.html" style="text-decoration:none; color:var(--text-dim);">حفلات الأوائل والإنجازات</a></li>
             <li><a href="${prefix}lab.html" style="text-decoration:none; color:var(--text-dim);">المعمل التفاعلي الشامل</a></li>
             <li><a href="${prefix}library.html" style="text-decoration:none; color:var(--text-dim);">مكتبة القوانين والوزاريات</a></li>
             <li><a href="${prefix}results.html" style="text-decoration:none; color:var(--text-dim);">أرشيف نتائج الأوائل</a></li>
@@ -199,13 +218,17 @@ function renderFooter(prefix, extraScripts) {
           </a>
         </div>
       </div>
-      <div style="padding-top: 22px; border-top: 1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--text-ghost); flex-wrap:wrap; gap:12px;">
+      <div class="footer-bottom-bar">
         <p>${esc(siteData.brand.copyright)}</p>
-        <p>${esc(siteData.brand.footerNote)}</p>
+        <div class="footer-meta-credits">
+          <p>${esc(siteData.brand.footerNote)}</p>
+          <span class="codx-credit-pill"><i class="fas fa-code"></i> تطوير: <strong>CoDx-Studio</strong></span>
+        </div>
       </div>
     </div>
   </footer>
   <script src="${prefix}js/main.js"></script>
+  <script src="${prefix}js/nav-v2.js"></script>
   ${extraScripts || ""}
 </body>
 </html>`;
@@ -230,7 +253,8 @@ const sitemapUrls = [`${baseUrl}/`];
 // =======================================================
 // 1. Standalone Chapter Pages (chapters/ch01.html .. ch09.html)
 // =======================================================
-for (const ch of currData.chapters) {
+for (let ci = 0; ci < currData.chapters.length; ci++) {
+  const ch = currData.chapters[ci];
   const relPath = `chapters/${ch.slug}.html`;
   sitemapUrls.push(`${baseUrl}/${relPath}`);
   const bc = [
@@ -274,7 +298,8 @@ for (const ch of currData.chapters) {
         <span class="page-meta-pill"><i class="fas fa-award"></i> الوزن الوزاري: ${esc(ch.weight)}</span>
       </div>
       <div class="subpage-links-row">
-        <a href="../lectures/${ch.lecturesSlug}.html" class="btn-quantum-pulse"><i class="fab fa-youtube"></i> <span>محاضرات الفصل</span></a>
+        <a href="${esc(ch.courseUrl || "https://www.youtube.com/@Mouid92/playlists")}" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse"><i class="fab fa-youtube"></i> <span>كورس الفصل على يوتيوب</span></a>
+        <a href="../lectures/${ch.lecturesSlug}.html" class="btn-glass-holo"><i class="fas fa-play-circle"></i> <span>خطة محاضرات الفصل</span></a>
         <a href="../labs/${ch.labSlug}.html" class="btn-glass-holo"><i class="fas fa-flask"></i> <span>التجربة التفاعلية للفصل</span></a>
         <a href="../articles/${ch.articleSlug}.html" class="btn-glass-holo"><i class="fas fa-file-alt"></i> <span>المقال التعليمي والوزاريات</span></a>
       </div>
@@ -282,9 +307,9 @@ for (const ch of currData.chapters) {
 
     <section class="glass-panel accent">
       <h2><i class="fas fa-list-check"></i> المفردات المعتمدة في المنهج العراقي الموحد</h2>
-      <ul class="clean-list">
-        ${ch.topics.map((t) => `<li><i class="fas fa-check-circle"></i> <span>${esc(t)}</span></li>`).join("\n        ")}
-      </ul>
+      <ol class="syllabus-grid">
+        ${ch.topics.map((t, idx) => `<li><span class="syllabus-num">${String(idx + 1).padStart(2, "0")}</span> <span>${esc(t)}</span></li>`).join("\n        ")}
+      </ol>
     </section>
 
     <section class="glass-panel">
@@ -307,6 +332,7 @@ for (const ch of currData.chapters) {
         </div>`).join("\n        ")}
       </div>
     </section>
+    ${renderChapterPager(ci, (c) => `${c.slug}.html`, (c) => c.title)}
   </div>
 </main>`;
 
@@ -326,7 +352,8 @@ for (const ch of currData.chapters) {
 // =======================================================
 // 2. Standalone Lecture Pages (lectures/ch01-lectures.html ..)
 // =======================================================
-for (const ch of currData.chapters) {
+for (let ci = 0; ci < currData.chapters.length; ci++) {
+  const ch = currData.chapters[ci];
   const relPath = `lectures/${ch.lecturesSlug}.html`;
   sitemapUrls.push(`${baseUrl}/${relPath}`);
   const title = `محاضرات ${ch.title} | فيزياء السادس العلمي — أ. مؤيد سليم الزيدي`;
@@ -359,10 +386,11 @@ for (const ch of currData.chapters) {
       <h1>محاضرات ${esc(ch.fullTitle)}</h1>
       <p class="page-hero-lead">${esc(desc)}</p>
       <div class="subpage-links-row">
-        <a href="https://www.youtube.com/@Mouid92" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse">
+        <a href="${esc(ch.courseUrl || "https://www.youtube.com/@Mouid92/playlists")}" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse">
           <i class="fab fa-youtube"></i>
-          <span>مشاهدة المحاضرات على قناة @Mouid92</span>
+          <span>مشاهدة كورس ${esc(ch.title)} على يوتيوب</span>
         </a>
+        <a href="${esc(ch.playlistsHubUrl || "https://www.youtube.com/@Mouid92/playlists")}" target="_blank" rel="noopener noreferrer" class="btn-glass-holo"><i class="fas fa-list-ul"></i> <span>كل قوائم التشغيل @Mouid92</span></a>
         <a href="../chapters/${ch.slug}.html" class="btn-glass-holo"><i class="fas fa-book"></i> <span>صفحة الفصل والقوانين</span></a>
         <a href="../labs/${ch.labSlug}.html" class="btn-glass-holo"><i class="fas fa-flask"></i> <span>تجربة المحاكاة للفصل</span></a>
       </div>
@@ -374,6 +402,7 @@ for (const ch of currData.chapters) {
         ${ch.lectureTopics.map((lt) => `<li><i class="fas fa-video"></i> <span>${esc(lt)}</span></li>`).join("\n        ")}
       </ul>
     </section>
+    ${renderChapterPager(ci, (c) => `${c.lecturesSlug}.html`, (c) => `محاضرات ${c.title}`)}
   </div>
 </main>`;
 
@@ -393,7 +422,8 @@ for (const ch of currData.chapters) {
 // =======================================================
 // 3. Standalone Interactive Lab Pages (labs/ch01-capacitor.html ..)
 // =======================================================
-for (const ch of currData.chapters) {
+for (let ci = 0; ci < currData.chapters.length; ci++) {
+  const ch = currData.chapters[ci];
   const relPath = `labs/${ch.labSlug}.html`;
   sitemapUrls.push(`${baseUrl}/${relPath}`);
   const title = `التجربة التفاعلية: ${ch.title} | معمل أ. مؤيد سليم الزيدي`;
@@ -448,6 +478,7 @@ for (const ch of currData.chapters) {
         </div>`).join("\n        ")}
       </div>
     </section>
+    ${renderChapterPager(ci, (c) => `${c.labSlug}.html`, (c) => `تجربة ${c.title}`)}
   </div>
 </main>`;
 
@@ -467,7 +498,8 @@ for (const ch of currData.chapters) {
 // =======================================================
 // 4. Standalone Educational Articles (articles/ch01-dielectrics-guide.html ..)
 // =======================================================
-for (const ch of currData.chapters) {
+for (let ci = 0; ci < currData.chapters.length; ci++) {
+  const ch = currData.chapters[ci];
   const relPath = `articles/${ch.articleSlug}.html`;
   sitemapUrls.push(`${baseUrl}/${relPath}`);
   const art = ch.article;
@@ -532,6 +564,7 @@ for (const ch of currData.chapters) {
         <a href="../labs/${ch.labSlug}.html" class="btn-glass-holo"><i class="fas fa-flask"></i> <span>تشغيل محاكي الفصل</span></a>
       </div>
     </section>
+    ${renderChapterPager(ci, (c) => `${c.articleSlug}.html`, (c) => c.title)}
   </div>
 </main>`;
 
@@ -570,6 +603,7 @@ for (const ch of currData.chapters) {
     </article>
 
     <div data-lab-root="1"></div>
+    <div data-lab3d-root="1"></div>
 
     <section class="glass-panel" style="margin-top:32px;">
       <h2><i class="fas fa-external-link-alt"></i> صفحات التجارب المستقلة لكل فصل</h2>
@@ -596,7 +630,7 @@ for (const ch of currData.chapters) {
         { "@type": "LearningResource", "name": title, "description": desc, "author": personRef(), "provider": orgRef(), "url": `${baseUrl}/${relPath}` },
         makeBreadcrumbsSchema(bc)
       ]
-    }) + "\n" + renderHeader("", "lab") + "\n" + body + "\n" + renderFooter("", `<script src="js/labs-engine.js"></script>`)
+    }) + "\n" + renderHeader("", "lab") + "\n" + body + "\n" + renderFooter("", `<script src="js/site-data.js"></script>\n  <script src="js/labs-engine.js"></script>\n  <script src="js/lab3d-engine.js"></script>\n  <script src="js/showcase.js"></script>`)
   );
 }
 
@@ -625,6 +659,10 @@ for (const ch of currData.chapters) {
         <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="btn-glass-holo"><i class="fab fa-telegram-plane"></i> <span>ملفات وملازم التليكرام</span></a>
       </div>
     </article>
+
+    <nav class="chapter-jump-strip" aria-label="الانتقال السريع بين الفصول">
+      ${currData.chapters.map((c) => `<a href="#${c.slug}" class="chapter-jump-pill">${c.num}. ${esc(c.title)}</a>`).join("\n      ")}
+    </nav>
 
     ${currData.chapters.map((c) => `<section class="glass-panel accent" id="${c.slug}">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -682,12 +720,18 @@ for (const ch of currData.chapters) {
     ${renderBreadcrumbsHtml("", bc)}
     <article class="page-hero-card">
       <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
-        <img src="img/teacher.jpg" alt="الأستاذ مؤيد سليم الزيدي" width="140" height="140" style="border-radius:50%; border:3px solid var(--maroon-glow);">
-        <div>
+        <img src="img/teacher.jpg" alt="الأستاذ مؤيد سليم الزيدي" width="140" height="140" style="border-radius:50%; border:3px solid var(--maroon-glow); box-shadow: 0 0 28px rgba(190, 24, 75, 0.45);">
+        <div style="flex:1; min-width:260px;">
           <span class="lab-badge">PROFILE & QUALIFICATIONS</span>
           <h1>الأستاذ مؤيد سليم الزيدي</h1>
           <p class="page-hero-lead">${esc(siteData.about.role)} — ${esc(siteData.about.bio)}</p>
         </div>
+      </div>
+      <div class="about-stats-row" style="margin-top:24px;">
+        <div class="about-stat"><strong class="stat-plus">1800</strong><span>درجة 100 (2026)</span></div>
+        <div class="about-stat"><strong>245</strong><span>أوائل العراق (2026)</span></div>
+        <div class="about-stat"><strong class="stat-plus">1.19M</strong><span>مشترك يوتيوب</span></div>
+        <div class="about-stat"><strong class="stat-plus">228M</strong><span>مشاهدة تعليمية</span></div>
       </div>
     </article>
 
@@ -755,6 +799,12 @@ for (const ch of currData.chapters) {
       <span class="lab-badge">VERIFIED HONOR ARCHIVE</span>
       <h1>أرشيف نتائج الطلاب والأوائل لكل سنة ودور</h1>
       <p class="page-hero-lead">${esc(siteData.resultsArchive.summaryNote)}</p>
+      <div class="about-stats-row" style="margin-top:24px;">
+        <div class="about-stat"><strong class="stat-plus">1800</strong><span>طالب نال 100 في الفيزياء (2026)</span></div>
+        <div class="about-stat"><strong>245</strong><span>من أوائل العراق للدورين (2026)</span></div>
+        <div class="about-stat"><strong>9</strong><span>فصول منهج موحد مغطاة بالكامل</span></div>
+        <div class="about-stat"><strong>2018</strong><span>بداية العطاء على يوتيوب</span></div>
+      </div>
     </article>
 
     <section class="glass-panel accent">
@@ -772,10 +822,10 @@ for (const ch of currData.chapters) {
           </thead>
           <tbody id="resultsArchiveTbody">
             ${siteData.resultsArchive.records.map((r) => `<tr>
-              <td><strong>${esc(r.year)}</strong></td>
+              <td><strong class="kpi-gold-pill">${esc(r.year)}</strong></td>
               <td>${esc(r.round)}</td>
               <td><span class="fame-score-pill" style="margin-top:0;">${esc(r.hundredsCount)}</span></td>
-              <td><strong>${esc(r.topIraqCount)}</strong></td>
+              <td><strong class="kpi-gold-pill">${esc(r.topIraqCount)}</strong></td>
               <td>${esc(r.verifiedStatus)} — ${esc(r.notes)}</td>
             </tr>`).join("\n            ")}
           </tbody>
@@ -812,6 +862,279 @@ for (const ch of currData.chapters) {
         makeBreadcrumbsSchema(bc)
       ]
     }) + "\n" + renderHeader("", "results") + "\n" + body + "\n" + renderFooter("")
+  );
+}
+
+// =======================================================
+// 8b. Verified Bookstores & Distribution Network Page (bookstores.html)
+// =======================================================
+{
+  const relPath = "bookstores.html";
+  sitemapUrls.push(`${baseUrl}/${relPath}`);
+  const bCfg = siteData.bookstores || {};
+  const stores = Array.isArray(bCfg.stores) ? bCfg.stores : [];
+  const title = "مراكز بيع ملازم الأستاذ مؤيد سليم الزيدي في العراق | وكلاء دار المشرق";
+  const desc = "دليل المكتبات المعتمدة ووكلاء مطبعة دار المشرق لبيع وتوصيل ملازم الفيزياء للأستاذ مؤيد سليم الزيدي في بغداد والمحافظات العراقية مع أرقام الهواتف والعناوين.";
+  const bc = [
+    { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
+    { name: "مراكز بيع الملازم", href: "bookstores.html", url: `${baseUrl}/${relPath}` }
+  ];
+
+  const body = `<main class="page-shell" id="mainContent">
+  <div class="quantum-container">
+    ${renderBreadcrumbsHtml("", bc)}
+    <article class="page-hero-card">
+      <span class="lab-badge">${esc(bCfg.eyebrow || "OFFICIAL BOOKSTORES")}</span>
+      <h1>مراكز بيع ملازم الأستاذ مؤيد سليم الزيدي في العراق</h1>
+      <p class="page-hero-lead">${esc(bCfg.subtitle || desc)}</p>
+      <div class="subpage-links-row">
+        <a href="https://wa.me/${esc(String(bCfg.whatsappDelivery || "9647744888822").replace(/[^0-9]/g, ""))}" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse"><i class="fab fa-whatsapp"></i> <span>توصيل دار المشرق: <span dir="ltr" style="unicode-bidi:isolate;">${esc(bCfg.whatsappDisplay || "0774 488 8822")}</span></span></a>
+        <a href="${esc(bCfg.telegramPartnerUrl || "https://t.me/sham1lib")}" target="_blank" rel="noopener noreferrer" class="btn-glass-holo"><i class="fab fa-telegram-plane"></i> <span>${esc(bCfg.telegramPartnerName || "مكتبة الشام")}</span></a>
+        <a href="${esc(bCfg.publisherUrl || "https://www.dar-almashreq.org")}" target="_blank" rel="noopener noreferrer" class="btn-glass-holo"><i class="fas fa-print"></i> <span>بوابة وكلاء دار المشرق (194+ مكتبة)</span></a>
+      </div>
+    </article>
+
+    <section class="glass-panel accent">
+      <h2 style="margin-bottom:18px;"><i class="fas fa-store"></i> ابحث عن أقرب مكتبة معتمدة حسب محافظتك</h2>
+      <div data-bookstores-root="1"></div>
+    </section>
+
+    <section class="glass-panel">
+      <h2><i class="fas fa-list"></i> الجدول المرجعي الكامل للمكتبات المعتمدة (للفهرسة والطباعة)</h2>
+      <div class="archive-table-wrap">
+        <table class="archive-table">
+          <thead>
+            <tr>
+              <th>المحافظة</th>
+              <th>المنطقة</th>
+              <th>اسم المكتبة / الوكيل</th>
+              <th>العنوان الكامل</th>
+              <th>الهاتف</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${stores.map((s) => `<tr>
+              <td><strong class="kpi-gold-pill">${esc(s.gov)}</strong></td>
+              <td>${esc(s.area)}</td>
+              <td><strong>${esc(s.name)}</strong></td>
+              <td>${esc(s.address)}</td>
+              <td style="direction:ltr; font-family:var(--font-mono);">${s.phone ? esc(s.phone) : "وكيل معتمد"}</td>
+            </tr>`).join("\n            ")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>`;
+
+  writeOut(
+    relPath,
+    renderHead({
+      title,
+      description: desc,
+      relPath,
+      prefix: "",
+      ogType: "website",
+      schemaGraph: [
+        {
+          "@type": "CollectionPage",
+          "name": title,
+          "description": desc,
+          "publisher": orgRef(),
+          "url": `${baseUrl}/${relPath}`,
+          "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": stores.length,
+            "itemListElement": stores.map((s, idx) => ({
+              "@type": "ListItem",
+              "position": idx + 1,
+              "name": `${s.name} (${s.gov} - ${s.area}): ${s.address}`
+            }))
+          }
+        },
+        makeBreadcrumbsSchema(bc)
+      ]
+    }) + "\n" + renderHeader("", "bookstores") + "\n" + body + "\n" + renderFooter("", `<script src="js/site-data.js"></script>\n  <script src="js/bookstores.js"></script>`)
+  );
+}
+
+// =======================================================
+// 8c. Galas, Honors & Documentary Articles (galas.html + 2 articles)
+// =======================================================
+{
+  const relPath = "galas.html";
+  sitemapUrls.push(`${baseUrl}/${relPath}`);
+  const galasCfg = siteData.galas || { items: [] };
+  const honorsCfg = siteData.honors || { shorts: [], articles: [] };
+  const title = "حفلات تخرج أوائل العراق والإنجازات التاريخية | أ. مؤيد سليم الزيدي";
+  const desc = "أرشيف حفلات تخرج أوائل العراق (2022–2026) في بغداد والموصل وكركوك وأربيل، واختيار السفير الفنلندي، وعضوية الاتحاد الدولي للفيزياء، والمختبرات الافتراضية.";
+  const bc = [
+    { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
+    { name: "الحفلات والإنجازات التاريخية", href: "galas.html", url: `${baseUrl}/${relPath}` }
+  ];
+  const body = `<main class="page-shell galas-royal-page" id="mainContent">
+  <div class="quantum-container">
+    ${renderBreadcrumbsHtml("", bc)}
+    <article class="galas-royal-hero">
+      <div class="galas-hero-spotlight" aria-hidden="true"></div>
+      <div class="galas-hero-inner">
+        <span class="lab-badge" id="galasEyebrow">${esc(galasCfg.eyebrow || "IRAQ TOPPERS GRADUATION GALAS")}</span>
+        <h1>موسوعة حفلات تخرج أوائل العراق والإنجازات الدولية</h1>
+        <p class="page-hero-lead">${esc(desc)}</p>
+        <div class="galas-kpi-strip">
+          <div class="galas-kpi-box"><strong>${(galasCfg.items || []).length}</strong><span>حفل تخرج مركزي</span></div>
+          <div class="galas-kpi-box"><strong>${(honorsCfg.shorts || []).length}</strong><span>اعتمادات وإنجازات دولية</span></div>
+          <div class="galas-kpi-box"><strong>2018 – 2026</strong><span>توثيق تاريخي متواصل</span></div>
+          <div class="galas-kpi-box"><strong>كل العراق</strong><span>بغداد • الموصل • كركوك • أربيل</span></div>
+        </div>
+        <div class="galas-jump-pills">
+          <a href="#galasStageSection" class="btn-quantum-pulse"><i class="fas fa-film"></i> <span>مسرح الحفلات</span></a>
+          <a href="#honorsStageSection" class="btn-glass-holo"><i class="fas fa-award"></i> <span>الإنجازات والوثائق</span></a>
+          <a href="lab.html" class="btn-glass-holo"><i class="fas fa-cube"></i> <span>المعمل التفاعلي 3D</span></a>
+        </div>
+      </div>
+    </article>
+
+    <section class="galas-showcase-panel" id="galasStageSection">
+      <div class="galas-panel-head">
+        <span class="lab-badge" style="margin-bottom:8px;">IRAQ TOPPERS CINEMA</span>
+        <h2 id="galasTitle"><i class="fas fa-graduation-cap"></i> مسرح حفلات تخرج أوائل العراق</h2>
+        <p id="galasSubtitle" style="color:var(--text-dim);">${esc(galasCfg.subtitle || "شاهد جميع حفلات تكريم أوائل العراق مباشرة داخل المسرح التفاعلي")}</p>
+      </div>
+      <div data-galas-root="1"></div>
+    </section>
+
+    <section class="galas-showcase-panel honors-panel" id="honorsStageSection">
+      <div class="galas-panel-head">
+        <span class="lab-badge" id="honorsEyebrow" style="margin-bottom:8px;">${esc(honorsCfg.eyebrow || "INTERNATIONAL HONORS & MILESTONES")}</span>
+        <h2 id="honorsTitle"><i class="fas fa-award"></i> الإنجازات التاريخية والاعتمادات الدولية</h2>
+        <p id="honorsSubtitle" style="color:var(--text-dim);">${esc(honorsCfg.subtitle || "اختيار السفير الفنلندي، التمثيل العراقي في المختبرات الافتراضية، وعضوية الاتحاد الدولي للفيزياء")}</p>
+      </div>
+      <div data-honors-root="1"></div>
+    </section>
+  </div>
+</main>`;
+
+  const videosSchema = (galasCfg.items || []).slice(0, 8).map((g) => ({
+    "@type": "VideoObject",
+    "name": g.title,
+    "description": g.title,
+    "thumbnailUrl": `https://i.ytimg.com/vi/${g.videoId}/hqdefault.jpg`,
+    "uploadDate": "2026-01-01T00:00:00+03:00",
+    "contentUrl": g.url,
+    "author": personRef(),
+    "publisher": orgRef()
+  }));
+
+  writeOut(
+    relPath,
+    renderHead({
+      title,
+      description: desc,
+      relPath,
+      prefix: "",
+      ogType: "website",
+      schemaGraph: [
+        { "@type": "CollectionPage", "name": title, "description": desc, "publisher": orgRef(), "url": `${baseUrl}/${relPath}` },
+        makeBreadcrumbsSchema(bc)
+      ].concat(videosSchema)
+    }) + "\n" + renderHeader("", "galas") + "\n" + body + "\n" + renderFooter("", `<script src="js/site-data.js"></script>\n  <script src="js/showcase.js"></script>`)
+  );
+}
+
+// Standalone Documentary Articles from Uploaded Archive Images
+const docArticles = [
+  {
+    relPath: "articles/pioneer-virtual-labs-2019.html",
+    title: "ممثلو العراق للتباحث مع الوفد التعليمي الصيني حول دخول أول المختبرات الافتراضية",
+    seoTitle: "توثيق ممثلي العراق مع الوفد التعليمي الصيني للمختبرات الافتراضية | أ. مؤيد سليم الزيدي",
+    desc: "وثيقة تاريخية بتاريخ 27 شباط 2019 لاجتماع الأستاذ مؤيد سليم الزيدي مع الوفد التعليمي الصيني للإعداد والتدريب على إدخال المختبرات الافتراضية للسبورة الذكية في العراق.",
+    date: "2019-02-27",
+    dateAr: "27 شباط 2019",
+    badge: "المختبرات الافتراضية",
+    imgPath: "img/archive/chinese-delegation-2019.jpg",
+    paragraphs: [
+      "تاريخنا وبكل عز وفخر: تم اختيارنا ممثلين عن العراق للتباحث مع الوفد التعليمي الصيني في دخول أول المختبرات الافتراضية للمدارس العراقية.",
+      "نص التوثيق المؤرّخ في 27 شباط 2019: «اليوم اجتماع ومناقشات مع الوفد التعليمي الصيني في الإعداد والتدريب حول المختبرات الافتراضية على السبورة الذكية المستخدمة في الدول المتقدمة، إن شاء الله عن قريب هذه التقنية المتقدمة تدخل إلى مدارسنا».",
+      "وقد تُوِّجت هذه الرؤية التعليمية بتطوير بيئة المعامل التفاعلية وتطبيق بوابة أوائل العراق لإدخال التعليم التفاعلي ثلاثي الأبعاد 3D لطلبة السادس العلمي في العراق."
+    ]
+  },
+  {
+    relPath: "articles/international-physics-union-2018.html",
+    title: "عضوية الاتحاد الدولي للفيزياء — ممثلاً عن جمهورية العراق",
+    seoTitle: "عضوية الأستاذ مؤيد سليم أرحيم حمزة في الاتحاد الدولي للفيزياء عن العراق",
+    desc: "وثيقة بطاقة عضوية الأستاذ مؤيد سليم أرحيم حمزة في الاتحاد الدولي للفيزياء (المكتب التنفيذي للأمانة العامة) ممثلاً عن جمهورية العراق بتاريخ إصدار 2018/6/16.",
+    date: "2018-06-16",
+    dateAr: "16 حزيران 2018",
+    badge: "الاتحاد الدولي للفيزياء",
+    imgPath: "img/archive/international-physics-union-2018.jpg",
+    paragraphs: [
+      "تاريخنا بكل فخر: عضوية الاتحاد الدولي للفيزياء — ممثل العراق.",
+      "نص بيان الأمانة العامة للمكتب التنفيذي للاتحاد الدولي للفيزياء: «الزملاء الزميلات الكرام: وبعد استيفاء كافة المتطلبات بشأن طلب العضوية نبارك للأستاذ مؤيد سليم أرحيم حمزة من جمهورية العراق للانضمام إلى مسيرة الاتحاد الدولي للفيزياء يداً بيد نحو تعليم أفضل».",
+      "بيانات بطاقة العضوية الموثقة: الاسم: مؤيد سليم أرحيم حمزة • الصفة: عضواً • الدولة: العراق • تاريخ الإصدار: 2018/6/16م."
+    ]
+  }
+];
+
+for (const doc of docArticles) {
+  sitemapUrls.push(`${baseUrl}/${doc.relPath}`);
+  const bc = [
+    { name: "الرئيسية", href: "../index.html", url: `${baseUrl}/` },
+    { name: "الحفلات والإنجازات", href: "../galas.html", url: `${baseUrl}/galas.html` },
+    { name: doc.title, href: doc.relPath.split("/")[1], url: `${baseUrl}/${doc.relPath}` }
+  ];
+  const body = `<main class="page-shell" id="mainContent">
+  <div class="quantum-container">
+    ${renderBreadcrumbsHtml("../", bc)}
+    <article class="page-hero-card">
+      <span class="lab-badge">${esc(doc.badge)} • ${esc(doc.dateAr)}</span>
+      <h1>${esc(doc.title)}</h1>
+      <p class="page-hero-lead">${esc(doc.desc)}</p>
+    </article>
+
+    <div class="content-grid-2">
+      <section class="glass-panel accent">
+        <h2><i class="fas fa-image"></i> الوثيقة التاريخية المصوّرة</h2>
+        <img src="../${doc.imgPath}" alt="${esc(doc.title)}" style="width:100%; border-radius:var(--radius-md); border:1px solid var(--border-maroon);">
+      </section>
+      <section class="glass-panel">
+        <h2><i class="fas fa-file-alt"></i> تفاصيل التوثيق</h2>
+        <div class="faq-list">
+          ${doc.paragraphs.map((p) => `<div class="faq-item"><p>${esc(p)}</p></div>`).join("\n          ")}
+        </div>
+        <div class="subpage-links-row">
+          <a href="../galas.html" class="btn-quantum-pulse"><i class="fas fa-award"></i> <span>كل الحفلات والإنجازات</span></a>
+          <a href="../lab.html" class="btn-glass-holo"><i class="fas fa-cube"></i> <span>المعمل التفاعلي 3D</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>`;
+
+  writeOut(
+    doc.relPath,
+    renderHead({
+      title: doc.seoTitle,
+      description: doc.desc,
+      relPath: doc.relPath,
+      prefix: "../",
+      ogType: "article",
+      schemaGraph: [
+        {
+          "@type": "Article",
+          "headline": doc.title,
+          "description": doc.desc,
+          "inLanguage": "ar-IQ",
+          "datePublished": doc.date,
+          "dateModified": todayIso,
+          "image": `${baseUrl}/${doc.imgPath}`,
+          "author": personRef(),
+          "publisher": orgRef(),
+          "mainEntityOfPage": `${baseUrl}/${doc.relPath}`
+        },
+        makeBreadcrumbsSchema(bc)
+      ]
+    }) + "\n" + renderHeader("../", "galas") + "\n" + body + "\n" + renderFooter("../")
   );
 }
 
@@ -887,6 +1210,45 @@ for (const ch of currData.chapters) {
   }
 }
 
+for (const st of (siteData.bookstores && siteData.bookstores.stores) || []) {
+  searchItems.push({
+    type: "bookstore",
+    typeLabel: "مكتبة ووكيل ملازم",
+    chapterId: "BOOKSTORES",
+    chapterTitle: `${st.gov} — ${st.area}`,
+    title: st.name,
+    snippet: `${st.address}${st.phone ? " • هاتف: " + st.phone : ""}`,
+    keywords: `${st.gov} ${st.area} ${st.name} ملازم دار المشرق`,
+    url: "bookstores.html"
+  });
+}
+
+for (const g of (siteData.galas && siteData.galas.items) || []) {
+  searchItems.push({
+    type: "article",
+    typeLabel: "حفل أوائل العراق",
+    chapterId: "GALAS",
+    chapterTitle: g.tag || "حفلات التخرج",
+    title: g.title,
+    snippet: `توثيق مرئي — ${g.tag || ""}`,
+    keywords: `حفل تخرج أوائل العراق ${g.tag} ${g.title}`,
+    url: "galas.html"
+  });
+}
+
+for (const art of (siteData.honors && siteData.honors.articles) || []) {
+  searchItems.push({
+    type: "article",
+    typeLabel: "مقال توثيقي",
+    chapterId: "HONORS",
+    chapterTitle: art.badge || "إنجازات تاريخية",
+    title: art.title,
+    snippet: art.summary,
+    keywords: `${art.badge} ${art.date} ${art.title}`,
+    url: art.url
+  });
+}
+
 writeOut("data/search-index.json", JSON.stringify(searchItems, null, 2) + "\n");
 writeOut("js/search-index.js", "window.__SEARCH_INDEX__ = " + JSON.stringify(searchItems) + ";\n");
 
@@ -920,6 +1282,7 @@ writeOut("js/search-index.js", "window.__SEARCH_INDEX__ = " + JSON.stringify(sea
           <option value="faq">الأسئلة الوزارية</option>
           <option value="lab">التجارب التفاعلية</option>
           <option value="article">المقالات والشروحات</option>
+          <option value="bookstore">مراكز بيع الملازم</option>
         </select>
         <select id="siteSearchChapter" class="search-select" aria-label="تصفية حسب الفصل">
           <option value="all">كل الفصول التسعة</option>

@@ -159,7 +159,7 @@ window.__DEFAULT_SITE_DATA__ = {
     ]
   },
   "cv": {
-    "academicDegree": "بكالوريوس اختصاص في علوم الفيزياء (قابل للتوثيق بالتفصيل عبر الإدارة)",
+    "academicDegree": "مدرّس اختصاص لمادة الفيزياء — المرحلة الإعدادية (السادس العلمي في العراق)",
     "teachingStartYear": "التدريس الرقمي على يوتيوب منذ عام 2018",
     "centers": [
       "المنصور",
@@ -173,7 +173,7 @@ window.__DEFAULT_SITE_DATA__ = {
     ]
   },
   "resultsArchive": {
-    "summaryNote": "يضم الأرشيف الإحصائيات والشهادات الموثقة المتوفرة حالياً لسنة 2026، مع إمكانية توثيق وإضافة نتائج السنوات والأدوار السابقة مباشرة دون أي بيانات غير موثقة.",
+    "summaryNote": "السجل الرسمي الموثق لنتائج طلبة الأستاذ مؤيد سليم الزيدي والأوائل على العراق، ويُحدَّث سنوياً بإحصائيات كل دور امتحاني فور إعلان النتائج الرسمية.",
     "records": [
       {
         "year": "2026",
@@ -221,9 +221,11 @@ window.__DEFAULT_SITE_DATA__ = {
         "title": "المتسعات",
         "sub": "Capacitance & Dielectrics",
         "description": "السعة الكهربائية، العوازل القطبية وغير القطبية، ربط التوالي والتوازي، الطاقة المختزنة، وشحن وتفريغ المتسعة.",
-        "lectures": "صفحة الفصل + محاكاة",
+        "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
-        "linkUrl": "chapters/ch01.html"
+        "linkUrl": "chapters/ch01.html",
+        "courseText": "كورس الفصل",
+        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D8%B3%D8%B9%D8%A7%D8%AA"
       },
       {
         "id": "CH-02",
@@ -231,9 +233,11 @@ window.__DEFAULT_SITE_DATA__ = {
         "title": "الحث الكهرومغناطيسي",
         "sub": "Electromagnetic Induction",
         "description": "الفيض المغناطيسي، قانون فاراداي، القوة الدافعة الحركية، قانون لنز، الحث الذاتي والمتبادل، والمولدات والمحركات.",
-        "lectures": "صفحة الفصل + محاكاة",
+        "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
-        "linkUrl": "chapters/ch02.html"
+        "linkUrl": "chapters/ch02.html",
+        "courseText": "كورس الفصل",
+        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AD%D8%AB%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D9%88%D9%85%D8%BA%D9%86%D8%A7%D8%B7%D9%8A%D8%B3%D9%8A"
       },
       {
         "id": "CH-03",
@@ -241,9 +245,11 @@ window.__DEFAULT_SITE_DATA__ = {
         "title": "التيار المتناوب",
         "sub": "Alternating Current Circuits",
         "description": "دوائر التيار المتناوب RLC على التوالي والتوازي، الرادة الحثية والسعوية، الممانعة، الرنين، وعامل القدرة.",
-        "lectures": "صفحة الفصل + محاكاة",
+        "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
-        "linkUrl": "chapters/ch03.html"
+        "linkUrl": "chapters/ch03.html",
+        "courseText": "كورس الفصل",
+        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%AA%D9%86%D8%A7%D9%88%D8%A8"
       },
       {
         "id": "CH-04",
@@ -251,9 +257,11 @@ window.__DEFAULT_SITE_DATA__ = {
         "title": "الموجات الكهرومغناطيسية",
         "sub": "Electromagnetic Waves",
         "description": "طيف الموجات الكهرومغناطيسية، توليد وانتشار الموجات، تيار الإزاحة، ودوائر التذبذب وفق المنهج الموحد.",
-        "lectures": "صفحة الفصل + محاكاة",
+        "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
-        "linkUrl": "chapters/ch04.html"
+        "linkUrl": "chapters/ch04.html",
+        "courseText": "كورس الفصل",
+        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%20%D8%A7%D9%84%D9%85%D9%88%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D9%88%D9%85%D8%BA%D9%86%D8%A7%D8%B7%D9%8A%D8%B3%D9%8A%D8%A9"
       },
       {
         "id": "CH-05",
@@ -261,9 +269,11 @@ window.__DEFAULT_SITE_DATA__ = {
         "title": "البصريات الفيزيائية",
         "sub": "Physical Optics",
         "description": "تداخل الضوء، تجربة شقي يونك، التداخل في الأغشية الرقيقة، الحيود ومحزوز الحيود، والاستقطاب والاستطارة.",
-        "lectures": "صفحة الفصل + محاكاة",
+        "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
-        "linkUrl": "chapters/ch05.html"
+        "linkUrl": "chapters/ch05.html",
+        "courseText": "كورس الفصل",
+        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A6%D9%8A%D8%A9"
       },
       {
         "id": "CH-06",
@@ -271,9 +281,11 @@ window.__DEFAULT_SITE_DATA__ = {
         "title": "الفيزياء الحديثة",
         "sub": "Modern Physics & Special Relativity",
         "description": "إشعاع الجسم الأسود وفرضية بلانك، الظاهرة الكهروضوئية، موجات دي برولي، مبدأ اللادقة، وموضوعات النظرية النسبية المدمجة.",
-        "lectures": "صفحة الفصل + محاكاة",
+        "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
-        "linkUrl": "chapters/ch06.html"
+        "linkUrl": "chapters/ch06.html",
+        "courseText": "كورس الفصل",
+        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9"
       },
       {
         "id": "CH-07",
@@ -281,9 +293,11 @@ window.__DEFAULT_SITE_DATA__ = {
         "title": "إلكترونيات الحالة الصلبة",
         "sub": "Solid State Electronics",
         "description": "حزم الطاقة، أشباه الموصلات النقية والمشوبة (n-type و p-type)، الثنائي البلوري p-n، والترانزستور كمضخم وفق المنهج الموحد.",
-        "lectures": "صفحة الفصل + محاكاة",
+        "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
-        "linkUrl": "chapters/ch07.html"
+        "linkUrl": "chapters/ch07.html",
+        "courseText": "كورس الفصل",
+        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%B5%D9%84%D8%A8%D8%A9"
       },
       {
         "id": "CH-08",
@@ -291,9 +305,11 @@ window.__DEFAULT_SITE_DATA__ = {
         "title": "الأطياف الذرية والليزر",
         "sub": "Atomic Spectra & Laser",
         "description": "نموذج بور لذرة الهيدروجين، سلاسل الطيف الذري، الأشعة السينية وتأثير كومبتن، ومفاهيم وتطبيقات الليزر المقررة.",
-        "lectures": "صفحة الفصل + محاكاة",
+        "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
-        "linkUrl": "chapters/ch08.html"
+        "linkUrl": "chapters/ch08.html",
+        "courseText": "كورس الفصل",
+        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86%20%D8%A7%D9%84%D8%A7%D8%B7%D9%8A%D8%A7%D9%81%20%D8%A7%D9%84%D8%B0%D8%B1%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%84%D9%8A%D8%B2%D8%B1"
       },
       {
         "id": "CH-09",
@@ -301,9 +317,283 @@ window.__DEFAULT_SITE_DATA__ = {
         "title": "الفيزياء النووية",
         "sub": "Nuclear Physics",
         "description": "الفصل التاسع والأخير في الكتاب المعتمد: بنية النواة، طاقة الربط النووي، النشاط الإشعاعي، والانشطار والاندماج النووي.",
-        "lectures": "صفحة الفصل + محاكاة",
+        "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
-        "linkUrl": "chapters/ch09.html"
+        "linkUrl": "chapters/ch09.html",
+        "courseText": "كورس الفصل",
+        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D8%B9%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9"
+      }
+    ],
+    "playlistsHubUrl": "https://www.youtube.com/@Mouid92/playlists"
+  },
+  "bookstores": {
+    "eyebrow": "OFFICIAL BOOKSTORES • دار المشرق",
+    "title": "مراكز بيع ملازم الأستاذ مؤيد سليم الزيدي في العراق",
+    "subtitle": "تُطبع الملازم وتُوزّع رسمياً عبر مطبعة دار المشرق لدى أكثر من 194 مكتبة ووكيلاً معتمداً في 16 محافظة عراقية مع خدمة التوصيل للمنازل",
+    "publisherName": "مطبعة دار المشرق",
+    "publisherUrl": "https://www.dar-almashreq.org",
+    "whatsappDelivery": "+9647744888822",
+    "whatsappDisplay": "0774 488 8822",
+    "telegramPartnerName": "مكتبة الشام (تليكرام)",
+    "telegramPartnerUrl": "https://t.me/sham1lib",
+    "booklets": [
+      "ملزمة الفيزياء للسادس العلمي — الجزء الأول",
+      "ملزمة الفيزياء للسادس العلمي — الجزء الثاني",
+      "سلسلة معسكر الفيزياء + كراس الواجبات والمراجعة المركزة"
+    ],
+    "stores": [
+      {
+        "gov": "بغداد",
+        "area": "المنصور",
+        "name": "مكتبة آدم",
+        "address": "المنصور — شارع 14 رمضان",
+        "phone": ""
+      },
+      {
+        "gov": "بغداد",
+        "area": "المنصور",
+        "name": "مكتبة الجوهرة",
+        "address": "المنصور — شارع 14 رمضان",
+        "phone": ""
+      },
+      {
+        "gov": "بغداد",
+        "area": "زيونة",
+        "name": "مكتبة الإحسان",
+        "address": "زيونة — خدمي شارع الأزياء",
+        "phone": ""
+      },
+      {
+        "gov": "بغداد",
+        "area": "زيونة",
+        "name": "مكتبة الجامعة",
+        "address": "زيونة — قرب شارع الأزياء",
+        "phone": ""
+      },
+      {
+        "gov": "بغداد",
+        "area": "مناطق بغداد",
+        "name": "مكتبات المتنبي والمناطق المعتمدة",
+        "address": "المتنبي، الشعب، حي العامل، الحرية، الكاظمية، البلديات، البنوك، ومكتبة المساعد",
+        "phone": ""
+      },
+      {
+        "gov": "البصرة",
+        "area": "العشار",
+        "name": "مكتبة المربد",
+        "address": "العشار — ساحة أم البروم",
+        "phone": ""
+      },
+      {
+        "gov": "البصرة",
+        "area": "الجنينة",
+        "name": "مكتبة الجذور",
+        "address": "الجنينة — قرب جامع الكرناوي",
+        "phone": ""
+      },
+      {
+        "gov": "البصرة",
+        "area": "العشار",
+        "name": "مكتبة دار الدعاء",
+        "address": "البصرة — العشار (مع وكلاء أبو الخصيب والقرنة والمدينة)",
+        "phone": ""
+      },
+      {
+        "gov": "البصرة",
+        "area": "الخمسة ميل",
+        "name": "مكتبة دار الصادق",
+        "address": "البصرة — الخمسة ميل",
+        "phone": ""
+      },
+      {
+        "gov": "النجف الأشرف",
+        "area": "حي الأمير",
+        "name": "مكتبة ألوان",
+        "address": "حي الأمير — شارع عطية جبوري",
+        "phone": ""
+      },
+      {
+        "gov": "النجف الأشرف",
+        "area": "حي الحنانة / الحسين",
+        "name": "مكتبة النرجس",
+        "address": "حي الحنانة / حي الحسين",
+        "phone": ""
+      },
+      {
+        "gov": "النجف الأشرف",
+        "area": "مركز النجف",
+        "name": "مكتبة النوارس",
+        "address": "مقابل بوابة مدينة ألعاب النجف",
+        "phone": ""
+      },
+      {
+        "gov": "النجف الأشرف",
+        "area": "حي الأمير",
+        "name": "مكتبة دار الحكمة",
+        "address": "النجف — حي الأمير",
+        "phone": ""
+      },
+      {
+        "gov": "النجف الأشرف",
+        "area": "المدينة القديمة",
+        "name": "مكتبة دعاء الخير ولاية",
+        "address": "المدينة القديمة — شارع الهاتف",
+        "phone": ""
+      },
+      {
+        "gov": "كربلاء المقدسة",
+        "area": "قضاء طويريج",
+        "name": "مكتبة الديار ومكتبات المركز",
+        "address": "قضاء طويريج + وكلاء قضاء المركز والأقضية في كربلاء المقدسة",
+        "phone": ""
+      },
+      {
+        "gov": "نينوى (الموصل)",
+        "area": "المجموعة الثقافية",
+        "name": "مكتبة كنانة (ملزمتي)",
+        "address": "المجموعة الثقافية — شارع المهندسين",
+        "phone": ""
+      },
+      {
+        "gov": "نينوى (الموصل)",
+        "area": "حي النور",
+        "name": "مكتبة الملتقى",
+        "address": "الموصل — حي النور",
+        "phone": ""
+      },
+      {
+        "gov": "نينوى (الموصل)",
+        "area": "نفق الجامعة",
+        "name": "مكتبة بيروت والشمس",
+        "address": "قرب نفق الجامعة — مقابل النفق",
+        "phone": ""
+      },
+      {
+        "gov": "نينوى (الموصل)",
+        "area": "الموصل الجديدة",
+        "name": "مكتبة الجانب الأيمن",
+        "address": "الموصل الجديدة — دورة عبو ليسي",
+        "phone": ""
+      },
+      {
+        "gov": "أربيل",
+        "area": "هفلان",
+        "name": "مكتبة الكشكول",
+        "address": "هفلان — شارع 20 الأول",
+        "phone": "07701622230"
+      },
+      {
+        "gov": "بابل (الحلة)",
+        "area": "شارع 40",
+        "name": "مكتبة التاج",
+        "address": "الحلة — شارع 40",
+        "phone": "07802767474"
+      },
+      {
+        "gov": "بابل (الحلة)",
+        "area": "شارع 40",
+        "name": "مكتبة الماس",
+        "address": "الحلة — شارع 40",
+        "phone": "07827704458"
+      },
+      {
+        "gov": "بابل (الحلة)",
+        "area": "باب الحسين",
+        "name": "مكتبة التقى",
+        "address": "الحلة — باب الحسين",
+        "phone": "07733334357"
+      },
+      {
+        "gov": "بابل (الحلة)",
+        "area": "باب الحسين",
+        "name": "مكتبة الدعاء",
+        "address": "الحلة — باب الحسين",
+        "phone": "07812116913"
+      },
+      {
+        "gov": "بابل (الحلة)",
+        "area": "باب الحسين",
+        "name": "مكتبة الكمال",
+        "address": "الحلة — باب الحسين",
+        "phone": "07817394302"
+      },
+      {
+        "gov": "بابل (الحلة)",
+        "area": "باب الحسين",
+        "name": "مكتبة الازدهار",
+        "address": "بابل — باب الحسين",
+        "phone": "07806504010"
+      },
+      {
+        "gov": "ذي قار (الناصرية)",
+        "area": "قرب التربية",
+        "name": "مكتبة دار الفكر",
+        "address": "الناصرية — قرب التربية",
+        "phone": "07802751124"
+      },
+      {
+        "gov": "ذي قار (الناصرية)",
+        "area": "شارع الحبوبي",
+        "name": "مكتبة الغدير",
+        "address": "شارع الحبوبي — قرب مصور الجامعة",
+        "phone": "07832303772"
+      },
+      {
+        "gov": "ذي قار (الناصرية)",
+        "area": "شارع الحبوبي",
+        "name": "مكتبة ذي قار",
+        "address": "الناصرية — شارع الحبوبي",
+        "phone": "07812600844"
+      },
+      {
+        "gov": "ذي قار (الناصرية)",
+        "area": "الإدارة المحلية",
+        "name": "مكتبة علي سعد",
+        "address": "الإدارة المحلية — خلف البهو",
+        "phone": "07809380524"
+      },
+      {
+        "gov": "الأنبار",
+        "area": "الرمادي",
+        "name": "مكتبة أبو مصطفى",
+        "address": "الرمادي — شارع المستودع",
+        "phone": "07801144779"
+      },
+      {
+        "gov": "الأنبار",
+        "area": "الرمادي",
+        "name": "مكتبة الشاهر",
+        "address": "الرمادي — شارع المستودع",
+        "phone": "07906331942"
+      },
+      {
+        "gov": "الأنبار",
+        "area": "الرمادي",
+        "name": "مكتبة المصطفى",
+        "address": "الجمعية — قرب جامع هميم",
+        "phone": "07812525961"
+      },
+      {
+        "gov": "الأنبار",
+        "area": "الرمادي",
+        "name": "مكتبة حيدر",
+        "address": "التأميم — القادسية الأولى",
+        "phone": "07800081212"
+      },
+      {
+        "gov": "الأنبار",
+        "area": "الفلوجة",
+        "name": "مكتبة الرصافي",
+        "address": "الفلوجة — شارع 40",
+        "phone": "07818100788"
+      },
+      {
+        "gov": "باقي المحافظات",
+        "area": "16 محافظة عراقية",
+        "name": "ديالى، كركوك، واسط، ميسان، الديوانية، المثنى، صلاح الدين",
+        "address": "دليل وكلاء مطبعة دار المشرق المعتمدين (194+ مكتبة) مع التوصيل لجميع المحافظات",
+        "phone": "07744888822",
+        "url": "https://www.dar-almashreq.org"
       }
     ]
   },
@@ -380,7 +670,7 @@ window.__DEFAULT_SITE_DATA__ = {
     ],
     "testimonials": [
       {
-        "initial": "ط",
+        "initial": "ح",
         "avatarStyle": "primary",
         "name": "د. حيدر أحمد",
         "role": "كلية الطب البشري • جامعة بغداد",
@@ -402,6 +692,264 @@ window.__DEFAULT_SITE_DATA__ = {
         "role": "هندسة النفط • جامعة البصرة",
         "quote": "\"الأستاذ مؤيد مو بس يشرح، الأستاذ مؤيد يبني شخصية الطالب وينطيك طاقة إيجابية رهيبة تستمر وياك لكل المواد. ممتن إله من كل قلبي.\"",
         "score": "درجة الفيزياء: 98% وزاري"
+      }
+    ]
+  },
+  "lab3d": {
+    "badge": "بوابة أوائل العراق 3D • الأول في العراق",
+    "title": "المعمل التفاعلي ثلاثي الأبعاد 3D",
+    "description": "أول معمل فيزياء تفاعلي ثلاثي الأبعاد في العراق عبر تطبيق بوابة أوائل العراق للأستاذ مؤيد سليم الزيدي — استكشف التجارب الفيزيائية بتقنية 3D مباشرة.",
+    "url": "https://boabat-awael-lab.vercel.app/",
+    "ctaLaunch": "تشغيل المعمل التفاعلي 3D هنا",
+    "ctaFullscreen": "فتح المعمل بملء الشاشة"
+  },
+  "galas": {
+    "eyebrow": "IRAQ TOPPERS GRADUATION GALAS",
+    "title": "حفلات تخرج أوائل العراق",
+    "subtitle": "توثيق مرئي لأكبر حفلات تكريم وتخرج أوائل العراق لطلبة الأستاذ مؤيد سليم الزيدي في بغداد والمحافظات (2022 – 2026)",
+    "items": [
+      {
+        "id": "gala-2026",
+        "category": "2026",
+        "tag": "دفعة 2026",
+        "title": "أكبر حفل لتخرج أكبر عدد من أوائل العراق 2026 — طلاب الأستاذ مؤيد سليم الزيدي",
+        "videoId": "l3PkBRRJdyw",
+        "url": "https://youtu.be/l3PkBRRJdyw?si=8rAmVGjfB6EkbH3p"
+      },
+      {
+        "id": "gala-2025",
+        "category": "2025",
+        "tag": "دفعة 2025",
+        "title": "أكبر حفل لتخرج أكبر عدد لأوائل العراق 2025",
+        "videoId": "QwiZhKEdIto",
+        "url": "https://youtu.be/QwiZhKEdIto?si=cIMJfatP6OpRFihM"
+      },
+      {
+        "id": "gala-2024-a",
+        "category": "2024",
+        "tag": "دفعة 2024",
+        "title": "أكبر حفل أوائل لتخرج 2024 — طلاب أوائل",
+        "videoId": "jj5P23HT4dQ",
+        "url": "https://youtu.be/jj5P23HT4dQ?si=KcRFYES3rvpB-GGW"
+      },
+      {
+        "id": "gala-2024-b",
+        "category": "2024",
+        "tag": "أوائل العراق 2024",
+        "title": "أكبر حفل لتخرج أكبر عدد أوائل في العراق 2024",
+        "videoId": "OZq3fcCZKng",
+        "url": "https://youtu.be/OZq3fcCZKng?si=q9ADdaN9WdOMMFDx"
+      },
+      {
+        "id": "gala-2023",
+        "category": "2022-2023",
+        "tag": "دفعة 2023",
+        "title": "أكبر حفل لتخرج أوائل العراق 2023",
+        "videoId": "RxAPpbaDJYc",
+        "url": "https://youtu.be/RxAPpbaDJYc?si=zMHAx2S7rJhAZnrf"
+      },
+      {
+        "id": "gala-2022",
+        "category": "2022-2023",
+        "tag": "دفعة 2022",
+        "title": "أكبر حفل لتخرج أوائل في العراق 2022",
+        "videoId": "RxAPpbaDJYc",
+        "url": "https://youtu.be/RxAPpbaDJYc?si=zMHAx2S7rJhAZnrf"
+      },
+      {
+        "id": "gala-iraq-1",
+        "category": "العراق",
+        "tag": "بوابة أوائل العراق",
+        "title": "حفل أوائل العراق — تكريم المتفوقين",
+        "videoId": "iziLa385nTs",
+        "url": "https://youtu.be/iziLa385nTs?si=BC0KcVcpcrINPIIO"
+      },
+      {
+        "id": "gala-iraq-2",
+        "category": "العراق",
+        "tag": "تخريج الأوائل",
+        "title": "حفل أوائل العراق — مسيرة التفوق",
+        "videoId": "z1SSKQCPSTA",
+        "url": "https://youtu.be/z1SSKQCPSTA?si=L09fNWV3e6nrBJ1_"
+      },
+      {
+        "id": "gala-mosul",
+        "category": "المحافظات",
+        "tag": "نينوى • الموصل",
+        "title": "حفل أوائل الموصل",
+        "videoId": "8ca5jSbu6J0",
+        "url": "https://youtu.be/8ca5jSbu6J0?si=H0dcPHS82U7Zs4qL"
+      },
+      {
+        "id": "gala-kirkuk",
+        "category": "المحافظات",
+        "tag": "كركوك",
+        "title": "حفل أوائل كركوك",
+        "videoId": "_jKXdZM-o8o",
+        "url": "https://youtu.be/_jKXdZM-o8o?si=TMOuzUOB2c-Eb9k1"
+      },
+      {
+        "id": "gala-erbil",
+        "category": "المحافظات",
+        "tag": "أربيل",
+        "title": "حفل أوائل أربيل",
+        "videoId": "UD2VbAg_TTo",
+        "url": "https://youtu.be/UD2VbAg_TTo?si=ZRUhAE4_1ip4pyy7"
+      }
+    ]
+  },
+  "honors": {
+    "eyebrow": "INTERNATIONAL HONORS & MILESTONES",
+    "title": "إنجازات تاريخية واعتمادات دولية",
+    "subtitle": "محطات تاريخية موثقة من اختيار السفير الفنلندي، التمثيل العراقي في المختبرات الافتراضية، وعضوية الاتحاد الدولي للفيزياء",
+    "shorts": [
+      {
+        "badge": "إنجاز تاريخي 🇫🇮",
+        "title": "السفير الفنلندي يختار الأستاذ مؤيد سليم الزيدي كأفضل مدرس فيزياء في العراق",
+        "videoId": "6suKViU1DuA",
+        "url": "https://youtube.com/shorts/6suKViU1DuA?si=eBfDgE07GqHdIIwM"
+      },
+      {
+        "badge": "تطوير التعليم 🇮🇶",
+        "title": "أستاذ مؤيد سليم يطور التعليم في العراق ويلتقي مع سفيرة أفضل الدول تطوراً بالتعليم",
+        "videoId": "6kPAATfQTs0",
+        "url": "https://youtube.com/shorts/6kPAATfQTs0?si=AgtDWTbG4CKEFVq1"
+      },
+      {
+        "badge": "الأول في العراق 3D",
+        "title": "أول مدرس يدخل التعليم التفاعلي 3D للعراق من خلال تطبيق بوابة أوائل العراق",
+        "videoId": "i3WrpC1IRSE",
+        "url": "https://youtube.com/shorts/i3WrpC1IRSE?si=_M2Ahzg6E51M-xw4"
+      }
+    ],
+    "articles": [
+      {
+        "id": "art-china-2019",
+        "date": "27 شباط 2019",
+        "badge": "المختبرات الافتراضية",
+        "title": "ممثلو العراق للتباحث مع الوفد التعليمي الصيني في دخول أول المختبرات الافتراضية للعراق",
+        "summary": "اجتماع ومناقشات مع الوفد التعليمي الصيني في الإعداد والتدريب حول المختبرات الافتراضية على السبورة الذكية المستخدمة في الدول المتقدمة لإدخالها إلى المدارس العراقية.",
+        "image": "img/archive/chinese-delegation-2019.jpg",
+        "url": "articles/pioneer-virtual-labs-2019.html"
+      },
+      {
+        "id": "art-union-2018",
+        "date": "16 حزيران 2018",
+        "badge": "الاتحاد الدولي للفيزياء",
+        "title": "بطاقة عضوية الاتحاد الدولي للفيزياء ممثلاً عن جمهورية العراق",
+        "summary": "توثيق عضوية الأستاذ مؤيد سليم أرحيم حمزة من جمهورية العراق في الاتحاد الدولي للفيزياء (المكتب التنفيذي للأمانة العامة) بتاريخ إصدار 2018/6/16م يداً بيد نحو تعليم أفضل.",
+        "image": "img/archive/international-physics-union-2018.jpg",
+        "url": "articles/international-physics-union-2018.html"
+      }
+    ],
+    "milestones": [
+      {
+        "num": "1",
+        "year": "2017",
+        "badge": "دعم البحث العلمي",
+        "title": "تقديم بحوث علمية لطلبة الماجستير بالفيزياء (2017)",
+        "description": "الأستاذ مؤيد سليم في سنة 2017 وهو يقدم بحوثاً لجميع المتقدمين لدراسة الماجستير بالفيزياء في جميع الأقسام الفيزيائية.",
+        "images": [
+          "img/archive/01-masters-research-2017.jpg"
+        ]
+      },
+      {
+        "num": "2",
+        "year": "2017",
+        "badge": "اعتماد ألماني",
+        "title": "البورد الألماني في طرائق تدريس الفيزياء",
+        "description": "الأستاذ مؤيد سليم الزيدي يحصل على البورد الألماني في طرائق تدريس الفيزياء من أكاديمية راين بيرغ الألمانية (Academy Rheinberg).",
+        "images": [
+          "img/archive/02-german-board-rheinberg-2017.jpg"
+        ]
+      },
+      {
+        "num": "3",
+        "year": "2018",
+        "badge": "تمثيل العراق دولياً",
+        "title": "عضوية الاتحاد الدولي للفيزياء ممثلاً عن العراق",
+        "description": "الأستاذ مؤيد سليم الزيدي في سنة 2018 يحصل على عضوية الاتحاد الدولي للفيزياء ممثلاً عن جمهورية العراق.",
+        "images": [
+          "img/archive/03-international-physics-union-2018.jpg"
+        ]
+      },
+      {
+        "num": "4",
+        "year": "2018",
+        "badge": "إضافة للمنهج + شكر",
+        "title": "اعتماد مخطط كميات ووحدات النظام الدولي وكتاب شكر",
+        "description": "الأستاذ مؤيد سليم الزيدي في سنة 2018 يضيف للمنهاج مخطط كميات ووحدات النظام الدولي ويحصل على كتاب شكر من الوزير.",
+        "images": [
+          "img/archive/04-si-units-minister-thanks-2018.jpg"
+        ]
+      },
+      {
+        "num": "5",
+        "year": "2017",
+        "badge": "تكريم رسمي",
+        "title": "تكريم تربية الكرخ الأولى ونقابة المعلمين (2017)",
+        "description": "الأستاذ مؤيد سليم الزيدي في سنة 2017 تم تكريمه أثناء شرحه تجارب عملية مبتكرة من قبل وزارة التربية / الكرخ الأولى ومدير الإشراف ورئيس نقابة المعلمين وممثلي وزارة التربية.",
+        "images": [
+          "img/archive/05-ministry-karkh-honor-2017.jpg"
+        ]
+      },
+      {
+        "num": "6",
+        "year": "2018",
+        "badge": "قناة العراقية",
+        "title": "مراجعة فيزياء السادس العلمي على قناة العراقية",
+        "description": "الأستاذ مؤيد سليم الزيدي أثناء شرحه مراجعة لطلاب السادس العلمي على شاشة وإذاعة العراقية (برنامج درس خصوصي).",
+        "images": [
+          "img/archive/06-iraqiya-tv-review-2018.jpg"
+        ]
+      },
+      {
+        "num": "7",
+        "year": "2019",
+        "badge": "التعليم التطبيقي",
+        "title": "التجارب العملية الحاضرة في محاضرات 2019",
+        "description": "أستاذ مؤيد في إحدى محاضراته لسنة 2019 والتجارب العملية حاضرة داخل القاعة الدراسية منذ ذلك الوقت.",
+        "images": [
+          "img/archive/07-practical-labs-2019.jpg"
+        ]
+      },
+      {
+        "num": "8",
+        "year": "2018 – 2019",
+        "badge": "الوفد الصيني • صورتان",
+        "title": "أول اجتماع مع الوفد الصيني للسبورات الذكية والمختبر الافتراضي",
+        "description": "أول اجتماع مع الوفد الصيني في سنة 2018 لإضافة السبورات الذكية والمختبر الافتراضي في سنة 2019 (موثّق بصورتين).",
+        "images": [
+          "img/archive/08a-chinese-delegation-smartboards.jpg",
+          "img/archive/08b-chinese-delegation-virtual-labs.jpg"
+        ]
+      },
+      {
+        "num": "9",
+        "year": "2020",
+        "badge": "نخبة الوطن العربي",
+        "title": "الاختيار ضمن نخبة أساتذة وخبراء الوطن العربي (درسني)",
+        "description": "اختيار الأستاذ مؤيد سليم ضمن نخبة الأساتذة والخبراء في الوطن العربي من قبل مؤسسة درسني العالمية في التعليم الإلكتروني.",
+        "images": [
+          "img/archive/09-darsni-arab-experts-2020.jpg"
+        ]
+      }
+    ],
+    "instagram": [
+      {
+        "url": "https://www.instagram.com/p/DVtoT8ujLI7/?gwpx=N2J6YWNwbWNoeXFn",
+        "permalink": "https://www.instagram.com/p/DVtoT8ujLI7/",
+        "title": "توثيق ميداني عبر إنستغرام — بوابة أوائل العراق"
+      },
+      {
+        "url": "https://www.instagram.com/p/DTs_hKODOql/?avpt=azc5eDFpZWRtN2pr",
+        "permalink": "https://www.instagram.com/p/DTs_hKODOql/",
+        "title": "إنجازات وأنشطة الأستاذ مؤيد سليم الزيدي"
+      },
+      {
+        "url": "https://www.instagram.com/p/DE-u2ODIyak/?hvrq=Y2c3eHV5cGZ0YWxv",
+        "permalink": "https://www.instagram.com/p/DE-u2ODIyak/",
+        "title": "أبرز اللحظات التعليمية على إنستغرام @mouiad.92"
       }
     ]
   }

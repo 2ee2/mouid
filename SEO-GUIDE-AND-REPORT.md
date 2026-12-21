@@ -31,15 +31,15 @@
      node "scripts/generate-pages.mjs"
      node "scripts/seo-audit.mjs"
      ```
-   - سينتج عن ذلك تحديث تلقائي لكل روابط الـ `Canonical` والـ `Schema JSON-LD` و `sitemap.xml` و `robots.txt` في جميع الصفحات البالغ عددها 42 صفحة.
+   - سينتج عن ذلك تحديث تلقائي لكل روابط الـ `Canonical` والـ `Schema JSON-LD` و `sitemap.xml` و `robots.txt` في جميع الصفحات البالغ عددها 43 صفحة.
 
 ---
 
 ## 2) حالة ربط Google Search Console و Bing Webmaster Tools و Google Analytics (GA4)
 
-تم ربط وتفعيل جميع الأكواد فعلياً في `index.html` و `data/site-data.json` و `js/site-data.js` وجميع الصفحات الـ 41 الفرعية:
+تم ربط وتفعيل جميع الأكواد فعلياً في `index.html` و `data/site-data.json` و `js/site-data.js` وجميع الصفحات الـ 42 الفرعية:
 
-- **Google Analytics 4 (GA4):** مربوط بالمعرّف `G-KR4SF2P59W` في `<head>` بجميع الصفحات الـ 42.
+- **Google Analytics 4 (GA4):** مربوط بالمعرّف `G-KR4SF2P59W` في `<head>` بجميع الصفحات الـ 43.
 - **Google Search Console (GSC):** مربوط بوسم التحقق `google-site-verification` (`wGzYdjun5SB2AdBt3t5lPE3Clv3845Kvg0IFnVvQqvA`) في جميع الصفحات.
 - **Bing Webmaster Tools:** مربوط بوسم التحقق `msvalidate.01` (`DA63EF9358EDD738744AE5A736B9E90F`) في جميع الصفحات.
 
@@ -56,7 +56,7 @@
 ## 3) الجاهزية التقنية لـ SEO & GEO (تم تطبيقها وفحصها فعلياً)
 
 - **`robots.txt`**: يسمح صراحةً لـ `OAI-SearchBot` و `GPTBot` و `PerplexityBot` و `Googlebot` و `Bingbot` بالوصول للمحتوى التعليمي العام، ويمنع أرشفة `/admin.html` و `/scripts/`.
-- **`sitemap.xml`**: يضم 42 صفحة تعليمية مستقلة مع تواريخ تحديث وأولويات مدروسة.
+- **`sitemap.xml`**: يضم 43 صفحة تعليمية مستقلة مع تواريخ تحديث وأولويات مدروسة.
 - **Schema Markup (JSON-LD)**: مدمج بأنواع `Person`, `EducationalOrganization`, `WebSite` (مع `SearchAction`), `Article`, `VideoObject`, `LearningResource`, `FAQPage`, `BreadcrumbList`.
 - **إزالة الحاجز الإجباري**: أُلغيت شاشة الانتظار (`#cinematicIntro`) ليقرأ الزائر ومحركات البحث المحتوى فوراً عند الفتح.
 - **مراجعة أخطاء علمية سابقة**: تم تصحيح معادلة الشحنة في المعمل التفاعلي بالرئيسية من قيمة خاطئة إلى $Q = C \cdot V$ وتوسيع المعمل ليشمل الفصول الـ 9 كاملة في `lab.html` و `labs/*.html`.
@@ -71,11 +71,11 @@
 
 | المؤشر التقني | الحالة الحالية | تفاصيل التنفيذ |
 | :--- | :---: | :--- |
-| الصفحات الجاهزة للأرشفة | **42 صفحة عامة** | الرئيسية + السيرة + الأوائل + المكتبة + المعمل + البحث + 36 صفحة فصول/محاضرات/تجارب/مقالات |
-| خريطة الموقع `sitemap.xml` | **مفعّلة ومطابقة 100%** | مرتبطة بـ 42 رابطاً منظمين حسب الأولوية |
+| الصفحات الجاهزة للأرشفة | **43 صفحة عامة** | الرئيسية + السيرة + الأوائل + مراكز الملازم + المكتبة + المعمل + البحث + 36 صفحة فصول/محاضرات/تجارب/مقالات |
+| خريطة الموقع `sitemap.xml` | **مفعّلة ومطابقة 100%** | مرتبطة بـ 43 رابطاً منظمين حسب الأولوية |
 | وصول روبوتات الذكاء الاصطناعي (`OAI-SearchBot`) | **مسموح** | مفعّل في `robots.txt` مع عزل `admin.html` |
-| تغطية البيانات المهيكلة (Schema) | **8 أنواع فعالة** | Person, EducationalOrganization, WebSite, Article, VideoObject, LearningResource, FAQPage, BreadcrumbList |
-| فهرس البحث الداخلي | **101 مادة مفهرسة** | محاضرات، قوانين، أسئلة وزارية، تجارب، ومقالات بالبحث العربي المطبّع |
+| تغطية البيانات المهيكلة (Schema) | **11 نوعاً فعالاً** | Person, EducationalOrganization, WebSite, Article, VideoObject, LearningResource, FAQPage, BreadcrumbList, CollectionPage, ProfilePage, SearchResultsPage |
+| فهرس البحث الداخلي | **137 مادة مفهرسة** | محاضرات، قوانين، أسئلة وزارية، تجارب، مقالات، ومكتبات بيع الملازم بالبحث العربي المطبّع |
 | سرعة الموبايل وتخفيف المؤثرات | **محسّن** | إزالة الانترو الإجباري، تعطيل الشرر والـ 3D المستمر على اللمس، وإيقاف الرسم خارج الشاشة |
 
 ### ب. الكلمات المفتاحية المستهدفة للمتابعة الشهرية (فيزياء السادس العلمي – العراق)

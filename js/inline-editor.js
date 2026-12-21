@@ -735,9 +735,16 @@
       const bar = document.createElement("div");
       bar.className = "rp-card-admin-bar rp-admin-ui-el";
       bar.appendChild(mkMiniBtn('<i class="fas fa-link"></i> رابط الفصل', function () {
-        openLinkModal("رابط محاضرات " + ch.title, { text: ch.linkText, url: ch.linkUrl }, function (res) {
+        openLinkModal("رابط صفحة " + ch.title, { text: ch.linkText, url: ch.linkUrl }, function (res) {
           ch.linkText = res.text;
           ch.linkUrl = res.url;
+          applyAndRedecorate(true);
+        });
+      }));
+      bar.appendChild(mkMiniBtn('<i class="fab fa-youtube"></i> كورس يوتيوب', function () {
+        openLinkModal("رابط كورس يوتيوب: " + ch.title, { text: ch.courseText || "كورس الفصل", url: ch.courseUrl || "" }, function (res) {
+          ch.courseText = res.text;
+          ch.courseUrl = res.url;
           applyAndRedecorate(true);
         });
       }));
@@ -1610,11 +1617,16 @@
         : '<i class="fas fa-eye"></i> <span>معاينة كزائر</span>';
     });
 
-    const secBtn = document.createElement("button");
-    secBtn.type = "button";
+    const secBtn = document.createElement("a");
+    secBtn.href = "admin.html";
     secBtn.className = "rp-dock-btn";
-    secBtn.innerHTML = '<i class="fas fa-key"></i> <span>الأمان</span>';
-    secBtn.addEventListener("click", openSecurityModal);
+    secBtn.innerHTML = '<i class="fas fa-sliders-h"></i> <span>لوحة التحكم الشاملة</span>';
+
+    const keyBtn = document.createElement("button");
+    keyBtn.type = "button";
+    keyBtn.className = "rp-dock-btn";
+    keyBtn.innerHTML = '<i class="fas fa-key"></i> <span>الأمان</span>';
+    keyBtn.addEventListener("click", openSecurityModal);
 
     const saveNowBtn = document.createElement("button");
     saveNowBtn.type = "button";
@@ -1641,6 +1653,7 @@
     dock.appendChild(linksBtn);
     dock.appendChild(previewToggle);
     dock.appendChild(secBtn);
+    dock.appendChild(keyBtn);
     dock.appendChild(saveNowBtn);
     dock.appendChild(logoutBtn);
 

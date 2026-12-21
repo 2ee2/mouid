@@ -1054,5 +1054,495 @@
     "snippet": "عند انبعاث جسيمة ألفا (⁴₂He) يقل العدد الذري Z بمقدار 2 ويقل العدد الكتلي A بمقدار 4. وعند انبعاث بيتا السالبة (⁰₋₁e) يزداد العدد الذري Z بمقدار 1 ويبقى العدد الكتلي A ثابتاً.",
     "keywords": "ما التغيير الحاصل في Z و A عند انبعاث جسيمة ألفا مقابل جسيمة بيتا السالبة؟",
     "url": "chapters/ch09.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بغداد — المنصور",
+    "title": "مكتبة آدم",
+    "snippet": "المنصور — شارع 14 رمضان",
+    "keywords": "بغداد المنصور مكتبة آدم ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بغداد — المنصور",
+    "title": "مكتبة الجوهرة",
+    "snippet": "المنصور — شارع 14 رمضان",
+    "keywords": "بغداد المنصور مكتبة الجوهرة ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بغداد — زيونة",
+    "title": "مكتبة الإحسان",
+    "snippet": "زيونة — خدمي شارع الأزياء",
+    "keywords": "بغداد زيونة مكتبة الإحسان ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بغداد — زيونة",
+    "title": "مكتبة الجامعة",
+    "snippet": "زيونة — قرب شارع الأزياء",
+    "keywords": "بغداد زيونة مكتبة الجامعة ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بغداد — مناطق بغداد",
+    "title": "مكتبات المتنبي والمناطق المعتمدة",
+    "snippet": "المتنبي، الشعب، حي العامل، الحرية، الكاظمية، البلديات، البنوك، ومكتبة المساعد",
+    "keywords": "بغداد مناطق بغداد مكتبات المتنبي والمناطق المعتمدة ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "البصرة — العشار",
+    "title": "مكتبة المربد",
+    "snippet": "العشار — ساحة أم البروم",
+    "keywords": "البصرة العشار مكتبة المربد ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "البصرة — الجنينة",
+    "title": "مكتبة الجذور",
+    "snippet": "الجنينة — قرب جامع الكرناوي",
+    "keywords": "البصرة الجنينة مكتبة الجذور ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "البصرة — العشار",
+    "title": "مكتبة دار الدعاء",
+    "snippet": "البصرة — العشار (مع وكلاء أبو الخصيب والقرنة والمدينة)",
+    "keywords": "البصرة العشار مكتبة دار الدعاء ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "البصرة — الخمسة ميل",
+    "title": "مكتبة دار الصادق",
+    "snippet": "البصرة — الخمسة ميل",
+    "keywords": "البصرة الخمسة ميل مكتبة دار الصادق ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "النجف الأشرف — حي الأمير",
+    "title": "مكتبة ألوان",
+    "snippet": "حي الأمير — شارع عطية جبوري",
+    "keywords": "النجف الأشرف حي الأمير مكتبة ألوان ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "النجف الأشرف — حي الحنانة / الحسين",
+    "title": "مكتبة النرجس",
+    "snippet": "حي الحنانة / حي الحسين",
+    "keywords": "النجف الأشرف حي الحنانة / الحسين مكتبة النرجس ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "النجف الأشرف — مركز النجف",
+    "title": "مكتبة النوارس",
+    "snippet": "مقابل بوابة مدينة ألعاب النجف",
+    "keywords": "النجف الأشرف مركز النجف مكتبة النوارس ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "النجف الأشرف — حي الأمير",
+    "title": "مكتبة دار الحكمة",
+    "snippet": "النجف — حي الأمير",
+    "keywords": "النجف الأشرف حي الأمير مكتبة دار الحكمة ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "النجف الأشرف — المدينة القديمة",
+    "title": "مكتبة دعاء الخير ولاية",
+    "snippet": "المدينة القديمة — شارع الهاتف",
+    "keywords": "النجف الأشرف المدينة القديمة مكتبة دعاء الخير ولاية ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "كربلاء المقدسة — قضاء طويريج",
+    "title": "مكتبة الديار ومكتبات المركز",
+    "snippet": "قضاء طويريج + وكلاء قضاء المركز والأقضية في كربلاء المقدسة",
+    "keywords": "كربلاء المقدسة قضاء طويريج مكتبة الديار ومكتبات المركز ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "نينوى (الموصل) — المجموعة الثقافية",
+    "title": "مكتبة كنانة (ملزمتي)",
+    "snippet": "المجموعة الثقافية — شارع المهندسين",
+    "keywords": "نينوى (الموصل) المجموعة الثقافية مكتبة كنانة (ملزمتي) ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "نينوى (الموصل) — حي النور",
+    "title": "مكتبة الملتقى",
+    "snippet": "الموصل — حي النور",
+    "keywords": "نينوى (الموصل) حي النور مكتبة الملتقى ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "نينوى (الموصل) — نفق الجامعة",
+    "title": "مكتبة بيروت والشمس",
+    "snippet": "قرب نفق الجامعة — مقابل النفق",
+    "keywords": "نينوى (الموصل) نفق الجامعة مكتبة بيروت والشمس ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "نينوى (الموصل) — الموصل الجديدة",
+    "title": "مكتبة الجانب الأيمن",
+    "snippet": "الموصل الجديدة — دورة عبو ليسي",
+    "keywords": "نينوى (الموصل) الموصل الجديدة مكتبة الجانب الأيمن ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "أربيل — هفلان",
+    "title": "مكتبة الكشكول",
+    "snippet": "هفلان — شارع 20 الأول • هاتف: 07701622230",
+    "keywords": "أربيل هفلان مكتبة الكشكول ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بابل (الحلة) — شارع 40",
+    "title": "مكتبة التاج",
+    "snippet": "الحلة — شارع 40 • هاتف: 07802767474",
+    "keywords": "بابل (الحلة) شارع 40 مكتبة التاج ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بابل (الحلة) — شارع 40",
+    "title": "مكتبة الماس",
+    "snippet": "الحلة — شارع 40 • هاتف: 07827704458",
+    "keywords": "بابل (الحلة) شارع 40 مكتبة الماس ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بابل (الحلة) — باب الحسين",
+    "title": "مكتبة التقى",
+    "snippet": "الحلة — باب الحسين • هاتف: 07733334357",
+    "keywords": "بابل (الحلة) باب الحسين مكتبة التقى ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بابل (الحلة) — باب الحسين",
+    "title": "مكتبة الدعاء",
+    "snippet": "الحلة — باب الحسين • هاتف: 07812116913",
+    "keywords": "بابل (الحلة) باب الحسين مكتبة الدعاء ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بابل (الحلة) — باب الحسين",
+    "title": "مكتبة الكمال",
+    "snippet": "الحلة — باب الحسين • هاتف: 07817394302",
+    "keywords": "بابل (الحلة) باب الحسين مكتبة الكمال ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "بابل (الحلة) — باب الحسين",
+    "title": "مكتبة الازدهار",
+    "snippet": "بابل — باب الحسين • هاتف: 07806504010",
+    "keywords": "بابل (الحلة) باب الحسين مكتبة الازدهار ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "ذي قار (الناصرية) — قرب التربية",
+    "title": "مكتبة دار الفكر",
+    "snippet": "الناصرية — قرب التربية • هاتف: 07802751124",
+    "keywords": "ذي قار (الناصرية) قرب التربية مكتبة دار الفكر ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "ذي قار (الناصرية) — شارع الحبوبي",
+    "title": "مكتبة الغدير",
+    "snippet": "شارع الحبوبي — قرب مصور الجامعة • هاتف: 07832303772",
+    "keywords": "ذي قار (الناصرية) شارع الحبوبي مكتبة الغدير ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "ذي قار (الناصرية) — شارع الحبوبي",
+    "title": "مكتبة ذي قار",
+    "snippet": "الناصرية — شارع الحبوبي • هاتف: 07812600844",
+    "keywords": "ذي قار (الناصرية) شارع الحبوبي مكتبة ذي قار ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "ذي قار (الناصرية) — الإدارة المحلية",
+    "title": "مكتبة علي سعد",
+    "snippet": "الإدارة المحلية — خلف البهو • هاتف: 07809380524",
+    "keywords": "ذي قار (الناصرية) الإدارة المحلية مكتبة علي سعد ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "الأنبار — الرمادي",
+    "title": "مكتبة أبو مصطفى",
+    "snippet": "الرمادي — شارع المستودع • هاتف: 07801144779",
+    "keywords": "الأنبار الرمادي مكتبة أبو مصطفى ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "الأنبار — الرمادي",
+    "title": "مكتبة الشاهر",
+    "snippet": "الرمادي — شارع المستودع • هاتف: 07906331942",
+    "keywords": "الأنبار الرمادي مكتبة الشاهر ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "الأنبار — الرمادي",
+    "title": "مكتبة المصطفى",
+    "snippet": "الجمعية — قرب جامع هميم • هاتف: 07812525961",
+    "keywords": "الأنبار الرمادي مكتبة المصطفى ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "الأنبار — الرمادي",
+    "title": "مكتبة حيدر",
+    "snippet": "التأميم — القادسية الأولى • هاتف: 07800081212",
+    "keywords": "الأنبار الرمادي مكتبة حيدر ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "الأنبار — الفلوجة",
+    "title": "مكتبة الرصافي",
+    "snippet": "الفلوجة — شارع 40 • هاتف: 07818100788",
+    "keywords": "الأنبار الفلوجة مكتبة الرصافي ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "bookstore",
+    "typeLabel": "مكتبة ووكيل ملازم",
+    "chapterId": "BOOKSTORES",
+    "chapterTitle": "باقي المحافظات — 16 محافظة عراقية",
+    "title": "ديالى، كركوك، واسط، ميسان، الديوانية، المثنى، صلاح الدين",
+    "snippet": "دليل وكلاء مطبعة دار المشرق المعتمدين (194+ مكتبة) مع التوصيل لجميع المحافظات • هاتف: 07744888822",
+    "keywords": "باقي المحافظات 16 محافظة عراقية ديالى، كركوك، واسط، ميسان، الديوانية، المثنى، صلاح الدين ملازم دار المشرق",
+    "url": "bookstores.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "دفعة 2026",
+    "title": "أكبر حفل لتخرج أكبر عدد من أوائل العراق 2026 — طلاب الأستاذ مؤيد سليم الزيدي",
+    "snippet": "توثيق مرئي — دفعة 2026",
+    "keywords": "حفل تخرج أوائل العراق دفعة 2026 أكبر حفل لتخرج أكبر عدد من أوائل العراق 2026 — طلاب الأستاذ مؤيد سليم الزيدي",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "دفعة 2025",
+    "title": "أكبر حفل لتخرج أكبر عدد لأوائل العراق 2025",
+    "snippet": "توثيق مرئي — دفعة 2025",
+    "keywords": "حفل تخرج أوائل العراق دفعة 2025 أكبر حفل لتخرج أكبر عدد لأوائل العراق 2025",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "دفعة 2024",
+    "title": "أكبر حفل أوائل لتخرج 2024 — طلاب أوائل",
+    "snippet": "توثيق مرئي — دفعة 2024",
+    "keywords": "حفل تخرج أوائل العراق دفعة 2024 أكبر حفل أوائل لتخرج 2024 — طلاب أوائل",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "أوائل العراق 2024",
+    "title": "أكبر حفل لتخرج أكبر عدد أوائل في العراق 2024",
+    "snippet": "توثيق مرئي — أوائل العراق 2024",
+    "keywords": "حفل تخرج أوائل العراق أوائل العراق 2024 أكبر حفل لتخرج أكبر عدد أوائل في العراق 2024",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "دفعة 2023",
+    "title": "أكبر حفل لتخرج أوائل العراق 2023",
+    "snippet": "توثيق مرئي — دفعة 2023",
+    "keywords": "حفل تخرج أوائل العراق دفعة 2023 أكبر حفل لتخرج أوائل العراق 2023",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "دفعة 2022",
+    "title": "أكبر حفل لتخرج أوائل في العراق 2022",
+    "snippet": "توثيق مرئي — دفعة 2022",
+    "keywords": "حفل تخرج أوائل العراق دفعة 2022 أكبر حفل لتخرج أوائل في العراق 2022",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "بوابة أوائل العراق",
+    "title": "حفل أوائل العراق — تكريم المتفوقين",
+    "snippet": "توثيق مرئي — بوابة أوائل العراق",
+    "keywords": "حفل تخرج أوائل العراق بوابة أوائل العراق حفل أوائل العراق — تكريم المتفوقين",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "تخريج الأوائل",
+    "title": "حفل أوائل العراق — مسيرة التفوق",
+    "snippet": "توثيق مرئي — تخريج الأوائل",
+    "keywords": "حفل تخرج أوائل العراق تخريج الأوائل حفل أوائل العراق — مسيرة التفوق",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "نينوى • الموصل",
+    "title": "حفل أوائل الموصل",
+    "snippet": "توثيق مرئي — نينوى • الموصل",
+    "keywords": "حفل تخرج أوائل العراق نينوى • الموصل حفل أوائل الموصل",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "كركوك",
+    "title": "حفل أوائل كركوك",
+    "snippet": "توثيق مرئي — كركوك",
+    "keywords": "حفل تخرج أوائل العراق كركوك حفل أوائل كركوك",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "حفل أوائل العراق",
+    "chapterId": "GALAS",
+    "chapterTitle": "أربيل",
+    "title": "حفل أوائل أربيل",
+    "snippet": "توثيق مرئي — أربيل",
+    "keywords": "حفل تخرج أوائل العراق أربيل حفل أوائل أربيل",
+    "url": "galas.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "مقال توثيقي",
+    "chapterId": "HONORS",
+    "chapterTitle": "المختبرات الافتراضية",
+    "title": "ممثلو العراق للتباحث مع الوفد التعليمي الصيني في دخول أول المختبرات الافتراضية للعراق",
+    "snippet": "اجتماع ومناقشات مع الوفد التعليمي الصيني في الإعداد والتدريب حول المختبرات الافتراضية على السبورة الذكية المستخدمة في الدول المتقدمة لإدخالها إلى المدارس العراقية.",
+    "keywords": "المختبرات الافتراضية 27 شباط 2019 ممثلو العراق للتباحث مع الوفد التعليمي الصيني في دخول أول المختبرات الافتراضية للعراق",
+    "url": "articles/pioneer-virtual-labs-2019.html"
+  },
+  {
+    "type": "article",
+    "typeLabel": "مقال توثيقي",
+    "chapterId": "HONORS",
+    "chapterTitle": "الاتحاد الدولي للفيزياء",
+    "title": "بطاقة عضوية الاتحاد الدولي للفيزياء ممثلاً عن جمهورية العراق",
+    "snippet": "توثيق عضوية الأستاذ مؤيد سليم أرحيم حمزة من جمهورية العراق في الاتحاد الدولي للفيزياء (المكتب التنفيذي للأمانة العامة) بتاريخ إصدار 2018/6/16م يداً بيد نحو تعليم أفضل.",
+    "keywords": "الاتحاد الدولي للفيزياء 16 حزيران 2018 بطاقة عضوية الاتحاد الدولي للفيزياء ممثلاً عن جمهورية العراق",
+    "url": "articles/international-physics-union-2018.html"
   }
 ]

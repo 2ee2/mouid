@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function initThemeOrb() {
   const btn = document.getElementById("themeOrb");
   if (!btn) return;
-  const saved = localStorage.getItem("quantum_theme_v3") || "dark";
+  const saved = localStorage.getItem("quantum_theme_v3") || "light";
   applyTheme(saved);
   btn.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";

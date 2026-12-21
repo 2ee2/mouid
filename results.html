@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
@@ -10,7 +10,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="google-site-verification" content="wGzYdjun5SB2AdBt3t5lPE3Clv3845Kvg0IFnVvQqvA">
   <meta name="msvalidate.01" content="DA63EF9358EDD738744AE5A736B9E90F">
-  <meta name="theme-color" content="#020414">
+  <meta name="theme-color" content="#f5eddc">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>⚛️</text></svg>">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_IQ">
@@ -25,10 +25,14 @@
   <meta name="twitter:image" content="https://2ee2.github.io/mouid/img/teacher.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Fira+Code:wght@500;800&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&family=Fira+Code:wght@500;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800;900&family=Fira+Code:wght@500;800&display=swap"></noscript>
+  <script>(function(){try{var t=localStorage.getItem("quantum_theme_v3");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/theme-v2.css">
   
   <script type="application/ld+json">
 {
@@ -76,7 +80,7 @@
   <header class="holo-nav-container">
     <nav class="holo-nav" aria-label="القائمة الرئيسية">
       <a href="index.html" class="brand-capsule">
-        <div class="holo-atom-core"><i class="fas fa-atom"></i></div>
+        <div class="holo-atom-core"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(32 16 16)" stroke="#00f0ff" stroke-width="1.8" opacity=".95"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-32 16 16)" stroke="#fbbf24" stroke-width="1.8" opacity=".9"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(90 16 16)" stroke="#ffffff" stroke-width="1.6" opacity=".82"/><circle cx="16" cy="16" r="3.1" fill="#ffffff"/></svg></div>
         <div class="brand-text">
           <span style="font-size:0.96rem; font-weight:900; color:var(--text-pure);">أ. مؤيد سليم الزيدي</span>
           <span>بوابة أوائل العراق • معسكر الفيزياء</span>
@@ -85,6 +89,8 @@
       <ul class="holo-links">
         <li><a href="index.html" class="">الرئيسية</a></li>
         <li><a href="index.html#matrix" class="">فصول المنهج</a></li>
+        <li><a href="bookstores.html" class="">مراكز الملازم</a></li>
+        <li><a href="galas.html" class="">الحفلات والإنجازات</a></li>
         <li><a href="lab.html" class="">المعمل الشامل</a></li>
         <li><a href="library.html" class="">المكتبة المجانية</a></li>
         <li><a href="results.html" class="active">نتائج الأوائل</a></li>
@@ -105,6 +111,8 @@
     <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
       <a href="index.html">الرئيسية</a>
       <a href="index.html#matrix">فصول المنهج</a>
+      <a href="bookstores.html">مراكز الملازم</a>
+      <a href="galas.html">الحفلات والإنجازات</a>
       <a href="lab.html">المعمل الشامل</a>
       <a href="library.html">المكتبة المجانية</a>
       <a href="results.html">نتائج الأوائل</a>
@@ -120,7 +128,13 @@
     <article class="page-hero-card">
       <span class="lab-badge">VERIFIED HONOR ARCHIVE</span>
       <h1>أرشيف نتائج الطلاب والأوائل لكل سنة ودور</h1>
-      <p class="page-hero-lead">يضم الأرشيف الإحصائيات والشهادات الموثقة المتوفرة حالياً لسنة 2026، مع إمكانية توثيق وإضافة نتائج السنوات والأدوار السابقة مباشرة دون أي بيانات غير موثقة.</p>
+      <p class="page-hero-lead">السجل الرسمي الموثق لنتائج طلبة الأستاذ مؤيد سليم الزيدي والأوائل على العراق، ويُحدَّث سنوياً بإحصائيات كل دور امتحاني فور إعلان النتائج الرسمية.</p>
+      <div class="about-stats-row" style="margin-top:24px;">
+        <div class="about-stat"><strong class="stat-plus">1800</strong><span>طالب نال 100 في الفيزياء (2026)</span></div>
+        <div class="about-stat"><strong>245</strong><span>من أوائل العراق للدورين (2026)</span></div>
+        <div class="about-stat"><strong>9</strong><span>فصول منهج موحد مغطاة بالكامل</span></div>
+        <div class="about-stat"><strong>2018</strong><span>بداية العطاء على يوتيوب</span></div>
+      </div>
     </article>
 
     <section class="glass-panel accent">
@@ -138,10 +152,10 @@
           </thead>
           <tbody id="resultsArchiveTbody">
             <tr>
-              <td><strong>2026</strong></td>
+              <td><strong class="kpi-gold-pill">2026</strong></td>
               <td>الدور الأول والدور الثاني</td>
               <td><span class="fame-score-pill" style="margin-top:0;">1800+</span></td>
-              <td><strong>245</strong></td>
+              <td><strong class="kpi-gold-pill">245</strong></td>
               <td>موثق من إحصائيات المنصة لسنة 2026 — أكثر من 1800 طالب حصلوا على 100 كاملة في الفيزياء و245 طالباً من الأوائل على العراق للدورين.</td>
             </tr>
           </tbody>
@@ -154,7 +168,7 @@
       <div class="fame-grid" style="margin-top:16px;">
         <div class="fame-badge-card">
           <div class="fame-top-row">
-            <div class="fame-avatar">ط</div>
+            <div class="fame-avatar">ح</div>
             <div class="fame-details"><h4>د. حيدر أحمد</h4><span>كلية الطب البشري • جامعة بغداد</span></div>
           </div>
           <p style="color:var(--text-dim); font-size:0.92rem; line-height:1.8;">&quot;أستاذ مؤيد أسطورة مادة الفيزياء. مسائل التيار المتناوب اللي كان الكل يعتبرها لغز، حللناها بطريقته الذهبية بكل سلاسة. امتحاني الوزاري خلصته بساعة ونص مع المراجعة.&quot;</p>
@@ -185,7 +199,7 @@
       <div class="footer-inner-grid">
         <div>
           <a href="index.html" class="brand-capsule" style="margin-bottom: 14px;">
-            <div class="holo-atom-core"><i class="fas fa-atom"></i></div>
+            <div class="holo-atom-core"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(32 16 16)" stroke="#00f0ff" stroke-width="1.8" opacity=".95"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-32 16 16)" stroke="#fbbf24" stroke-width="1.8" opacity=".9"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(90 16 16)" stroke="#ffffff" stroke-width="1.6" opacity=".82"/><circle cx="16" cy="16" r="3.1" fill="#ffffff"/></svg></div>
             <div class="brand-text">
               <h3>أ. مؤيد سليم الزيدي</h3>
               <span>بوابة أوائل العراق • معسكر الفيزياء</span>
@@ -202,6 +216,8 @@
           <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">أقسام المرجع</h4>
           <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
             <li><a href="about.html" style="text-decoration:none; color:var(--text-dim);">السيرة الذاتية والمؤهلات</a></li>
+            <li><a href="bookstores.html" style="text-decoration:none; color:var(--text-dim);">مراكز بيع الملازم في العراق</a></li>
+            <li><a href="galas.html" style="text-decoration:none; color:var(--text-dim);">حفلات الأوائل والإنجازات</a></li>
             <li><a href="lab.html" style="text-decoration:none; color:var(--text-dim);">المعمل التفاعلي الشامل</a></li>
             <li><a href="library.html" style="text-decoration:none; color:var(--text-dim);">مكتبة القوانين والوزاريات</a></li>
             <li><a href="results.html" style="text-decoration:none; color:var(--text-dim);">أرشيف نتائج الأوائل</a></li>
@@ -232,13 +248,17 @@
           </a>
         </div>
       </div>
-      <div style="padding-top: 22px; border-top: 1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--text-ghost); flex-wrap:wrap; gap:12px;">
+      <div class="footer-bottom-bar">
         <p>© 2026 - 2027 مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء.</p>
-        <p>المرجع التعليمي الرقمي لطلبة السادس العلمي في العراق 🇮🇶</p>
+        <div class="footer-meta-credits">
+          <p>المرجع التعليمي الرقمي لطلبة السادس العلمي في العراق 🇮🇶</p>
+          <span class="codx-credit-pill"><i class="fas fa-code"></i> تطوير: <strong>CoDx-Studio</strong></span>
+        </div>
       </div>
     </div>
   </footer>
   <script src="js/main.js"></script>
+  <script src="js/nav-v2.js"></script>
   
 </body>
 </html>

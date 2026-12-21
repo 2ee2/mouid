@@ -6,9 +6,16 @@
   const GH_CFG_KEY = "royal_physics_gh_cfg_v1";
   const ADMIN_DRAFT_KEY = "royal_physics_admin_draft_v1";
 
-  if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "1") {
-    window.location.replace("index.html");
-    return;
+  const PUBLISHED_CACHE_KEY = "royal_physics_published_cache_v1";
+
+  function openWorkspaceUI() {
+    const authEl = document.getElementById("authScreen");
+    const wsEl = document.getElementById("adminWorkspace");
+    if (authEl) authEl.hidden = true;
+    if (wsEl) wsEl.hidden = false;
+    if (window.__RP_ADMIN_PANEL__ && typeof window.__RP_ADMIN_PANEL__.init === "function") {
+      window.__RP_ADMIN_PANEL__.init();
+    }
   }
 
   function pureSha256(ascii) {
@@ -206,11 +213,31 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", async function () {
+  window.__RP_ADMIN_CORE__ = {
+    ADMIN_SESSION_KEY: ADMIN_SESSION_KEY,
+    GH_SESSION_KEY: GH_SESSION_KEY,
+    GH_CFG_KEY: GH_CFG_KEY,
+    ADMIN_DRAFT_KEY: ADMIN_DRAFT_KEY,
+    PUBLISHED_CACHE_KEY: PUBLISHED_CACHE_KEY,
+    pureSha256: pureSha256,
+    sha256Hex: sha256Hex,
+    detectGithubPagesRepo: detectGithubPagesRepo,
+    normalizeRepo: normalizeRepo,
+    ghGet: ghGet,
+    verifyGithubConnection: verifyGithubConnection,
+    loadAuthMeta: loadAuthMeta
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
     bindRevealBtn("togglePwdBtn", "adminPasswordInput");
     bindRevealBtn("toggleTokenBtn", "ghTokenInput");
 
-    const authMeta = await loadAuthMeta();
+    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "1") {
+      openWorkspaceUI();
+      return;
+    }
+
+    const authMetaPromise = loadAuthMeta();
     const detectedRepo = detectGithubPagesRepo();
 
     if (detectedRepo) {
@@ -228,12 +255,14 @@
       }
     } catch (_) {}
 
-    if (authMeta.githubOnlyLogin) {
-      document.getElementById("pwdGroup").hidden = true;
-      document.getElementById("adminPasswordInput").required = false;
-      document.getElementById("ghDetailsBox").open = true;
-      document.getElementById("ghTokenInput").required = true;
-    }
+    authMetaPromise.then(function (authMeta) {
+      if (authMeta && authMeta.githubOnlyLogin) {
+        document.getElementById("pwdGroup").hidden = true;
+        document.getElementById("adminPasswordInput").required = false;
+        document.getElementById("ghDetailsBox").open = true;
+        document.getElementById("ghTokenInput").required = true;
+      }
+    });
 
     document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -245,6 +274,7 @@
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>جاري الدخول...</span>';
 
       try {
+        const authMeta = await authMetaPromise;
         if (!authMeta.githubOnlyLogin) {
           const pwd = document.getElementById("adminPasswordInput").value;
           const salt = authMeta.passwordSalt || "royal-physics-2027";
@@ -275,7 +305,9 @@
         }
 
         sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
-        window.location.href = "index.html";
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        openWorkspaceUI();
       } catch (err) {
         let msg = err && err.message ? err.message : "فشل تسجيل الدخول";
         if (err && err.status === 401) msg = "رمز GitHub Token غير صالح أو منتهي الصلاحية.";
