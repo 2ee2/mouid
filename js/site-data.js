@@ -1,7 +1,7 @@
 window.__DEFAULT_SITE_DATA__ = {
   "meta": {
-    "version": 3,
-    "updatedAt": "2026-12-23T19:04:12.958Z",
+    "version": 4,
+    "updatedAt": "2026-12-23T19:05:29.016Z",
     "auth": {
       "githubOnlyLogin": false,
       "adminUsername": "admin",
@@ -11,11 +11,6 @@ window.__DEFAULT_SITE_DATA__ = {
     }
   },
   "notifications": [
-    {
-      "badge": "تبليغ عاجل",
-      "title": "test",
-      "link": "platform.html#quiz"
-    },
     {
       "badge": "امتحان أسبوعي",
       "title": "دوري الأوائل — التحدي الأسبوعي متاح الآن لجميع المحافظات",
