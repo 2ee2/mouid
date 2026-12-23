@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" width="36" height="24" role="img" aria-label="علم العراق">
+  <rect width="36" height="8" y="0" fill="#ce1126"/>
+  <rect width="36" height="8" y="8" fill="#ffffff"/>
+  <rect width="36" height="8" y="16" fill="#000000"/>
+  <text x="18" y="14.4" text-anchor="middle" font-family="Tajawal, Arial, sans-serif" font-weight="900" font-size="6.4" fill="#007a3d">الله أكبر</text>
+  <rect width="35" height="23" x="0.5" y="0.5" rx="3" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1"/>
+</svg>
