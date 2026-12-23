@@ -1,0 +1,44 @@
+{
+  "name": "بوابة أوائل العراق 🇮🇶 — الأستاذ مؤيد سليم الزيدي",
+  "short_name": "أوائل العراق",
+  "description": "المنصة التعليمية المتكاملة لفيزياء السادس العلمي في العراق — المحاضرات، اختبر نفسك، معمل الفيزياء 3D، معالج التراكمات، والوزاريات (2013 - 2026).",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#091136",
+  "theme_color": "#091136",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "اختبر نفسك",
+      "short_name": "اختبر نفسك",
+      "url": "./platform.html#quiz"
+    },
+    {
+      "name": "معالج التراكمات",
+      "short_name": "التراكمات",
+      "url": "./platform.html#backlog"
+    },
+    {
+      "name": "معمل الفيزياء 3D",
+      "short_name": "المعمل",
+      "url": "./lab.html"
+    },
+    {
+      "name": "الدورة الإلكترونية 2027",
+      "short_name": "اشتراك 2027",
+      "url": "./enroll.html"
+    }
+  ]
+}

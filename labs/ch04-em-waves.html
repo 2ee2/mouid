@@ -11,10 +11,12 @@
   <meta name="google-site-verification" content="wGzYdjun5SB2AdBt3t5lPE3Clv3845Kvg0IFnVvQqvA">
   <meta name="msvalidate.01" content="DA63EF9358EDD738744AE5A736B9E90F">
   <meta name="theme-color" content="#f5eddc">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>⚛️</text></svg>">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="apple-touch-icon" href="../assets/icon.svg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_IQ">
-  <meta property="og:site_name" content="مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء">
+  <meta property="og:site_name" content="بوابة أوائل العراق 🇮🇶 — الأستاذ مؤيد سليم الزيدي">
   <meta property="og:url" content="https://2ee2.github.io/mouid/labs/ch04-em-waves.html">
   <meta property="og:title" content="التجربة التفاعلية: الموجات الكهرومغناطيسية | معمل أ. مؤيد سليم الزيدي">
   <meta property="og:description" content="رصد العلاقة العكسية بين التردد f والطول الموجي λ وفق c = f·λ، وحساب الطول المطلوب لهوائي نصف موجة وربع موجة تفاعلياً مع مشاهدة انتشار المجالين المتعامدين E و B.">
@@ -55,7 +57,7 @@
       "provider": {
         "@type": "EducationalOrganization",
         "@id": "https://2ee2.github.io/mouid/#organization",
-        "name": "بوابة أوائل العراق – معسكر الفيزياء",
+        "name": "بوابة أوائل العراق 🇮🇶",
         "url": "https://2ee2.github.io/mouid/",
         "logo": "https://2ee2.github.io/mouid/img/teacher.jpg"
       },
@@ -98,26 +100,25 @@
       <a href="../index.html" class="brand-capsule">
         <div class="holo-atom-core"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(32 16 16)" stroke="#00f0ff" stroke-width="1.8" opacity=".95"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-32 16 16)" stroke="#fbbf24" stroke-width="1.8" opacity=".9"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(90 16 16)" stroke="#ffffff" stroke-width="1.6" opacity=".82"/><circle cx="16" cy="16" r="3.1" fill="#ffffff"/></svg></div>
         <div class="brand-text">
-          <span style="font-size:0.96rem; font-weight:900; color:var(--text-pure);">أ. مؤيد سليم الزيدي</span>
-          <span>بوابة أوائل العراق • معسكر الفيزياء</span>
+          <span style="font-size:0.96rem; font-weight:900; color:var(--text-pure);">بوابة أوائل العراق 🇮🇶</span>
+          <span>الأستاذ مؤيد سليم الزيدي</span>
         </div>
       </a>
       <ul class="holo-links">
         <li><a href="../index.html" class="">الرئيسية</a></li>
-        <li><a href="../index.html#matrix" class="">فصول المنهج</a></li>
-        <li><a href="../bookstores.html" class="">مراكز الملازم</a></li>
-        <li><a href="../galas.html" class="">الحفلات والإنجازات</a></li>
-        <li><a href="../lab.html" class="active">المعمل الشامل</a></li>
-        <li><a href="../library.html" class="">المكتبة المجانية</a></li>
-        <li><a href="../results.html" class="">نتائج الأوائل</a></li>
-        <li><a href="../about.html" class="">السيرة الذاتية</a></li>
-        <li><a href="../search.html" class="">بحث</a></li>
+        <li><a href="../platform.html" class="">المنصة</a></li>
+        <li><a href="../index.html#matrix" class="">المحاضرات</a></li>
+        <li><a href="../lab.html" class="active">المعمل 3D</a></li>
+        <li><a href="../library.html" class="">القوانين</a></li>
+        <li><a href="../results.html" class="">الأوائل</a></li>
+        <li><a href="../bookstores.html" class="">الملازم</a></li>
+        <li><a href="../galas.html" class="">الحفلات</a></li>
       </ul>
       <div class="holo-actions">
         <button class="theme-toggle-orb" id="themeOrb" aria-label="تبديل المود"><i class="fas fa-moon"></i></button>
-        <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse">
-          <i class="fab fa-telegram-plane"></i>
-          <span>التليكرام</span>
+        <a href="../enroll.html" class="btn-quantum-pulse">
+          <i class="fas fa-graduation-cap"></i>
+          <span>دورة 2027</span>
         </a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false">
           <i class="fas fa-bars"></i>
@@ -126,14 +127,16 @@
     </nav>
     <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
       <a href="../index.html">الرئيسية</a>
-      <a href="../index.html#matrix">فصول المنهج</a>
-      <a href="../bookstores.html">مراكز الملازم</a>
-      <a href="../galas.html">الحفلات والإنجازات</a>
-      <a href="../lab.html">المعمل الشامل</a>
-      <a href="../library.html">المكتبة المجانية</a>
-      <a href="../results.html">نتائج الأوائل</a>
-      <a href="../about.html">السيرة الذاتية</a>
-      <a href="../search.html">بحث</a>
+      <a href="../platform.html">المنصة</a>
+      <a href="../index.html#matrix">المحاضرات</a>
+      <a href="../lab.html">المعمل 3D</a>
+      <a href="../library.html">القوانين</a>
+      <a href="../results.html">الأوائل</a>
+      <a href="../bookstores.html">الملازم</a>
+      <a href="../galas.html">الحفلات</a>
+      <a href="../search.html">البحث في المنهج</a>
+      <a href="../login.html">بوابة دخول الطلاب</a>
+      <a href="../enroll.html">الاشتراك بالدورة الإلكترونية 2027</a>
     </div>
   </header>
 <main class="page-shell" id="mainContent">
@@ -196,27 +199,30 @@
           <a href="../index.html" class="brand-capsule" style="margin-bottom: 14px;">
             <div class="holo-atom-core"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(32 16 16)" stroke="#00f0ff" stroke-width="1.8" opacity=".95"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(-32 16 16)" stroke="#fbbf24" stroke-width="1.8" opacity=".9"/><ellipse cx="16" cy="16" rx="12" ry="4.8" transform="rotate(90 16 16)" stroke="#ffffff" stroke-width="1.6" opacity=".82"/><circle cx="16" cy="16" r="3.1" fill="#ffffff"/></svg></div>
             <div class="brand-text">
-              <h3>أ. مؤيد سليم الزيدي</h3>
-              <span>بوابة أوائل العراق • معسكر الفيزياء</span>
+              <h3>بوابة أوائل العراق 🇮🇶</h3>
+              <span>الأستاذ مؤيد سليم الزيدي • «تصير الأول من تختار الأول»</span>
             </div>
           </a>
-          <p style="font-size:0.9rem; color:var(--text-dim); line-height: 1.8;">المرجع التعليمي المتكامل لفيزياء السادس العلمي في العراق: شرح المنهج الوزاري الموحد، محاكاة تفاعلية لجميع الفصول التسعة، مكتبة القوانين والوزاريات، وأرشيف نتائج الطلبة.</p>
+          <p style="font-size:0.9rem; color:var(--text-dim); line-height: 1.8;">منصة دراسية يومية لفيزياء السادس العلمي في العراق: محاضرات مرتبة، امتحانات إلكترونية، معالج تراكمات، معمل تفاعلي 3D، ووزاريات (2013 - 2026).</p>
           <div class="footer-social-hubs">
             <a href="https://www.youtube.com/@Mouid92" target="_blank" rel="noopener noreferrer" class="hub-btn" title="يوتيوب"><i class="fab fa-youtube"></i></a>
             <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="hub-btn" title="تليكرام"><i class="fab fa-telegram-plane"></i></a>
             <a href="https://www.instagram.com/mouiad.92/?hl=ar" target="_blank" rel="noopener noreferrer" class="hub-btn" title="انستغرام"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/9647744888822" target="_blank" rel="noopener noreferrer" class="hub-btn" title="واتساب"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>
         <div>
-          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">أقسام المرجع</h4>
+          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">المنصة والأدوات اليومية</h4>
           <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
-            <li><a href="../about.html" style="text-decoration:none; color:var(--text-dim);">السيرة الذاتية والمؤهلات</a></li>
-            <li><a href="../bookstores.html" style="text-decoration:none; color:var(--text-dim);">مراكز بيع الملازم في العراق</a></li>
-            <li><a href="../galas.html" style="text-decoration:none; color:var(--text-dim);">حفلات الأوائل والإنجازات</a></li>
-            <li><a href="../lab.html" style="text-decoration:none; color:var(--text-dim);">المعمل التفاعلي الشامل</a></li>
-            <li><a href="../library.html" style="text-decoration:none; color:var(--text-dim);">مكتبة القوانين والوزاريات</a></li>
-            <li><a href="../results.html" style="text-decoration:none; color:var(--text-dim);">أرشيف نتائج الأوائل</a></li>
-            <li><a href="../search.html" style="text-decoration:none; color:var(--text-dim);">محرك البحث الداخلي</a></li>
+            <li><a href="../platform.html#quiz" style="text-decoration:none; color:var(--text-dim);">اختبر نفسك (امتحانات مؤقتة)</a></li>
+            <li><a href="../platform.html#backlog" style="text-decoration:none; color:var(--text-dim);">معالج التراكمات الدراسي</a></li>
+            <li><a href="../platform.html#league" style="text-decoration:none; color:var(--text-dim);">دوري الأوائل الأسبوعي</a></li>
+            <li><a href="../lab.html" style="text-decoration:none; color:var(--text-dim);">معمل الفيزياء التفاعلي 3D</a></li>
+            <li><a href="../library.html" style="text-decoration:none; color:var(--text-dim);">الوزاريات (2013 - 2026) والقوانين</a></li>
+            <li><a href="../results.html" style="text-decoration:none; color:var(--text-dim);">نتائج وشهادات الأوائل</a></li>
+            <li><a href="../bookstores.html" style="text-decoration:none; color:var(--text-dim);">طلب الملازم والوكلاء</a></li>
+            <li><a href="../enroll.html" style="text-decoration:none; color:var(--text-dim);">الاشتراك بالدورة الإلكترونية 2027</a></li>
+            <li><a href="../privacy.html" style="text-decoration:none; color:var(--text-dim);">سياسة الخصوصية وحماية البيانات</a></li>
           </ul>
         </div>
         <div>
@@ -230,30 +236,34 @@
           </ul>
         </div>
         <div>
-          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">بقية الفصول والقنوات</h4>
+          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">بقية الفصول والدورة</h4>
           <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem; margin-bottom: 14px;">
             <li><a href="../chapters/ch06.html" style="text-decoration:none; color:var(--text-dim);">6. الفيزياء الحديثة</a></li>
             <li><a href="../chapters/ch07.html" style="text-decoration:none; color:var(--text-dim);">7. إلكترونيات الحالة الصلبة</a></li>
             <li><a href="../chapters/ch08.html" style="text-decoration:none; color:var(--text-dim);">8. الأطياف الذرية والليزر</a></li>
             <li><a href="../chapters/ch09.html" style="text-decoration:none; color:var(--text-dim);">9. الفيزياء النووية</a></li>
+            <li><a href="../about.html" style="text-decoration:none; color:var(--text-dim);">السيرة الذاتية والمؤهلات</a></li>
+            <li><a href="../galas.html" style="text-decoration:none; color:var(--text-dim);">حفلات الأوائل والإنجازات</a></li>
           </ul>
-          <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse" style="font-size:0.84rem; padding: 9px 16px;">
-            <i class="fab fa-telegram-plane"></i>
-            <span>قناة التليكرام الرسمية</span>
+          <a href="../enroll.html" class="btn-quantum-pulse" style="font-size:0.84rem; padding: 9px 16px;">
+            <i class="fas fa-rocket"></i>
+            <span>الاشتراك بدورة 2027</span>
           </a>
         </div>
       </div>
       <div class="footer-bottom-bar">
-        <p>© 2026 - 2027 مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء.</p>
+        <p>© 2026 - 2027 بوابة أوائل العراق 🇮🇶 — الأستاذ مؤيد سليم الزيدي.</p>
         <div class="footer-meta-credits">
-          <p>المرجع التعليمي الرقمي لطلبة السادس العلمي في العراق 🇮🇶</p>
-          <span class="codx-credit-pill"><i class="fas fa-code"></i> تطوير: <strong>CoDx-Studio</strong></span>
+          <p>«تصير الأول من تختار الأول» 🇮🇶</p>
+          <a href="https://codxstudio.site/" target="_blank" rel="noopener noreferrer" class="codx-credit-pill"><i class="fas fa-code"></i> تطوير: <strong>CoDx-Studio</strong></a>
         </div>
       </div>
     </div>
   </footer>
   <script src="../js/main.js"></script>
   <script src="../js/nav-v2.js"></script>
+  <script src="../js/student-auth.js"></script>
+  <script src="../js/einstein-engine.js"></script>
   <script src="../js/labs-engine.js"></script>
 </body>
 </html>

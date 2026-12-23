@@ -1,4 +1,4 @@
-# Robots Policy for مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء
+# Robots Policy for بوابة أوائل العراق 🇮🇶 — الأستاذ مؤيد سليم الزيدي
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin.html

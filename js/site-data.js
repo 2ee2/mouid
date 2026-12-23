@@ -4,23 +4,63 @@ window.__DEFAULT_SITE_DATA__ = {
     "updatedAt": "2026-12-16T00:55:00Z",
     "auth": {
       "githubOnlyLogin": false,
+      "adminUsername": "admin",
+      "adminEmail": "mouid@awael-iraq.com",
       "passwordSalt": "royal-physics-2027",
       "passwordHash": "cbea0fa0fbbb562a6ad36fd39bbf67ee0dd49b799bae6ff293b9f9671fce75a3"
     }
   },
+  "notifications": [
+    {
+      "badge": "امتحان أسبوعي",
+      "title": "دوري الأوائل — التحدي الأسبوعي متاح الآن لجميع المحافظات",
+      "link": "platform.html#league"
+    },
+    {
+      "badge": "اختبر نفسك",
+      "title": "بنك الامتحانات الإلكترونية للفصول التسعة (2013 - 2026)",
+      "link": "platform.html#quiz"
+    },
+    {
+      "badge": "دورة 2027",
+      "title": "التسجيل مفتوح في الدورة الإلكترونية دفعة 2027",
+      "link": "enroll.html"
+    },
+    {
+      "badge": "معالج التراكمات",
+      "title": "رتّب جدولك الدراسي اليومي وتخلص من التراكمات",
+      "link": "platform.html#backlog"
+    }
+  ],
+  "platform": {
+    "customQuestions": [],
+    "customFlashcards": [],
+    "customEinsteinKb": [],
+    "leaders": []
+  },
+  "enroll": {
+    "title": "الاشتراك في الدورة الإلكترونية لفيزياء السادس العلمي 2027",
+    "lead": "انضم إلى المنظومة التعليمية التي خرّجت أكثر من 1800 طالب بالدرجة الكاملة (100) و245 من أوائل العراق — شرح تفصيلي من الصفر، تجارب عملية 3D، وامتحانات وزارية يومية وأسبوعية (2013 - 2026).",
+    "whatsappPhone": "9647744888822",
+    "telegramUrl": "https://t.me/Muaid92",
+    "pkg1Title": "الدورة الإلكترونية المتكاملة (المنهج الكامل 2027)",
+    "pkg1Desc": "تغطية شاملة للفصول التسعة بالكامل مع المتابعة اليومية والامتحانات الحضورية أو الإلكترونية.",
+    "pkg2Title": "اشتراك الكورس الأول أو الكورس الثاني",
+    "pkg2Desc": "إمكانية التسجيل حسب الكورسات مع توفير بطاقات الحجز والملازم الأصلية عبر وكلاء دار المشرق في كافة محافظات العراق."
+  },
   "seo": {
     "baseUrl": "https://2ee2.github.io/mouid",
-    "futureCustomDomain": "https://mouaid-saleem.com",
+    "futureCustomDomain": "https://awael-iraq.com",
     "ga4MeasurementId": "G-KR4SF2P59W",
     "gscVerification": "wGzYdjun5SB2AdBt3t5lPE3Clv3845Kvg0IFnVvQqvA",
     "bingVerification": "DA63EF9358EDD738744AE5A736B9E90F"
   },
   "brand": {
-    "name": "أ. مؤيد سليم الزيدي",
-    "officialIdentity": "مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء",
-    "headerTagline": "بوابة أوائل العراق • معسكر الفيزياء",
-    "footerTagline": "مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء • دفعة 2026 - 2027",
-    "footerDescription": "المرجع التعليمي المتكامل لفيزياء السادس العلمي في العراق: شرح المنهج الوزاري الموحد، محاكاة تفاعلية لجميع الفصول التسعة، مكتبة القوانين والوزاريات، وأرشيف نتائج الطلبة.",
+    "name": "بوابة أوائل العراق 🇮🇶",
+    "officialIdentity": "بوابة أوائل العراق 🇮🇶 — الأستاذ مؤيد سليم الزيدي",
+    "headerTagline": "الأستاذ مؤيد سليم الزيدي",
+    "footerTagline": "بوابة أوائل العراق 🇮🇶 • الأستاذ مؤيد سليم الزيدي • دفعة 2027",
+    "footerDescription": "منصة دراسية يومية لفيزياء السادس العلمي في العراق: محاضرات مرتبة، امتحانات إلكترونية، معالج تراكمات، معمل تفاعلي 3D، ووزاريات (2013 - 2026).",
     "telegramLabel": "التليكرام",
     "telegramUrl": "https://t.me/Muaid92",
     "youtubeUrl": "https://www.youtube.com/@Mouid92",
@@ -29,15 +69,15 @@ window.__DEFAULT_SITE_DATA__ = {
     "channelsTitle": "القنوات الرسمية",
     "channelsDescription": "للتسجيل والمتابعة المباشرة مع إدارة الأستاذ مؤيد سليم الزيدي:",
     "channelsButtonText": "قناة التليكرام الرسمية",
-    "copyright": "© 2026 - 2027 مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء.",
-    "footerNote": "المرجع التعليمي الرقمي لطلبة السادس العلمي في العراق 🇮🇶"
+    "copyright": "© 2026 - 2027 بوابة أوائل العراق 🇮🇶 — الأستاذ مؤيد سليم الزيدي.",
+    "footerNote": "«تصير الأول من تختار الأول» 🇮🇶"
   },
   "announcementBar": {
     "enabled": true,
-    "badge": "تبليغ هام",
-    "text": "تحديث المنهج الموحد: صفحات مستقلة للفصول الـ 9، معمل تفاعلي شامل مدقق المعادلات، ومكتبة القوانين والوزاريات.",
-    "linkText": "تصفح المكتبة المجانية",
-    "linkUrl": "library.html"
+    "badge": "دفعة 2027",
+    "text": "انطلاق الأدوات اليومية للطالب: امتحانات إلكترونية بمؤقت، معالج التراكمات، دوري الأوائل، ووزاريات (2013 - 2026).",
+    "linkText": "ابدأ رحلتك نحو الـ 100",
+    "linkUrl": "platform.html"
   },
   "updatesSection": {
     "eyebrow": "UPDATES & ANNOUNCEMENTS",
@@ -47,16 +87,16 @@ window.__DEFAULT_SITE_DATA__ = {
   "posts": [
     {
       "id": "post-welcome-2027",
-      "title": "انطلاق منهج فيزياء السادس العلمي لدفعة 2026 - 2027 وفق المنهج الموحد",
+      "title": "انطلاق منصة بوابة أوائل العراق 🇮🇶 التفاعلية لدفعة 2027 مع وزاريات (2013 - 2026)",
       "category": "announcement",
       "chapter": "إعلان عام",
       "date": "2026-12-16",
       "pinned": true,
       "published": true,
-      "summary": "أهلاً بكم طلابنا الأبطال في بوابة أوائل العراق – معسكر الفيزياء للأستاذ مؤيد سليم الزيدي. تم تنظيم الفصول التسعة المعتمدة مع صفحات مخصصة لكل فصل ومكتبة قوانين ووزاريات ومحاكي تجارب علمية مدقق.",
+      "summary": "تم تفعيل الامتحانات الإلكترونية بمؤقت، ومعالج التراكمات الذكي، ودوري الأوائل، ومكتبة القوانين المدققة (2013 - 2026).",
       "imageUrl": "",
-      "ctaLabel": "انضم لقناة التليكرام",
-      "ctaUrl": "https://t.me/Muaid92"
+      "ctaLabel": "افتح منصة الطالب التفاعلية",
+      "ctaUrl": "platform.html"
     },
     {
       "id": "post-ch1-lectures",
@@ -73,25 +113,25 @@ window.__DEFAULT_SITE_DATA__ = {
     }
   ],
   "hero": {
-    "liveTag": "مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء • 2026 - 2027",
-    "titleLine1": "المرجع التعليمي الشامل",
-    "titleLine2": "لفيزياء السادس العلمي مع",
+    "liveTag": "المنصة التعليمية اليومية لفيزياء السادس العلمي — دفعة 2027",
+    "titleLine1": "بوابة أوائل العراق 🇮🇶",
+    "titleLine2": "«تصير الأول من تختار الأول»",
     "titleHighlight": "الأستاذ مؤيد سليم الزيدي",
-    "lead": "منصة علمية متكاملة تجمع شرح المنهج الوزاري العراقي الموحد بفصوله التسعة، معمل محاكاة تفاعلي مدقق المعادلات، مكتبة مجانية للقوانين والوزاريات، وأرشيف موثق لنتائج الأوائل.",
-    "primaryBtnText": "استكشف فصول المنهج",
-    "primaryBtnUrl": "#matrix",
-    "secondaryBtnText": "المعمل التفاعلي الشامل",
-    "secondaryBtnUrl": "lab.html",
-    "cardName": "أ. مؤيد سليم الزيدي",
-    "cardSubtitle": "بوابة أوائل العراق • معسكر الفيزياء",
+    "lead": "ادرس الفصول التسعة، امتحن نفسك بمؤقت وزاري، عالج تراكماتك بجدول ذكي، وراجع قوانين ووزاريات (2013 - 2026) يومياً.",
+    "primaryBtnText": "ابدأ رحلتك نحو الـ 100",
+    "primaryBtnUrl": "platform.html",
+    "secondaryBtnText": "الاشتراك بالدورة الإلكترونية 2027",
+    "secondaryBtnUrl": "enroll.html",
+    "cardName": "الأستاذ مؤيد سليم الزيدي",
+    "cardSubtitle": "بوابة أوائل العراق 🇮🇶 • تصير الأول من تختار الأول",
     "teacherImage": "img/teacher.jpg"
   },
   "about": {
-    "badge": "بوابة أوائل العراق • معسكر الفيزياء",
-    "kicker": "المرجع المعتمد لفيزياء السادس العلمي في العراق",
+    "badge": "بوابة أوائل العراق 🇮🇶",
+    "kicker": "المنصة التعليمية المتكاملة لفيزياء السادس العلمي",
     "name": "الأستاذ مؤيد سليم الزيدي",
-    "role": "مدرّس مادة الفيزياء للسادس العلمي وصاحب سلسلة معسكر الفيزياء وبوابة أوائل العراق 🇮🇶",
-    "bio": "يقدّم الأستاذ مؤيد سليم الزيدي منهج الفيزياء للصف السادس العلمي عبر قناته التعليمية على يوتيوب منذ عام 2018 بأسلوب قائم على الفهم والتحليل العلمي وربط القوانين بالتطبيقات الوزارية، إلى جانب محاضراته الحضورية في بغداد (المنصور، زيونة، وصليخ الـ 600)، بمشاركة أكثر من 1.19 مليون مشترك و228 مليون مشاهدة.",
+    "role": "مدرّس مادة الفيزياء للسادس العلمي ومؤسس منصة بوابة أوائل العراق 🇮🇶",
+    "bio": "منصة تعليمية يومية تجمع محاضرات المنهج العراقي الموحد (+1.19 مليون مشترك و228 مليون مشاهدة على يوتيوب منذ 2018) والتدريس الحضوري في بغداد مع الامتحانات الإلكترونية والمعمل التفاعلي.",
     "yearPill": "إحصائيات ونتائج أوائل العراق لسنة 2026 الموثقة",
     "highlights": [
       {
@@ -211,117 +251,117 @@ window.__DEFAULT_SITE_DATA__ = {
     "subscribeText": "اشترك الآن مجاناً"
   },
   "chapters": {
-    "eyebrow": "CURRICULUM MATRIX",
-    "title": "فصول فيزياء السادس العلمي (المنهج الموحد — 9 فصول)",
-    "subtitle": "مرجع منظم لجميع فصول كتاب الفيزياء السادس العلمي المعتمد في العراق، لكل فصل صفحة مستقلة ومحاضرات وتجربة ومقال تعليمي",
+    "eyebrow": "IRAQ CURRICULUM • 9 CHAPTERS",
+    "title": "محاضرات وفصول فيزياء السادس العلمي (9 فصول)",
+    "subtitle": "كل فصل مربوط مباشرة بقائمة تشغيله الرسمية على يوتيوب — درجات الفصول أدناه تقديرية حسب الأدوار الوزارية (2013 - 2026) وليست توزيعاً وزارياً ثابتاً.",
     "items": [
       {
         "id": "CH-01",
-        "weight": "20-25 درجة",
+        "weight": "تقديرية: 20–25 درجة (حسب الأدوار)",
         "title": "المتسعات",
         "sub": "Capacitance & Dielectrics",
         "description": "السعة الكهربائية، العوازل القطبية وغير القطبية، ربط التوالي والتوازي، الطاقة المختزنة، وشحن وتفريغ المتسعة.",
         "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
         "linkUrl": "chapters/ch01.html",
-        "courseText": "كورس الفصل",
-        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D8%B3%D8%B9%D8%A7%D8%AA"
+        "courseText": "قائمة تشغيل الفصل",
+        "courseUrl": "https://www.youtube.com/playlist?list=PLN31gUFodYpSPqleLwHqevlAnyuVDucF1"
       },
       {
         "id": "CH-02",
-        "weight": "20-25 درجة",
+        "weight": "تقديرية: 20–25 درجة (حسب الأدوار)",
         "title": "الحث الكهرومغناطيسي",
         "sub": "Electromagnetic Induction",
         "description": "الفيض المغناطيسي، قانون فاراداي، القوة الدافعة الحركية، قانون لنز، الحث الذاتي والمتبادل، والمولدات والمحركات.",
         "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
         "linkUrl": "chapters/ch02.html",
-        "courseText": "كورس الفصل",
-        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AD%D8%AB%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D9%88%D9%85%D8%BA%D9%86%D8%A7%D8%B7%D9%8A%D8%B3%D9%8A"
+        "courseText": "قائمة تشغيل الفصل",
+        "courseUrl": "https://www.youtube.com/playlist?list=PLN31gUFodYpSy4bLEICfrJq9dBWViDTqV"
       },
       {
         "id": "CH-03",
-        "weight": "20-25 درجة",
+        "weight": "تقديرية: 20–25 درجة (حسب الأدوار)",
         "title": "التيار المتناوب",
         "sub": "Alternating Current Circuits",
         "description": "دوائر التيار المتناوب RLC على التوالي والتوازي، الرادة الحثية والسعوية، الممانعة، الرنين، وعامل القدرة.",
         "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
         "linkUrl": "chapters/ch03.html",
-        "courseText": "كورس الفصل",
-        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%AA%D9%86%D8%A7%D9%88%D8%A8"
+        "courseText": "قائمة تشغيل الفصل",
+        "courseUrl": "https://www.youtube.com/playlist?list=PLN31gUFodYpRG9RrIcr04Gu1wL4X-9Q5K"
       },
       {
         "id": "CH-04",
-        "weight": "10-15 درجة",
+        "weight": "تقديرية: 10–15 درجة (حسب الأدوار)",
         "title": "الموجات الكهرومغناطيسية",
         "sub": "Electromagnetic Waves",
         "description": "طيف الموجات الكهرومغناطيسية، توليد وانتشار الموجات، تيار الإزاحة، ودوائر التذبذب وفق المنهج الموحد.",
         "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
         "linkUrl": "chapters/ch04.html",
-        "courseText": "كورس الفصل",
-        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%20%D8%A7%D9%84%D9%85%D9%88%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D9%88%D9%85%D8%BA%D9%86%D8%A7%D8%B7%D9%8A%D8%B3%D9%8A%D8%A9"
+        "courseText": "قائمة تشغيل الفصل",
+        "courseUrl": "https://www.youtube.com/playlist?list=PLN31gUFodYpQRFqF67Mj-1rm921okYtVi"
       },
       {
         "id": "CH-05",
-        "weight": "15 درجة",
+        "weight": "تقديرية: 15 درجة تقريباً (حسب الأدوار)",
         "title": "البصريات الفيزيائية",
         "sub": "Physical Optics",
         "description": "تداخل الضوء، تجربة شقي يونك، التداخل في الأغشية الرقيقة، الحيود ومحزوز الحيود، والاستقطاب والاستطارة.",
         "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
         "linkUrl": "chapters/ch05.html",
-        "courseText": "كورس الفصل",
-        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%20%D8%A7%D9%84%D8%A8%D8%B5%D8%B1%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A6%D9%8A%D8%A9"
+        "courseText": "قائمة تشغيل الفصل",
+        "courseUrl": "https://www.youtube.com/playlist?list=PLN31gUFodYpQUGXO4QuzYUDdraqjS63g7"
       },
       {
         "id": "CH-06",
-        "weight": "15-20 درجة",
+        "weight": "تقديرية: 15–20 درجة (حسب الأدوار)",
         "title": "الفيزياء الحديثة",
         "sub": "Modern Physics & Special Relativity",
         "description": "إشعاع الجسم الأسود وفرضية بلانك، الظاهرة الكهروضوئية، موجات دي برولي، مبدأ اللادقة، وموضوعات النظرية النسبية المدمجة.",
         "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
         "linkUrl": "chapters/ch06.html",
-        "courseText": "كورس الفصل",
-        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9"
+        "courseText": "قائمة تشغيل الفصل",
+        "courseUrl": "https://www.youtube.com/playlist?list=PLN31gUFodYpTk9T6MDKPtFY-kFlEJZcLn"
       },
       {
         "id": "CH-07",
-        "weight": "10-15 درجة",
+        "weight": "تقديرية: 10–15 درجة (حسب الأدوار)",
         "title": "إلكترونيات الحالة الصلبة",
         "sub": "Solid State Electronics",
         "description": "حزم الطاقة، أشباه الموصلات النقية والمشوبة (n-type و p-type)، الثنائي البلوري p-n، والترانزستور كمضخم وفق المنهج الموحد.",
         "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
         "linkUrl": "chapters/ch07.html",
-        "courseText": "كورس الفصل",
-        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%B5%D9%84%D8%A8%D8%A9"
+        "courseText": "قائمة تشغيل الفصل",
+        "courseUrl": "https://www.youtube.com/playlist?list=PLN31gUFodYpTphvC7a8pna2WY64zakeDB"
       },
       {
         "id": "CH-08",
-        "weight": "10-15 درجة",
+        "weight": "تقديرية: 10–15 درجة (حسب الأدوار)",
         "title": "الأطياف الذرية والليزر",
         "sub": "Atomic Spectra & Laser",
         "description": "نموذج بور لذرة الهيدروجين، سلاسل الطيف الذري، الأشعة السينية وتأثير كومبتن، ومفاهيم وتطبيقات الليزر المقررة.",
         "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
         "linkUrl": "chapters/ch08.html",
-        "courseText": "كورس الفصل",
-        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86%20%D8%A7%D9%84%D8%A7%D8%B7%D9%8A%D8%A7%D9%81%20%D8%A7%D9%84%D8%B0%D8%B1%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%84%D9%8A%D8%B2%D8%B1"
+        "courseText": "قائمة تشغيل الفصل",
+        "courseUrl": "https://www.youtube.com/playlist?list=PLN31gUFodYpQbejEsMxpXNKGB2zvdlOjw"
       },
       {
         "id": "CH-09",
-        "weight": "10-15 درجة",
+        "weight": "تقديرية: 10–15 درجة (حسب الأدوار)",
         "title": "الفيزياء النووية",
         "sub": "Nuclear Physics",
         "description": "الفصل التاسع والأخير في الكتاب المعتمد: بنية النواة، طاقة الربط النووي، النشاط الإشعاعي، والانشطار والاندماج النووي.",
         "lectures": "كورس يوتيوب + محاكاة",
         "linkText": "دخول الفصل",
         "linkUrl": "chapters/ch09.html",
-        "courseText": "كورس الفصل",
-        "courseUrl": "https://www.youtube.com/@Mouid92/search?query=%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D8%B9%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9"
+        "courseText": "قائمة تشغيل الفصل",
+        "courseUrl": "https://www.youtube.com/playlist?list=PLN31gUFodYpSB0KWHV-wb1xZbYVpXr_ql"
       }
     ],
     "playlistsHubUrl": "https://www.youtube.com/@Mouid92/playlists"
@@ -599,7 +639,7 @@ window.__DEFAULT_SITE_DATA__ = {
   },
   "roadmap": {
     "eyebrow": "ROADMAP TO 100",
-    "title": "خارطة طريق الـ 100 مع معسكر الفيزياء",
+    "title": "خارطة طريق الـ 100 في بوابة أوائل العراق 🇮🇶",
     "subtitle": "4 مراحل علمية مدروسة تقودك لفهم الفيزياء بعمق وحصد الدرجة الكاملة في الامتحان الوزاري",
     "steps": [
       {
@@ -615,7 +655,7 @@ window.__DEFAULT_SITE_DATA__ = {
       {
         "num": "03",
         "title": "مكتبة القوانين والوزاريات",
-        "description": "مراجعة القوانين بوحداتها الدقيقة وحل الأسئلة الوزارية المصنفة وكشف الأفكار المتكررة."
+        "description": "مراجعة القوانين بوحداتها الدقيقة وحل الأسئلة الوزارية المصنفة (2013 - 2026) وكشف الأفكار المتكررة."
       },
       {
         "num": "04",
@@ -625,27 +665,27 @@ window.__DEFAULT_SITE_DATA__ = {
     ]
   },
   "vip": {
-    "eyebrow": "VIP ELECTRONIC PROGRAM",
-    "title": "الدورة الإلكترونية الشاملة — معسكر الفيزياء",
-    "description": "البرنامج التعليمي المتكامل لطلبة السادس العلمي في العراق — مع متابعة دقيقة وتصحيح امتحانات وتجهيز الملازم الحصرية.",
+    "eyebrow": "ELECTRONIC COURSE 2027",
+    "title": "الدورة الإلكترونية الشاملة — دفعة 2027",
+    "description": "برنامج المتابعة اليومية المتكامل مع امتحانات وتصحيح أوراق فردي وبنك وزاريات (2013 - 2026).",
     "perks": [
       "بنك الأسئلة الوزارية الشامل لجميع الأدوار محلول بالتفصيل",
       "كراس الواجبات والامتحانات الأسبوعية مع التصحيح الفردي",
       "قناة خاصة للمناقشات والاستفسارات المباشرة مع الأستاذ",
       "ملزمة المراجعة المركزة ليلة الامتحان مجاناً للمشتركين"
     ],
-    "ctaText": "الاشتراك المباشر عبر التليكرام: @Muaid92",
-    "ctaUrl": "https://t.me/Muaid92",
-    "sideTitle": "بوابة أوائل العراق",
-    "sideSubtitle": "مؤيد سليم الزيدي – معسكر الفيزياء لطلبة المجموعات الطبية والهندسية",
-    "sideBatch": "دفعة 2026 - 2027"
+    "ctaText": "صفحة تفاصيل والاشتراك بالدورة الإلكترونية 2027",
+    "ctaUrl": "enroll.html",
+    "sideTitle": "بوابة أوائل العراق 🇮🇶",
+    "sideSubtitle": "الأستاذ مؤيد سليم الزيدي • تصير الأول من تختار الأول",
+    "sideBatch": "دفعة 2027"
   },
   "fame": {
-    "eyebrow": "WALL OF FAME",
-    "title": "شهادات وتجارب أوائل العراق",
-    "subtitle": "نماذج موثقة من طلبة اعتمدوا على شروحات الأستاذ مؤيد سليم الزيدي وحققوا معدلات القمة",
-    "ratingScore": "4.9",
-    "ratingSubtitle": "من 5 • بناءً على تقييمات الطلبة",
+    "eyebrow": "DOCUMENTED RESULTS & REVIEWS",
+    "title": "نتائج وشهادات أوائل العراق الموثّقة",
+    "subtitle": "شهادات موثّقة بالصور والفيديوهات الرسمية في أرشيف نتائج الأوائل وحفلات التخرج المركزية (2022 - 2026)",
+    "ratingScore": "1800+",
+    "ratingSubtitle": "درجة 100 موثّقة في الفيزياء (إحصائيات نتائج 2026 الرسمية)",
     "ratingBars": [
       {
         "stars": 5,

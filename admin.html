@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>لوحة التحكم المتكاملة | أ. مؤيد سليم الزيدي</title>
+  <title>لوحة التحكم المتكاملة | بوابة أوائل العراق 🇮🇶 — أ. مؤيد سليم الزيدي</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🔐</text></svg>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
@@ -27,8 +27,8 @@
           </svg>
         </div>
         <div>
-          <h1>لوحة التحكم المتكاملة</h1>
-          <p>إدارة كل أقسام الموقع، الملازم، الكورسات، الدومين، والنشر الفوري</p>
+          <h1>بوابة حساب الأستاذ (الإدارة الشاملة)</h1>
+          <p>تحكم كامل بالموقع من الألف للياء: النشر، الحذف، الإضافة، الامتحانات، الملازم، والدومين</p>
         </div>
       </div>
 
@@ -40,8 +40,12 @@
       <div class="auth-error" id="authError" hidden></div>
 
       <form id="adminLoginForm" autocomplete="off">
+        <div class="form-group" id="userGroup">
+          <label for="adminUserInput">اسم المستخدم أو البريد الإلكتروني للأستاذ</label>
+          <input type="text" id="adminUserInput" class="form-control ltr-input" value="admin" placeholder="admin أو mouid@awael-iraq.com" required>
+        </div>
         <div class="form-group" id="pwdGroup">
-          <label for="adminPasswordInput">كلمة مرور الإدارة</label>
+          <label for="adminPasswordInput">كلمة مرور حساب الأستاذ</label>
           <div class="input-with-btn">
             <input type="password" id="adminPasswordInput" class="form-control ltr-input" placeholder="أدخل كلمة المرور" required>
             <button type="button" class="icon-btn" id="togglePwdBtn" aria-label="إظهار أو إخفاء كلمة المرور">
@@ -103,7 +107,7 @@
           </svg>
         </div>
         <div>
-          <strong>لوحة الإدارة المتكاملة — أ. مؤيد سليم الزيدي</strong>
+          <strong>لوحة الإدارة المتكاملة — بوابة أوائل العراق 🇮🇶</strong>
           <span id="dashVersionLabel">جاهز للتعديل والنشر</span>
         </div>
       </div>
@@ -132,31 +136,33 @@
 
     <div class="admin-body-shell">
       <aside class="admin-sidebar" id="dashSidebar" aria-label="أقسام لوحة التحكم">
-        <span class="sidebar-group-label">الرئيسية والتجهيز</span>
+        <span class="sidebar-group-label">الرئيسية والتبليغات</span>
         <button type="button" class="nav-tab-btn active" data-tab="overview"><i class="fas fa-chart-pie"></i> <span>نظرة عامة والجاهزية</span></button>
         <button type="button" class="nav-tab-btn" data-tab="posts"><i class="fas fa-bullhorn"></i> <span>المنشورات وشريط التبليغ</span></button>
+        <button type="button" class="nav-tab-btn" data-tab="notifications"><i class="fas fa-bell"></i> <span>الإشعارات وحسابات الطلاب</span></button>
 
-        <span class="sidebar-group-label">المحتوى التعليمي والملازم</span>
+        <span class="sidebar-group-label">المنصة التفاعلية والمحتوى</span>
+        <button type="button" class="nav-tab-btn" data-tab="platform"><i class="fas fa-brain"></i> <span>الامتحانات، البطاقات وأينشتاين</span></button>
         <button type="button" class="nav-tab-btn" data-tab="chapters"><i class="fas fa-atom"></i> <span>الفصول الـ 9 والكورسات</span></button>
         <button type="button" class="nav-tab-btn" data-tab="bookstores"><i class="fas fa-store"></i> <span>مراكز بيع الملازم</span></button>
-        <button type="button" class="nav-tab-btn" data-tab="galas"><i class="fas fa-film"></i> <span>الحفلات، الإنجازات و3D</span></button>
-        <button type="button" class="nav-tab-btn" data-tab="results"><i class="fas fa-trophy"></i> <span>الأوائل والسيرة الذاتية</span></button>
+        <button type="button" class="nav-tab-btn" data-tab="galas"><i class="fas fa-film"></i> <span>الحفلات، الوثائق و3D</span></button>
+        <button type="button" class="nav-tab-btn" data-tab="results"><i class="fas fa-trophy"></i> <span>الأوائل، الشهادات والسيرة</span></button>
 
-        <span class="sidebar-group-label">الهوية والعروض</span>
+        <span class="sidebar-group-label">الهوية والاشتراك</span>
         <button type="button" class="nav-tab-btn" data-tab="hero"><i class="fas fa-id-card"></i> <span>الواجهة، الهوية والروابط</span></button>
-        <button type="button" class="nav-tab-btn" data-tab="vip"><i class="fas fa-crown"></i> <span>الدورة وخارطة الطريق</span></button>
+        <button type="button" class="nav-tab-btn" data-tab="vip"><i class="fas fa-crown"></i> <span>دورة 2027 وخارطة الطريق</span></button>
 
-        <span class="sidebar-group-label">الدومين والاستضافة والأمان</span>
+        <span class="sidebar-group-label">الدومين والنشر والأمان</span>
         <button type="button" class="nav-tab-btn" data-tab="seo"><i class="fas fa-globe"></i> <span>الدومين، CNAME و SEO</span></button>
         <button type="button" class="nav-tab-btn" data-tab="publish"><i class="fab fa-github"></i> <span>GitHub والنسخ الاحتياطي</span></button>
-        <button type="button" class="nav-tab-btn" data-tab="security"><i class="fas fa-key"></i> <span>الأمان وكلمة المرور</span></button>
+        <button type="button" class="nav-tab-btn" data-tab="security"><i class="fas fa-user-shield"></i> <span>حساب الأستاذ وكلمة المرور</span></button>
       </aside>
 
       <main class="admin-main" id="dashMainContent"></main>
     </div>
 
     <div class="dash-floating-bar" id="dashFloatingBar">
-      <span class="dash-autosave-hint"><i class="fas fa-check-circle"></i> كل تعديل يُحفظ تلقائياً في المسودة</span>
+      <span class="dash-autosave-hint"><i class="fas fa-check-circle"></i> كل تعديل يُحفظ تلقائياً في المسودة • <a href="https://codxstudio.site/" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:800;">CoDx-Studio</a></span>
       <button type="button" class="btn btn-success btn-sm" id="dashFloatPublishBtn">
         <i class="fas fa-cloud-upload-alt"></i>
         <span>نشر التعديلات الآن</span>

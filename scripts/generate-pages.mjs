@@ -6,7 +6,7 @@ const siteData = JSON.parse(fs.readFileSync(path.join(rootDir, "data/site-data.j
 const currData = JSON.parse(fs.readFileSync(path.join(rootDir, "data/curriculum-content.json"), "utf8"));
 
 const baseUrl = String((siteData.seo && siteData.seo.baseUrl) || "https://2ee2.github.io/mouid").replace(/\/+$/, "");
-const officialBrand = (siteData.brand && siteData.brand.officialIdentity) || "مؤيد سليم الزيدي – بوابة أوائل العراق – معسكر الفيزياء";
+const officialBrand = (siteData.brand && siteData.brand.officialIdentity) || "بوابة أوائل العراق 🇮🇶 — الأستاذ مؤيد سليم الزيدي";
 const todayIso = new Date().toISOString().slice(0, 10);
 
 function esc(str) {
@@ -48,7 +48,7 @@ function orgRef() {
   return {
     "@type": "EducationalOrganization",
     "@id": `${baseUrl}/#organization`,
-    "name": "بوابة أوائل العراق – معسكر الفيزياء",
+    "name": "بوابة أوائل العراق 🇮🇶",
     "url": `${baseUrl}/`,
     "logo": `${baseUrl}/img/teacher.jpg`
   };
@@ -86,7 +86,9 @@ function renderHead({ title, description, relPath, prefix, ogType, schemaGraph, 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   ${verificationTags}
   <meta name="theme-color" content="#f5eddc">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>⚛️</text></svg>">
+  <link rel="manifest" href="${prefix}manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="${prefix}assets/icon.svg">
+  <link rel="apple-touch-icon" href="${prefix}assets/icon.svg">
   <meta property="og:type" content="${esc(ogType || "website")}">
   <meta property="og:locale" content="ar_IQ">
   <meta property="og:site_name" content="${esc(officialBrand)}">
@@ -128,14 +130,13 @@ function renderChapterPager(idx, getUrl, getLabel) {
 function renderHeader(prefix, activeNav) {
   const nav = [
     { href: `${prefix}index.html`, label: "الرئيسية", key: "home" },
-    { href: `${prefix}index.html#matrix`, label: "فصول المنهج", key: "chapters" },
-    { href: `${prefix}bookstores.html`, label: "مراكز الملازم", key: "bookstores" },
-    { href: `${prefix}galas.html`, label: "الحفلات والإنجازات", key: "galas" },
-    { href: `${prefix}lab.html`, label: "المعمل الشامل", key: "lab" },
-    { href: `${prefix}library.html`, label: "المكتبة المجانية", key: "library" },
-    { href: `${prefix}results.html`, label: "نتائج الأوائل", key: "results" },
-    { href: `${prefix}about.html`, label: "السيرة الذاتية", key: "about" },
-    { href: `${prefix}search.html`, label: "بحث", key: "search" }
+    { href: `${prefix}platform.html`, label: "المنصة", key: "platform" },
+    { href: `${prefix}index.html#matrix`, label: "المحاضرات", key: "chapters" },
+    { href: `${prefix}lab.html`, label: "المعمل 3D", key: "lab" },
+    { href: `${prefix}library.html`, label: "القوانين", key: "library" },
+    { href: `${prefix}results.html`, label: "الأوائل", key: "results" },
+    { href: `${prefix}bookstores.html`, label: "الملازم", key: "bookstores" },
+    { href: `${prefix}galas.html`, label: "الحفلات", key: "galas" }
   ];
 
   return `<body>
@@ -146,8 +147,8 @@ function renderHeader(prefix, activeNav) {
       <a href="${prefix}index.html" class="brand-capsule">
         <div class="holo-atom-core">${ATOM_SVG}</div>
         <div class="brand-text">
-          <span style="font-size:0.96rem; font-weight:900; color:var(--text-pure);">أ. مؤيد سليم الزيدي</span>
-          <span>بوابة أوائل العراق • معسكر الفيزياء</span>
+          <span style="font-size:0.96rem; font-weight:900; color:var(--text-pure);">بوابة أوائل العراق 🇮🇶</span>
+          <span>الأستاذ مؤيد سليم الزيدي</span>
         </div>
       </a>
       <ul class="holo-links">
@@ -155,9 +156,9 @@ function renderHeader(prefix, activeNav) {
       </ul>
       <div class="holo-actions">
         <button class="theme-toggle-orb" id="themeOrb" aria-label="تبديل المود"><i class="fas fa-moon"></i></button>
-        <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse">
-          <i class="fab fa-telegram-plane"></i>
-          <span>التليكرام</span>
+        <a href="${prefix}enroll.html" class="btn-quantum-pulse">
+          <i class="fas fa-graduation-cap"></i>
+          <span>دورة 2027</span>
         </a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false">
           <i class="fas fa-bars"></i>
@@ -166,6 +167,9 @@ function renderHeader(prefix, activeNav) {
     </nav>
     <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
       ${nav.map((n) => `<a href="${n.href}">${n.label}</a>`).join("\n      ")}
+      <a href="${prefix}search.html">البحث في المنهج</a>
+      <a href="${prefix}login.html">بوابة دخول الطلاب</a>
+      <a href="${prefix}enroll.html">الاشتراك بالدورة الإلكترونية 2027</a>
     </div>
   </header>`;
 }
@@ -178,8 +182,8 @@ function renderFooter(prefix, extraScripts) {
           <a href="${prefix}index.html" class="brand-capsule" style="margin-bottom: 14px;">
             <div class="holo-atom-core">${ATOM_SVG}</div>
             <div class="brand-text">
-              <h3>أ. مؤيد سليم الزيدي</h3>
-              <span>بوابة أوائل العراق • معسكر الفيزياء</span>
+              <h3>بوابة أوائل العراق 🇮🇶</h3>
+              <span>الأستاذ مؤيد سليم الزيدي • «تصير الأول من تختار الأول»</span>
             </div>
           </a>
           <p style="font-size:0.9rem; color:var(--text-dim); line-height: 1.8;">${esc(siteData.brand.footerDescription)}</p>
@@ -187,18 +191,21 @@ function renderFooter(prefix, extraScripts) {
             <a href="https://www.youtube.com/@Mouid92" target="_blank" rel="noopener noreferrer" class="hub-btn" title="يوتيوب"><i class="fab fa-youtube"></i></a>
             <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="hub-btn" title="تليكرام"><i class="fab fa-telegram-plane"></i></a>
             <a href="https://www.instagram.com/mouiad.92/?hl=ar" target="_blank" rel="noopener noreferrer" class="hub-btn" title="انستغرام"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/9647744888822" target="_blank" rel="noopener noreferrer" class="hub-btn" title="واتساب"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>
         <div>
-          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">أقسام المرجع</h4>
+          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">المنصة والأدوات اليومية</h4>
           <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
-            <li><a href="${prefix}about.html" style="text-decoration:none; color:var(--text-dim);">السيرة الذاتية والمؤهلات</a></li>
-            <li><a href="${prefix}bookstores.html" style="text-decoration:none; color:var(--text-dim);">مراكز بيع الملازم في العراق</a></li>
-            <li><a href="${prefix}galas.html" style="text-decoration:none; color:var(--text-dim);">حفلات الأوائل والإنجازات</a></li>
-            <li><a href="${prefix}lab.html" style="text-decoration:none; color:var(--text-dim);">المعمل التفاعلي الشامل</a></li>
-            <li><a href="${prefix}library.html" style="text-decoration:none; color:var(--text-dim);">مكتبة القوانين والوزاريات</a></li>
-            <li><a href="${prefix}results.html" style="text-decoration:none; color:var(--text-dim);">أرشيف نتائج الأوائل</a></li>
-            <li><a href="${prefix}search.html" style="text-decoration:none; color:var(--text-dim);">محرك البحث الداخلي</a></li>
+            <li><a href="${prefix}platform.html#quiz" style="text-decoration:none; color:var(--text-dim);">اختبر نفسك (امتحانات مؤقتة)</a></li>
+            <li><a href="${prefix}platform.html#backlog" style="text-decoration:none; color:var(--text-dim);">معالج التراكمات الدراسي</a></li>
+            <li><a href="${prefix}platform.html#league" style="text-decoration:none; color:var(--text-dim);">دوري الأوائل الأسبوعي</a></li>
+            <li><a href="${prefix}lab.html" style="text-decoration:none; color:var(--text-dim);">معمل الفيزياء التفاعلي 3D</a></li>
+            <li><a href="${prefix}library.html" style="text-decoration:none; color:var(--text-dim);">الوزاريات (2013 - 2026) والقوانين</a></li>
+            <li><a href="${prefix}results.html" style="text-decoration:none; color:var(--text-dim);">نتائج وشهادات الأوائل</a></li>
+            <li><a href="${prefix}bookstores.html" style="text-decoration:none; color:var(--text-dim);">طلب الملازم والوكلاء</a></li>
+            <li><a href="${prefix}enroll.html" style="text-decoration:none; color:var(--text-dim);">الاشتراك بالدورة الإلكترونية 2027</a></li>
+            <li><a href="${prefix}privacy.html" style="text-decoration:none; color:var(--text-dim);">سياسة الخصوصية وحماية البيانات</a></li>
           </ul>
         </div>
         <div>
@@ -208,13 +215,15 @@ function renderFooter(prefix, extraScripts) {
           </ul>
         </div>
         <div>
-          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">بقية الفصول والقنوات</h4>
+          <h4 style="font-size: 1.05rem; font-weight:800; margin-bottom: 18px;">بقية الفصول والدورة</h4>
           <ul style="list-style: none; display:flex; flex-direction:column; gap:10px; font-size:0.88rem; margin-bottom: 14px;">
             ${currData.chapters.slice(5).map((c) => `<li><a href="${prefix}chapters/${c.slug}.html" style="text-decoration:none; color:var(--text-dim);">${c.num}. ${esc(c.title)}</a></li>`).join("\n            ")}
+            <li><a href="${prefix}about.html" style="text-decoration:none; color:var(--text-dim);">السيرة الذاتية والمؤهلات</a></li>
+            <li><a href="${prefix}galas.html" style="text-decoration:none; color:var(--text-dim);">حفلات الأوائل والإنجازات</a></li>
           </ul>
-          <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse" style="font-size:0.84rem; padding: 9px 16px;">
-            <i class="fab fa-telegram-plane"></i>
-            <span>قناة التليكرام الرسمية</span>
+          <a href="${prefix}enroll.html" class="btn-quantum-pulse" style="font-size:0.84rem; padding: 9px 16px;">
+            <i class="fas fa-rocket"></i>
+            <span>الاشتراك بدورة 2027</span>
           </a>
         </div>
       </div>
@@ -222,13 +231,15 @@ function renderFooter(prefix, extraScripts) {
         <p>${esc(siteData.brand.copyright)}</p>
         <div class="footer-meta-credits">
           <p>${esc(siteData.brand.footerNote)}</p>
-          <span class="codx-credit-pill"><i class="fas fa-code"></i> تطوير: <strong>CoDx-Studio</strong></span>
+          <a href="https://codxstudio.site/" target="_blank" rel="noopener noreferrer" class="codx-credit-pill"><i class="fas fa-code"></i> تطوير: <strong>CoDx-Studio</strong></a>
         </div>
       </div>
     </div>
   </footer>
   <script src="${prefix}js/main.js"></script>
   <script src="${prefix}js/nav-v2.js"></script>
+  <script src="${prefix}js/student-auth.js"></script>
+  <script src="${prefix}js/einstein-engine.js"></script>
   ${extraScripts || ""}
 </body>
 </html>`;
@@ -295,7 +306,7 @@ for (let ci = 0; ci < currData.chapters.length; ci++) {
       <p class="page-hero-lead">${esc(ch.summary)}</p>
       <div class="page-meta-row">
         <span class="page-meta-pill"><i class="fas fa-book"></i> ${esc(ch.curriculumNotes)}</span>
-        <span class="page-meta-pill"><i class="fas fa-award"></i> الوزن الوزاري: ${esc(ch.weight)}</span>
+        <span class="page-meta-pill"><i class="fas fa-award"></i> حصة الفصل الوزارية: ${esc(ch.weight)} (تقديرية حسب الأدوار الامتحانية)</span>
       </div>
       <div class="subpage-links-row">
         <a href="${esc(ch.courseUrl || "https://www.youtube.com/@Mouid92/playlists")}" target="_blank" rel="noopener noreferrer" class="btn-quantum-pulse"><i class="fab fa-youtube"></i> <span>كورس الفصل على يوتيوب</span></a>
@@ -371,7 +382,7 @@ for (let ci = 0; ci < currData.chapters.length; ci++) {
       "description": desc,
       "thumbnailUrl": `${baseUrl}/img/teacher.jpg`,
       "uploadDate": "2026-01-01T00:00:00+03:00",
-      "contentUrl": "https://www.youtube.com/@Mouid92",
+      "contentUrl": ch.courseUrl || "https://www.youtube.com/@Mouid92/playlists",
       "author": personRef(),
       "publisher": orgRef()
     },
@@ -597,7 +608,7 @@ for (let ci = 0; ci < currData.chapters.length; ci++) {
   <div class="quantum-container">
     ${renderBreadcrumbsHtml("", bc)}
     <article class="page-hero-card">
-      <span class="lab-badge">ROYAL PHYSICS INTERACTIVE LAB • الفصول 1 إلى 9</span>
+      <span class="lab-badge">بوابة أوائل العراق 🇮🇶 • المعمل التفاعلي الشامل (الفصول 1 إلى 9)</span>
       <h1>المعمل التفاعلي الشامل لفيزياء السادس العلمي</h1>
       <p class="page-hero-lead">${esc(desc)}</p>
     </article>
@@ -640,8 +651,8 @@ for (let ci = 0; ci < currData.chapters.length; ci++) {
 {
   const relPath = "library.html";
   sitemapUrls.push(`${baseUrl}/${relPath}`);
-  const title = "المكتبة المجانية للقوانين والوزاريات والمراجعات | أ. مؤيد سليم الزيدي";
-  const desc = "مكتبة مجانية منظمة لجميع قوانين فيزياء السادس العلمي بالوحدات القياسية، وأهم الأسئلة الوزارية والمراجعات المركزة للفصول التسعة في العراق.";
+  const title = "مكتبة القوانين والوزاريات (2013 - 2026) والمراجعات | بوابة أوائل العراق 🇮🇶";
+  const desc = "مكتبة مجانية مدققة علمياً لجميع قوانين فيزياء السادس العلمي بالوحدات القياسية، وأهم الأسئلة الوزارية (2013 - 2026) والمراجعات المركزة للفصول التسعة في العراق.";
   const bc = [
     { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
     { name: "المكتبة المجانية", href: "library.html", url: `${baseUrl}/${relPath}` }
@@ -1308,6 +1319,240 @@ writeOut("js/search-index.js", "window.__SEARCH_INDEX__ = " + JSON.stringify(sea
         makeBreadcrumbsSchema(bc)
       ]
     }) + "\n" + renderHeader("", "search") + "\n" + body + "\n" + renderFooter("", `<script src="js/search-index.js"></script>\n  <script src="js/search-engine.js"></script>`)
+  );
+}
+
+// =======================================================
+// 9b. Daily Interactive Student Platform (platform.html), Enroll 2027 (enroll.html), Privacy Policy (privacy.html)
+// =======================================================
+{
+  const relPath = "platform.html";
+  sitemapUrls.push(`${baseUrl}/${relPath}`);
+  const title = "المنصة التعليمية اليومية — اختبر نفسك ومعالج التراكمات ودوري الأوائل | بوابة أوائل العراق 🇮🇶";
+  const desc = "المنصة التفاعلية اليومية لطلاب فيزياء السادس العلمي في العراق: امتحانات إلكترونية بمؤقت وتشخيص نقاط الضعف، معالج التراكمات، مساعد أينشتاين الذكي، دوري الأوائل، وبطاقات حفظ القوانين.";
+  const bc = [
+    { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
+    { name: "المنصة التعليمية اليومية", href: "platform.html", url: `${baseUrl}/${relPath}` }
+  ];
+  const body = `<main class="page-shell" id="mainContent">
+  <div class="quantum-container">
+    ${renderBreadcrumbsHtml("", bc)}
+    <article class="page-hero-card">
+      <span class="lab-badge">بوابة أوائل العراق 🇮🇶 • المنصة التفاعلية اليومية</span>
+      <h1>منصتك اليومية نحو الـ 100 في الفيزياء</h1>
+      <p class="page-hero-lead">ادرس، اختبر نفسك بمؤقت وزاري، شخص نقاط ضعفك، تخلص من التراكمات بجدول ذكي، وتنافس مع أبطال المحافظات في دوري الأوائل.</p>
+    </article>
+
+    <div id="studentPlatformApp"></div>
+  </div>
+</main>`;
+
+  writeOut(
+    relPath,
+    renderHead({
+      title,
+      description: desc,
+      relPath,
+      prefix: "",
+      ogType: "website",
+      extraStyles: `<link rel="stylesheet" href="css/platform.css">`,
+      schemaGraph: [
+        { "@type": "LearningResource", "name": title, "description": desc, "author": personRef(), "provider": orgRef(), "url": `${baseUrl}/${relPath}` },
+        makeBreadcrumbsSchema(bc)
+      ]
+    }) + "\n" + renderHeader("", "platform") + "\n" + body + "\n" + renderFooter("", `<script src="js/search-index.js"></script>\n  <script src="js/student-platform.js"></script>`)
+  );
+}
+
+{
+  const relPath = "login.html";
+  sitemapUrls.push(`${baseUrl}/${relPath}`);
+  const title = "تسجيل دخول الطلاب وحساب الطالب | بوابة أوائل العراق 🇮🇶 — الأستاذ مؤيد سليم الزيدي";
+  const desc = "سجّل دخولك أو أنشئ حساب طالب مجاني في منصة بوابة أوائل العراق لحفظ نتائج امتحاناتك، جدول معالجة التراكمات، نقاط دوري الأوائل، ومزامنة تقدمك بين أجهزتك.";
+  const bc = [
+    { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
+    { name: "تسجيل دخول الطلاب", href: "login.html", url: `${baseUrl}/${relPath}` }
+  ];
+  const body = `<main class="page-shell" id="mainContent">
+  <div class="quantum-container">
+    ${renderBreadcrumbsHtml("", bc)}
+    <div id="studentAuthPageRoot" style="display:flex;justify-content:center;padding:12px 0 28px;"></div>
+  </div>
+</main>`;
+
+  writeOut(
+    relPath,
+    renderHead({
+      title,
+      description: desc,
+      relPath,
+      prefix: "",
+      ogType: "website",
+      extraStyles: `<link rel="stylesheet" href="css/platform.css">`,
+      schemaGraph: [
+        { "@type": "WebPage", "name": title, "description": desc, "publisher": orgRef(), "url": `${baseUrl}/${relPath}` },
+        makeBreadcrumbsSchema(bc)
+      ]
+    }) + "\n" + renderHeader("", "login") + "\n" + body + "\n" + renderFooter("")
+  );
+}
+
+{
+  const relPath = "enroll.html";
+  sitemapUrls.push(`${baseUrl}/${relPath}`);
+  const title = "الاشتراك في الدورة الإلكترونية 2027 | بوابة أوائل العراق 🇮🇶 — الأستاذ مؤيد سليم الزيدي";
+  const desc = "صفحة التسجيل الرسمية في الدورة الإلكترونية دفعة 2027 لفيزياء السادس العلمي مع الأستاذ مؤيد سليم الزيدي: نظام المحاضرات، الامتحانات اليومية والأسبوعية، المتابعة الفردية، وطرق الاشتراك.";
+  const bc = [
+    { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
+    { name: "الاشتراك بالدورة الإلكترونية 2027", href: "enroll.html", url: `${baseUrl}/${relPath}` }
+  ];
+  const body = `<main class="page-shell" id="mainContent">
+  <div class="quantum-container">
+    ${renderBreadcrumbsHtml("", bc)}
+    <article class="page-hero-card">
+      <span class="lab-badge">دفعة 2027 الرسمية • «تصير الأول من تختار الأول»</span>
+      <h1>الاشتراك في الدورة الإلكترونية لفيزياء السادس العلمي 2027</h1>
+      <p class="page-hero-lead">انضم إلى المنظومة التعليمية التي خرّجت أكثر من 1800 طالب بالدرجة الكاملة (100) و245 من أوائل العراق — شرح تفصيلي من الصفر، تجارب عملية 3D، وامتحانات وزارية يومية وأسبوعية (2013 - 2026).</p>
+    </article>
+
+    <div class="enroll-packages-grid">
+      <section class="enroll-pkg-card featured">
+        <span class="sp-fc-badge">الأكثر اختياراً لطلاب الـ 100</span>
+        <h3 style="margin:12px 0 8px;font-size:1.35rem;">الدورة الإلكترونية المتكاملة (المنهج الكامل 2027)</h3>
+        <p style="margin-bottom:12px;">تغطية شاملة للفصول التسعة بالكامل مع المتابعة اليومية والامتحانات الحضورية أو الإلكترونية.</p>
+        <ul class="clean-list">
+          <li><i class="fas fa-check-circle"></i> <span>محاضرات مصورة بجودة 4K مع تجارب عملية وتفاعلية ثلاثية الأبعاد (3D).</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>امتحانات يومية بعد كل محاضرة + امتحانات أسبوعية وفصلية شاملة لوزاريات (2013 - 2026).</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>مساعدون علميون لمتابعة أوراق الطالب وتصحيح الأخطاء أولاً بأول.</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>خطة مراجعة مركزة قبل الامتحان الوزاري لضمان الـ 100.</span></li>
+        </ul>
+      </section>
+      <section class="enroll-pkg-card">
+        <span class="sp-kicker">خيارات مرنة</span>
+        <h3 style="margin:8px 0;font-size:1.25rem;">اشتراك الكورس الأول أو الكورس الثاني</h3>
+        <p style="margin-bottom:12px;">إمكانية التسجيل حسب الكورسات مع توفير بطاقات الحجز والملازم الأصلية عبر وكلاء دار المشرق في كافة محافظات العراق.</p>
+        <ul class="clean-list">
+          <li><i class="fas fa-check-circle"></i> <span>الكورس الأول: الفصول (1 المتسعات، 2 الحث الكهرومغناطيسي، 3 التيار المتناوب).</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>الكورس الثاني: الفصول من الرابع حتى التاسع (الفيزياء النووية) مع الوزاريات.</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>خدمة توصيل البطاقات والملازم لباب البيت في بغداد وجميع المحافظات.</span></li>
+        </ul>
+        <div class="subpage-links-row" style="margin-top:16px;">
+          <a href="bookstores.html" class="btn-glass-holo"><i class="fas fa-store"></i> <span>وكلاء ومكتبات المحافظات</span></a>
+        </div>
+      </section>
+    </div>
+
+    <section class="glass-panel accent">
+      <h2><i class="fas fa-clipboard-list"></i> استمارة طلب الاشتراك السريع — دفعة 2027</h2>
+      <p style="margin-bottom:12px;">أدخل بياناتك ليتم توجيه طلبك منسقاً مباشرةً إلى فريق التسجيل الرسمي لتفعيل اشتراكك أو توصيل بطاقة الدورة:</p>
+      <form id="enroll2027Form" class="enroll-form">
+        <label class="sp-field"><span>الاسم الثلاثي للطالب</span>
+          <input type="text" id="enrName" required placeholder="مثال: محمد علي حسن">
+        </label>
+        <label class="sp-field"><span>المحافظة والمنطقة</span>
+          <input type="text" id="enrGov" required placeholder="مثال: بغداد - المنصور">
+        </label>
+        <label class="sp-field"><span>رقم الهاتف</span>
+          <input type="tel" id="enrPhone" required dir="ltr" placeholder="0770 000 0000">
+        </label>
+        <label class="sp-field"><span>نوع الاشتراك المطلوب</span>
+          <select id="enrPackage">
+            <option value="الدورة الإلكترونية الكاملة 2027 (المنهج كاملاً)">الدورة الإلكترونية الكاملة 2027 (المنهج كاملاً)</option>
+            <option value="الكورس الأول 2027">الكورس الأول 2027</option>
+            <option value="الكورس الثاني 2027">الكورس الثاني 2027</option>
+            <option value="طلب بطاقة الدورة مع المجموعة الكاملة للملازم">طلب بطاقة الدورة مع المجموعة الكاملة للملازم</option>
+          </select>
+        </label>
+        <div class="sp-field" style="justify-content:center;">
+          <span>إرسال الطلب عبر:</span>
+          <div style="display:flex;gap:14px;padding-top:6px;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="radio" name="enrChannel" value="whatsapp" checked> واتساب التوصيل والتسجيل</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="radio" name="enrChannel" value="telegram"> تليكرام المكتب الرسمي</label>
+          </div>
+        </div>
+        <div style="display:flex;align-items:end;">
+          <button type="submit" class="btn-quantum-pulse" style="width:100%;justify-content:center;"><i class="fas fa-paper-plane"></i> إرسال طلب الاشتراك الآن</button>
+        </div>
+      </form>
+      <p id="enrollConfirmMsg" class="sp-q-explain" hidden></p>
+    </section>
+  </div>
+</main>`;
+
+  writeOut(
+    relPath,
+    renderHead({
+      title,
+      description: desc,
+      relPath,
+      prefix: "",
+      ogType: "website",
+      extraStyles: `<link rel="stylesheet" href="css/platform.css">`,
+      schemaGraph: [
+        { "@type": "Course", "name": "الدورة الإلكترونية لفيزياء السادس العلمي 2027", "description": desc, "provider": orgRef(), "url": `${baseUrl}/${relPath}` },
+        makeBreadcrumbsSchema(bc)
+      ]
+    }) + "\n" + renderHeader("", "enroll") + "\n" + body + "\n" + renderFooter("", `<script src="js/student-platform.js"></script>`)
+  );
+}
+
+{
+  const relPath = "privacy.html";
+  sitemapUrls.push(`${baseUrl}/${relPath}`);
+  const title = "سياسة الخصوصية وحماية بيانات الطلاب | بوابة أوائل العراق 🇮🇶";
+  const desc = "سياسة الخصوصية وحماية بيانات الطلاب في منصة بوابة أوائل العراق للأستاذ مؤيد سليم الزيدي: حفظ التقدم الدراسي محلياً، أمان البيانات، وشفافية الإحصائيات.";
+  const bc = [
+    { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
+    { name: "سياسة الخصوصية وحماية البيانات", href: "privacy.html", url: `${baseUrl}/${relPath}` }
+  ];
+  const body = `<main class="page-shell" id="mainContent">
+  <div class="quantum-container">
+    ${renderBreadcrumbsHtml("", bc)}
+    <article class="page-hero-card">
+      <span class="lab-badge">PRIVACY & STUDENT DATA PROTECTION</span>
+      <h1>سياسة الخصوصية وحماية بيانات الطلاب</h1>
+      <p class="page-hero-lead">تلتزم منصة «بوابة أوائل العراق 🇮🇶» (الأستاذ مؤيد سليم الزيدي) بأعلى معايير الخصوصية والأمان الرقمي لحماية بيانات طلبة السادس العلمي.</p>
+    </article>
+
+    <section class="glass-panel accent">
+      <h2><i class="fas fa-shield-alt"></i> 1. حفظ بيانات الدراسة والامتحانات محلياً</h2>
+      <p>جميع نتائجك في قسم «اختبر نفسك»، وجداول «معالج التراكمات»، وتقدمك في «رحلتك نحو الـ 100» وبطاقات حفظ القوانين تُحفظ محلياً داخل متصفح جهازك فقط (Local Storage) دون رفعها أو مشاركتها مع أي طرف ثالث.</p>
+    </section>
+
+    <section class="glass-panel">
+      <h2><i class="fas fa-user-lock"></i> 2. بيانات طلب الاشتراك والتواصل الرسمي</h2>
+      <p>عند تعبئة استمارة الاشتراك في الدورة الإلكترونية 2027، يتم إرسال البيانات التي تدخلها مباشرة عبر تطبيق واتساب أو تليكرام الرسمي الخاص بمكتب الأستاذ وخدمة التوصيل المعتمدة لغرض تفعيل الاشتراك فقط، ولا تُخزن في قواعد بيانات إعلانية.</p>
+    </section>
+
+    <section class="glass-panel">
+      <h2><i class="fas fa-chart-bar"></i> 3. ملفات تعريف الارتباط وإحصائيات الأداء</h2>
+      <p>يستخدم الموقع أداة قياس الزيارات المجهولة الهوية (Google Analytics 4) لتحسين سرعة التحميل على الهواتف ومعرفة الفصول والتجارب الأكثر استفادة للطلاب دون جمع أي معلومات شخصية حساسة.</p>
+    </section>
+
+    <section class="glass-panel">
+      <h2><i class="fas fa-headset"></i> 4. القنوات الرسمية المعتمدة للتواصل</h2>
+      <ul class="clean-list">
+        <li><i class="fab fa-telegram-plane"></i> <span>قناة التليكرام الرسمية: <a href="https://t.me/Muaid92" target="_blank" rel="noopener noreferrer">t.me/Muaid92</a></span></li>
+        <li><i class="fab fa-youtube"></i> <span>القناة الرسمية على يوتيوب: <a href="https://www.youtube.com/@Mouid92" target="_blank" rel="noopener noreferrer">youtube.com/@Mouid92</a></span></li>
+        <li><i class="fab fa-instagram"></i> <span>الحساب الرسمي على إنستغرام: <a href="https://www.instagram.com/mouiad.92/?hl=ar" target="_blank" rel="noopener noreferrer">instagram.com/mouiad.92</a></span></li>
+      </ul>
+    </section>
+  </div>
+</main>`;
+
+  writeOut(
+    relPath,
+    renderHead({
+      title,
+      description: desc,
+      relPath,
+      prefix: "",
+      ogType: "website",
+      schemaGraph: [
+        { "@type": "WebPage", "name": title, "description": desc, "publisher": orgRef(), "url": `${baseUrl}/${relPath}` },
+        makeBreadcrumbsSchema(bc)
+      ]
+    }) + "\n" + renderHeader("", "") + "\n" + body + "\n" + renderFooter("")
   );
 }
 
