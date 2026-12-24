@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": 5,
-    "updatedAt": "2026-12-24T14:35:34.526Z",
+    "version": 6,
+    "updatedAt": "2026-12-24T14:36:07.918Z",
     "auth": {
       "githubOnlyLogin": false,
       "adminUsername": "admin",
@@ -1011,14 +1011,14 @@
       "gov": "بغداد",
       "track": "دفعة 2027 — الدورة الإلكترونية",
       "vip": true,
-      "blocked": true,
+      "blocked": false,
       "bonusXp": 50,
       "xp": 50,
       "streak": 1,
       "notes": [],
       "createdAt": "2026-12-24",
       "lastStudyDate": "2026-12-24",
-      "updatedAt": "2026-12-24T14:35:31.670Z",
+      "updatedAt": "2026-12-24T14:36:03.349Z",
       "deviceHint": "Desktop",
       "platformData": {
         "profile": {
@@ -1034,7 +1034,7 @@
         "leagueScore": 0,
         "leagueRuns": 0
       },
-      "adminUpdatedAt": "2026-12-24T14:35:31.670Z"
+      "adminUpdatedAt": "2026-12-24T14:36:03.349Z"
     }
   ]
 }
