@@ -1,7 +1,7 @@
 window.__DEFAULT_SITE_DATA__ = {
   "meta": {
-    "version": 3,
-    "updatedAt": "2026-12-24T14:34:26.806Z",
+    "version": 4,
+    "updatedAt": "2026-12-24T14:35:21.622Z",
     "auth": {
       "githubOnlyLogin": false,
       "adminUsername": "admin",
