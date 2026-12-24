@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": 2,
-    "updatedAt": "2026-12-16T00:55:00Z",
+    "version": 3,
+    "updatedAt": "2026-12-24T14:34:26.806Z",
     "auth": {
       "githubOnlyLogin": false,
       "adminUsername": "admin",
@@ -992,5 +992,49 @@
         "title": "أبرز اللحظات التعليمية على إنستغرام @mouiad.92"
       }
     ]
-  }
+  },
+  "cloudDb": {
+    "enabled": false,
+    "provider": "apps_script",
+    "url": "",
+    "apiKey": ""
+  },
+  "studentsRegistry": [
+    {
+      "id": "AW-2027-8718",
+      "name": "SEO1",
+      "identifier": "07704331246",
+      "phone": "07704331246",
+      "email": "ya0300946@gmail.com",
+      "passHash": "65f326e96f9e1948",
+      "recoveryHash": "66e5c3952d1c6e32",
+      "gov": "بغداد",
+      "track": "دفعة 2027 — الدورة الإلكترونية",
+      "vip": true,
+      "blocked": false,
+      "bonusXp": 50,
+      "xp": 50,
+      "streak": 1,
+      "notes": [],
+      "createdAt": "2026-12-24",
+      "lastStudyDate": "2026-12-24",
+      "updatedAt": "2026-12-24T14:34:24.694Z",
+      "deviceHint": "Desktop",
+      "platformData": {
+        "profile": {
+          "name": "SEO1",
+          "gov": "بغداد"
+        },
+        "completedChapters": {},
+        "completedMinisterial": {},
+        "examHistory": [],
+        "weakChapters": {},
+        "backlogPlan": null,
+        "flashcards": {},
+        "leagueScore": 0,
+        "leagueRuns": 0
+      },
+      "adminUpdatedAt": "2026-12-24T14:34:24.694Z"
+    }
+  ]
 }
