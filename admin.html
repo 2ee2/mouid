@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>لوحة التحكم المتكاملة | بوابة أوائل العراق 🇮🇶 — أ. مؤيد سليم الزيدي</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🔐</text></svg>">
@@ -134,12 +134,14 @@
       </div>
     </header>
 
+    <div class="admin-sidebar-backdrop" id="dashSidebarBackdrop" hidden></div>
     <div class="admin-body-shell">
       <aside class="admin-sidebar" id="dashSidebar" aria-label="أقسام لوحة التحكم">
-        <span class="sidebar-group-label">الرئيسية والتبليغات</span>
+        <span class="sidebar-group-label">الرئيسية والطلاب المسجلون</span>
         <button type="button" class="nav-tab-btn active" data-tab="overview"><i class="fas fa-chart-pie"></i> <span>نظرة عامة والجاهزية</span></button>
+        <button type="button" class="nav-tab-btn" data-tab="students"><i class="fas fa-user-graduate"></i> <span>الطلاب المسجلون والاشتراكات</span> <b class="nav-count-badge" id="navStudentsCountBadge">0</b></button>
         <button type="button" class="nav-tab-btn" data-tab="posts"><i class="fas fa-bullhorn"></i> <span>المنشورات وشريط التبليغ</span></button>
-        <button type="button" class="nav-tab-btn" data-tab="notifications"><i class="fas fa-bell"></i> <span>الإشعارات وحسابات الطلاب</span></button>
+        <button type="button" class="nav-tab-btn" data-tab="notifications"><i class="fas fa-bell"></i> <span>إشعارات الجرس العاجلة</span></button>
 
         <span class="sidebar-group-label">المنصة التفاعلية والمحتوى</span>
         <button type="button" class="nav-tab-btn" data-tab="platform"><i class="fas fa-brain"></i> <span>الامتحانات، البطاقات وأينشتاين</span></button>
@@ -171,6 +173,7 @@
   </section>
 
   <script src="js/site-data.js"></script>
+  <script src="js/student-auth.js"></script>
   <script src="js/admin.js"></script>
   <script src="js/admin-panel.js"></script>
   <script>

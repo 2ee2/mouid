@@ -756,7 +756,7 @@ function updateReadouts() {
 const exp = EXPERIMENTS[curIdx];
 const ex = EXP_EXTRAS[exp.id];
 if (ex && typeof ex.reason === "function") {
-reasonBox.textContent = "💡 التعليل العلمي التلقائي: " + ex.reason(simState);
+reasonBox.textContent = "💡 التفسير العلمي للتجربة: " + ex.reason(simState);
 }
 const rows = exp.compute(simState);
 readoutsGrid.innerHTML = "";
@@ -1097,7 +1097,7 @@ camera.updateProjectionMatrix();
 renderer.setSize(nw, nh);
 });
 }).catch(function () {
-fpsBadge.textContent = "تم تفعيل وضع الحسابات العلمية الدقيقة";
+fpsBadge.textContent = "وضع الحسابات العلمية الدقيقة";
 });
 }
 selectExp(0);

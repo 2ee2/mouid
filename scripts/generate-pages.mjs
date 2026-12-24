@@ -475,7 +475,7 @@ for (let ci = 0; ci < currData.chapters.length; ci++) {
     <section class="lab-sim-shell" data-lab-root="1" data-lab-chapter="${ch.slug}"></section>
 
     <section class="glass-panel accent" style="margin-top:28px;">
-      <h2><i class="fas fa-calculator"></i> مثال محلول ومدقق علمياً</h2>
+      <h2><i class="fas fa-calculator"></i> مثال تطبيقي محلول</h2>
       <p>${esc(ch.lab.workedExample)}</p>
     </section>
 
@@ -553,7 +553,7 @@ for (let ci = 0; ci < currData.chapters.length; ci++) {
       <p class="page-hero-lead">${esc(art.intro)}</p>
       <div class="page-meta-row">
         <span class="page-meta-pill"><i class="fas fa-user-tie"></i> بقلم: الأستاذ مؤيد سليم الزيدي</span>
-        <span class="page-meta-pill"><i class="fas fa-calendar-alt"></i> محدّث للمنهج الموحد</span>
+        <span class="page-meta-pill"><i class="fas fa-calendar-alt"></i> المنهج العراقي المعتمد</span>
       </div>
     </article>
 
@@ -599,7 +599,7 @@ for (let ci = 0; ci < currData.chapters.length; ci++) {
   const relPath = "lab.html";
   sitemapUrls.push(`${baseUrl}/${relPath}`);
   const title = "المعمل التفاعلي الشامل لجميع فصول الفيزياء (9 فصول) | أ. مؤيد سليم الزيدي";
-  const desc = "معمل الفيزياء التفاعلي لطلبة السادس العلمي في العراق: محاكاة علمية مدققة المعادلات للمتسعات، الحث، التيار المتناوب، الموجات، البصريات، الفيزياء الحديثة والنسبية، الإلكترونيات، الأطياف، والنووية.";
+  const desc = "مختبر الفيزياء التفاعلي لطلبة السادس العلمي في العراق: تجارب وأنشطة عملية للمتسعات، الحث، التيار المتناوب، الموجات، البصريات، الفيزياء الحديثة والنسبية، الإلكترونيات، الأطياف، والنووية.";
   const bc = [
     { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
     { name: "المعمل التفاعلي الشامل", href: "lab.html", url: `${baseUrl}/${relPath}` }
@@ -652,7 +652,7 @@ for (let ci = 0; ci < currData.chapters.length; ci++) {
   const relPath = "library.html";
   sitemapUrls.push(`${baseUrl}/${relPath}`);
   const title = "مكتبة القوانين والوزاريات (2013 - 2026) والمراجعات | بوابة أوائل العراق 🇮🇶";
-  const desc = "مكتبة مجانية مدققة علمياً لجميع قوانين فيزياء السادس العلمي بالوحدات القياسية، وأهم الأسئلة الوزارية (2013 - 2026) والمراجعات المركزة للفصول التسعة في العراق.";
+  const desc = "مكتبة شاملة لجميع قوانين فيزياء السادس العلمي بالوحدات القياسية، وأهم الأسئلة الوزارية (2013 - 2026) والمراجعات المركزة للفصول التسعة في العراق.";
   const bc = [
     { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
     { name: "المكتبة المجانية", href: "library.html", url: `${baseUrl}/${relPath}` }
@@ -1277,7 +1277,7 @@ writeOut("js/search-index.js", "window.__SEARCH_INDEX__ = " + JSON.stringify(sea
   <div class="quantum-container">
     ${renderBreadcrumbsHtml("", bc)}
     <article class="page-hero-card">
-      <span class="lab-badge">SMART ARABIC SEARCH</span>
+      <span class="lab-badge">البحث في المنهج</span>
       <h1>محرك البحث الداخلي للمحاضرات والأسئلة الوزارية</h1>
       <p class="page-hero-lead">ابحث باللغة العربية عن أي فصل، قانون فيزيائي، محاضرة، تجربة تفاعلية، أو سؤال وزاري عبر الفصول التسعة.</p>
     </article>
@@ -1328,19 +1328,19 @@ writeOut("js/search-index.js", "window.__SEARCH_INDEX__ = " + JSON.stringify(sea
 {
   const relPath = "platform.html";
   sitemapUrls.push(`${baseUrl}/${relPath}`);
-  const title = "المنصة التعليمية اليومية — اختبر نفسك ومعالج التراكمات ودوري الأوائل | بوابة أوائل العراق 🇮🇶";
-  const desc = "المنصة التفاعلية اليومية لطلاب فيزياء السادس العلمي في العراق: امتحانات إلكترونية بمؤقت وتشخيص نقاط الضعف، معالج التراكمات، مساعد أينشتاين الذكي، دوري الأوائل، وبطاقات حفظ القوانين.";
+  const title = "الامتحانات الوزارية وجدول الدراسة ودوري الأوائل | بوابة أوائل العراق 🇮🇶";
+  const desc = "صفحة الدراسة والامتحانات اليومية لطلبة فيزياء السادس العلمي في العراق: امتحانات وزارية لكل فصل، تنظيم المحاضرات المتراكمة، حل المسائل، دوري الأوائل، وبطاقات حفظ القوانين.";
   const bc = [
     { name: "الرئيسية", href: "index.html", url: `${baseUrl}/` },
-    { name: "المنصة التعليمية اليومية", href: "platform.html", url: `${baseUrl}/${relPath}` }
+    { name: "الدراسة والامتحانات", href: "platform.html", url: `${baseUrl}/${relPath}` }
   ];
   const body = `<main class="page-shell" id="mainContent">
   <div class="quantum-container">
     ${renderBreadcrumbsHtml("", bc)}
     <article class="page-hero-card">
-      <span class="lab-badge">بوابة أوائل العراق 🇮🇶 • المنصة التفاعلية اليومية</span>
-      <h1>منصتك اليومية نحو الـ 100 في الفيزياء</h1>
-      <p class="page-hero-lead">ادرس، اختبر نفسك بمؤقت وزاري، شخص نقاط ضعفك، تخلص من التراكمات بجدول ذكي، وتنافس مع أبطال المحافظات في دوري الأوائل.</p>
+      <span class="lab-badge">بوابة أوائل العراق 🇮🇶 • الدراسة والامتحانات</span>
+      <h1>طريقك اليومي نحو الـ 100 في الفيزياء</h1>
+      <p class="page-hero-lead">امتحن نفسك بالأسئلة الوزارية لكل فصل، تعرّف على المواضيع التي تحتاج مراجعة، رتّب جدول محاضراتك، وتنافس مع طلبة المحافظات في دوري الأوائل.</p>
     </article>
 
     <div id="studentPlatformApp"></div>
@@ -1376,7 +1376,37 @@ writeOut("js/search-index.js", "window.__SEARCH_INDEX__ = " + JSON.stringify(sea
   const body = `<main class="page-shell" id="mainContent">
   <div class="quantum-container">
     ${renderBreadcrumbsHtml("", bc)}
-    <div id="studentAuthPageRoot" style="display:flex;justify-content:center;padding:12px 0 28px;"></div>
+    <section class="stu-login-page-layout">
+      <aside class="stu-login-showcase">
+        <span class="stu-showcase-kicker"><i class="fas fa-atom"></i> البوابة الرقمية الرسمية لطلبة السادس العلمي</span>
+        <h1>حسابك الشخصي في بوابة أوائل العراق 🇮🇶</h1>
+        <p class="stu-showcase-lead">احفظ رحلتك الدراسية بالكامل في مكان واحد آمن ومشفّر مع الأستاذ مؤيد سليم الزيدي — نتائج امتحاناتك، جدول تراكماتك، ونقاطك في دوري الأوائل.</p>
+        <div class="stu-showcase-perks">
+          <div class="stu-perk-item">
+            <span class="stu-perk-ic"><i class="fas fa-clipboard-check"></i></span>
+            <div><strong>سجل الامتحانات والمراجعة</strong><span>حفظ درجاتك في امتحانات الفصول التسعة وتحديد المواضيع التي تحتاج منك تركيزاً إضافياً.</span></div>
+          </div>
+          <div class="stu-perk-item">
+            <span class="stu-perk-ic"><i class="fas fa-calendar-check"></i></span>
+            <div><strong>مزامنة جدول معالج التراكمات</strong><span>تابع خطتك اليومية ومؤقت التركيز (Pomodoro) ودفتر ملاحظاتك السريعة.</span></div>
+          </div>
+          <div class="stu-perk-item">
+            <span class="stu-perk-ic"><i class="fas fa-trophy"></i></span>
+            <div><strong>بطاقة الطالب ودوري الأوائل</strong><span>اكسب نقاط XP مع كل فصل وامتحان، ونافس باسمك ومحافظتك على الصدارة.</span></div>
+          </div>
+          <div class="stu-perk-item">
+            <span class="stu-perk-ic"><i class="fas fa-laptop-house"></i></span>
+            <div><strong>متابعة دراستك من أي جهاز</strong><span>افتح حسابك وتابع تقدمك في المحاضرات والوزاريات من الهاتف أو الآيباد أو الحاسوب.</span></div>
+          </div>
+        </div>
+        <div class="stu-showcase-stats">
+          <div><strong>+1800</strong><span>درجة كاملة (100)</span></div>
+          <div><strong>245</strong><span>من أوائل العراق</span></div>
+          <div><strong>2013–2026</strong><span>بنك الوزاريات</span></div>
+        </div>
+      </aside>
+      <div id="studentAuthPageRoot" class="stu-login-card-host"></div>
+    </section>
   </div>
 </main>`;
 
@@ -1411,8 +1441,8 @@ writeOut("js/search-index.js", "window.__SEARCH_INDEX__ = " + JSON.stringify(sea
     ${renderBreadcrumbsHtml("", bc)}
     <article class="page-hero-card">
       <span class="lab-badge">دفعة 2027 الرسمية • «تصير الأول من تختار الأول»</span>
-      <h1>الاشتراك في الدورة الإلكترونية لفيزياء السادس العلمي 2027</h1>
-      <p class="page-hero-lead">انضم إلى المنظومة التعليمية التي خرّجت أكثر من 1800 طالب بالدرجة الكاملة (100) و245 من أوائل العراق — شرح تفصيلي من الصفر، تجارب عملية 3D، وامتحانات وزارية يومية وأسبوعية (2013 - 2026).</p>
+      <h1>التسجيل في الدورة الإلكترونية لفيزياء السادس العلمي — دفعة 2027</h1>
+      <p class="page-hero-lead">سجّل في الدورة الإلكترونية لفيزياء السادس العلمي مع الأستاذ مؤيد سليم الزيدي (أكثر من 1800 طالب بالدرجة الكاملة 100 و245 من أوائل العراق) — شرح وافٍ من الأساس، تجارب عملية، وامتحانات يومية وأسبوعية شاملة للوزاريات (2013 - 2026).</p>
     </article>
 
     <div class="enroll-packages-grid">

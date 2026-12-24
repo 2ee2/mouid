@@ -17,6 +17,13 @@ return href.replace("manifest.webmanifest", "");
 }
 return "";
 }
+function esc(s) {
+return String(s == null ? "" : s)
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;");
+}
 function applySavedTheme() {
 var saved = localStorage.getItem(THEME_KEY);
 var mode = saved === "dark" ? "dark" : "light";
@@ -33,7 +40,7 @@ railTheme.title = mode === "dark" ? "التبديل إلى الوضع النها
 }
 var orb = document.getElementById("themeOrb");
 if (orb) {
-orb.title = mode === "dark" ? "الوضع النهاري (دفتر الفيزياء)" : "الوضع الليلي (السبورة الكحلية)";
+orb.title = mode === "dark" ? "الوضع النهاري (دفتر الفيزياء)" : "التبديل إلى الوضع الليلي (السبورة الكحلية)";
 }
 }
 function initScrollProgress() {
@@ -133,10 +140,21 @@ if (linkMap[e.target.id]) linkMap[e.target.id].classList.add("is-active");
 activeList.forEach(function (s) { io.observe(document.getElementById(s.id)); });
 }
 }
+function pickNotifIcon(badge) {
+var b = String(badge || "");
+if (b.indexOf("امتحان") !== -1 || b.indexOf("اختبر") !== -1) return "fa-clipboard-check";
+if (b.indexOf("دورة") !== -1 || b.indexOf("2027") !== -1) return "fa-graduation-cap";
+if (b.indexOf("تراكم") !== -1) return "fa-calendar-check";
+if (b.indexOf("دوري") !== -1) return "fa-trophy";
+return "fa-bolt";
+}
 function initNotificationsAndPWA() {
 var prefix = getRootPrefix();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
 navigator.serviceWorker.register(prefix + "sw.js").catch(function () {});
+}
+if (document.querySelector(".sticky-mobile-enroll")) {
+document.body.classList.add("has-sticky-enroll");
 }
 var actions = document.querySelector(".holo-actions");
 if (!actions || document.getElementById("v2NotifBell")) return;
@@ -147,14 +165,18 @@ bellBtn.type = "button";
 bellBtn.id = "v2NotifBell";
 bellBtn.className = "theme-toggle-orb v2-notif-btn";
 bellBtn.setAttribute("aria-label", "إشعارات الامتحانات والمحاضرات");
+bellBtn.setAttribute("aria-expanded", "false");
 bellBtn.title = "إشعارات الامتحانات والمحاضرات";
 var seen = localStorage.getItem(NOTIF_SEEN_KEY) === "1";
-bellBtn.innerHTML = '<i class="fas fa-bell"></i>' + (seen ? '' : '<span class="v2-notif-dot"></span>');
+bellBtn.innerHTML = '<i class="fas fa-bell"></i>' + (seen ? "" : '<span class="v2-notif-dot"></span>');
 var panel = document.createElement("div");
 panel.className = "v2-notif-panel";
+panel.id = "v2NotifPanel";
+panel.setAttribute("role", "dialog");
+panel.setAttribute("aria-label", "إشعارات المنصة");
 panel.hidden = true;
 var alerts = [
-{ badge: "امتحان أسبوعي", title: "دوري الأوائل — التحدي الأسبوعي متاح الآن", link: prefix + "platform.html#league" },
+{ badge: "امتحان أسبوعي", title: "دوري الأوائل — التحدي الأسبوعي متاح الآن لجميع المحافظات", link: prefix + "platform.html#league" },
 { badge: "اختبر نفسك", title: "بنك الامتحانات الإلكترونية للفصول التسعة (2013 - 2026)", link: prefix + "platform.html#quiz" },
 { badge: "دورة 2027", title: "التسجيل مفتوح في الدورة الإلكترونية دفعة 2027", link: prefix + "enroll.html" },
 { badge: "معالج التراكمات", title: "رتّب جدولك الدراسي اليومي وتخلص من التراكمات", link: prefix + "platform.html#backlog" }
@@ -175,30 +197,110 @@ return { badge: n.badge || "تنبيه", title: n.title || "", link: lnk };
 });
 }
 } catch (e) {}
-var listHtml = alerts.slice(0, 4).map(function (a) {
-return '<a class="v2-notif-item" href="' + a.link + '"><span class="v2-notif-tag">' + a.badge + '</span><strong>' + a.title + '</strong></a>';
+var shownAlerts = alerts.slice(0, 5);
+var listHtml = shownAlerts.map(function (a) {
+var ic = pickNotifIcon(a.badge);
+return (
+'<a class="v2-notif-item" href="' + esc(a.link) + '">' +
+'<span class="v2-notif-ic"><i class="fas ' + ic + '"></i></span>' +
+'<span class="v2-notif-body">' +
+'<span class="v2-notif-tag">' + esc(a.badge) + '</span>' +
+'<strong>' + esc(a.title) + '</strong>' +
+'</span>' +
+'<i class="fas fa-chevron-left v2-notif-arr" aria-hidden="true"></i>' +
+'</a>'
+);
 }).join("");
 panel.innerHTML =
-'<div class="v2-notif-head"><strong>🔔 إشعارات المنصة والتثبيت</strong></div>' +
+'<div class="v2-notif-head">' +
+'<div class="v2-notif-head-title">' +
+'<span class="v2-notif-bell-ic"><i class="fas fa-bell"></i></span>' +
+'<div><strong>إشعارات المنصة</strong><span>' + shownAlerts.length + ' تنبيهات دراسية نشطة</span></div>' +
+'</div>' +
+'<button type="button" class="v2-notif-close" id="v2NotifCloseBtn" aria-label="إغلاق الإشعارات"><i class="fas fa-times"></i></button>' +
+'</div>' +
 '<div class="v2-notif-list">' + listHtml + '</div>' +
 '<div class="v2-notif-foot">' +
-'<button type="button" class="v2-notif-act" id="v2EnablePushBtn"><i class="fas fa-bell"></i> تفعيل التنبيهات</button>' +
-'<button type="button" class="v2-notif-act v2-pwa-btn" id="v2InstallAppBtn" data-pwa-install><i class="fas fa-mobile-alt"></i> تثبيت التطبيق</button>' +
+'<button type="button" class="v2-notif-act" id="v2EnablePushBtn"><i class="fas fa-bell"></i> <span>تفعيل التنبيهات</span></button>' +
+'<button type="button" class="v2-notif-act v2-pwa-btn" id="v2InstallAppBtn" data-pwa-install><i class="fas fa-mobile-alt"></i> <span>تثبيت التطبيق</span></button>' +
 '</div>' +
 '<div class="v2-notif-msg" id="v2NotifMsg" hidden></div>';
 bellWrap.appendChild(bellBtn);
-bellWrap.appendChild(panel);
 actions.insertBefore(bellWrap, actions.firstChild);
-bellBtn.addEventListener("click", function (ev) {
-ev.stopPropagation();
-panel.hidden = !panel.hidden;
+document.body.appendChild(panel);
+function positionNotifPanel() {
+if (panel.hidden) return;
+var vw = window.innerWidth || document.documentElement.clientWidth || 375;
+var navEl = document.querySelector(".holo-nav");
+var navRect = navEl ? navEl.getBoundingClientRect() : null;
+var bellRect = bellBtn.getBoundingClientRect();
+var topPos = Math.max(62, Math.round((navRect ? navRect.bottom : bellRect.bottom) + 10));
+if (vw <= 640) {
+panel.style.top = topPos + "px";
+panel.style.left = "12px";
+panel.style.right = "12px";
+panel.style.width = "auto";
+} else {
+var panelW = Math.min(370, vw - 28);
+var desiredLeft = Math.round(bellRect.left);
+var clampedLeft = Math.max(14, Math.min(vw - panelW - 14, desiredLeft));
+panel.style.top = topPos + "px";
+panel.style.width = panelW + "px";
+panel.style.left = clampedLeft + "px";
+panel.style.right = "auto";
+}
+}
+function closeNotifPanel() {
+if (panel.hidden) return;
+panel.hidden = true;
+bellBtn.setAttribute("aria-expanded", "false");
+bellBtn.classList.remove("is-open");
+}
+function openNotifPanel() {
+var drawer = document.getElementById("mobileNavDrawer");
+var menuBtn = document.getElementById("mobileMenuBtn");
+if (drawer && !drawer.hidden) {
+drawer.hidden = true;
+if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+}
+var einDrawer = document.getElementById("v2EinsteinDrawer");
+if (einDrawer && !einDrawer.hidden) einDrawer.hidden = true;
+panel.hidden = false;
+bellBtn.setAttribute("aria-expanded", "true");
+bellBtn.classList.add("is-open");
+positionNotifPanel();
 localStorage.setItem(NOTIF_SEEN_KEY, "1");
 var dot = bellBtn.querySelector(".v2-notif-dot");
 if (dot) dot.remove();
+}
+bellBtn.addEventListener("click", function (ev) {
+ev.stopPropagation();
+if (panel.hidden) openNotifPanel();
+else closeNotifPanel();
 });
+panel.querySelector("#v2NotifCloseBtn").addEventListener("click", function (ev) {
+ev.stopPropagation();
+closeNotifPanel();
+});
+panel.querySelectorAll(".v2-notif-item").forEach(function (a) {
+a.addEventListener("click", function () { closeNotifPanel(); });
+});
+var mobileMenuBtn = document.getElementById("mobileMenuBtn");
+if (mobileMenuBtn) {
+mobileMenuBtn.addEventListener("click", function () { closeNotifPanel(); });
+}
 document.addEventListener("click", function (ev) {
-if (!bellWrap.contains(ev.target)) panel.hidden = true;
+if (!panel.hidden && !panel.contains(ev.target) && !bellWrap.contains(ev.target)) {
+closeNotifPanel();
+}
 });
+document.addEventListener("keydown", function (ev) {
+if (ev.key === "Escape") closeNotifPanel();
+});
+window.addEventListener("resize", positionNotifPanel, { passive: true });
+window.addEventListener("scroll", function () {
+if (!panel.hidden) positionNotifPanel();
+}, { passive: true });
 var pushBtn = panel.querySelector("#v2EnablePushBtn");
 var installBtn = panel.querySelector("#v2InstallAppBtn");
 var msgBox = panel.querySelector("#v2NotifMsg");
@@ -210,14 +312,14 @@ msgBox.hidden = false;
 if (pushBtn) {
 pushBtn.addEventListener("click", function () {
 if (!("Notification" in window)) {
-showMsg("المتصفح الحالي لا يدعم إشعارات النظام المباشرة، ستصلك التنبيهات هنا داخل الجرس.");
+showMsg("المتصفح الحالي لا يدعم إشعارات النظام المباشرة، ستصلك جميع التنبيهات هنا داخل الجرس.");
 return;
 }
 Notification.requestPermission().then(function (perm) {
 if (perm === "granted") {
-showMsg("✅ تم تفعيل إشعارات الامتحانات والمحاضرات بنجاح!");
+showMsg("✅ ستصلك تنبيهات الامتحانات والمحاضرات الجديدة أولاً بأول.");
 try {
-new Notification("بوابة أوائل العراق 🇮🇶", { body: "تم تفعيل إشعارات الامتحانات والمحاضرات بنجاح!" });
+new Notification("بوابة أوائل العراق", { body: "ستصلك تنبيهات الامتحانات والمحاضرات الجديدة أولاً بأول." });
 } catch (e) {}
 } else {
 showMsg("يمكنك السماح بالإشعارات من إعدادات المتصفح في أي وقت.");

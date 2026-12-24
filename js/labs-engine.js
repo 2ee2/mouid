@@ -683,7 +683,7 @@ const l = b.querySelector(".readout-lbl");
 const v = b.querySelector(".readout-val");
 return (l ? l.textContent : "") + ": " + (v ? v.textContent : "");
 }).join(" | ");
-reasonLive.textContent = "💡 التعليل العلمي التلقائي" + (changedLabel ? " (تغيير " + changedLabel + ")" : "") + ": " + ped.defaultReason + " — القراءات الآن: [" + vals + "]";
+reasonLive.textContent = "💡 التفسير العلمي للتجربة" + (changedLabel ? " (عند تغيير " + changedLabel + ")" : "") + ": " + ped.defaultReason + " — القراءات الآن: [" + vals + "]";
 }
 right.addEventListener("input", function (ev) {
 const lbl = ev.target && ev.target.parentElement ? ev.target.parentElement.querySelector("label span") : null;

@@ -6,9 +6,26 @@ let initialized = false;
 let isPublishing = false;
 let bookstoreFilterGov = "الكل";
 let bookstoreQuery = "";
+let studentSearchQuery = "";
+let studentFilterGov = "الكل";
+let studentFilterStatus = "all";
+let cloudStudentsCache = [];
+let cloudEnrollsCache = [];
+let isSyncingCloud = false;
+let lastCloudSyncTime = "";
 let editingPostId = null;
 let publishHistory = [];
 const stagedImages = Object.create(null);
+const IRAQ_GOVS = [
+"بغداد", "نينوى", "البصرة", "أربيل", "كركوك", "النجف الأشرف",
+"كربلاء المقدسة", "بابل", "الأنبار", "ذي قار", "ديالى", "صلاح الدين",
+"واسط", "ميسان", "المثنى", "القادسية", "دهوك", "السليمانية"
+];
+const CHAPTER_TITLES = [
+"1. المتسعات", "2. الحث الكهرومغناطيسي", "3. التيار المتناوب",
+"4. الموجات الكهرومغناطيسية", "5. البصريات الفيزيائية", "6. الفيزياء الحديثة",
+"7. إلكترونيات الحالة الصلبة", "8. الأطياف الذرية والليزر", "9. الفيزياء النووية"
+];
 const SITEMAP_PATHS = [
 "",
 "login.html",
@@ -399,12 +416,250 @@ btn.innerHTML = orig;
 }
 }
 }
+function authHelper() {
+return window.__AWAEL_AUTH__ || {};
+}
+function formatWaPhone(rawIdent) {
+const clean = String(rawIdent || "").replace(/\D/g, "");
+if (!clean || clean.length < 9) return "";
+if (clean.indexOf("964") === 0) return clean;
+if (clean.indexOf("0") === 0) return "964" + clean.slice(1);
+return "964" + clean;
+}
+function getStudentMetrics(stu) {
+const pd = (stu && stu.platformData) || {};
+const chDone = Object.keys(pd.completedChapters || {}).filter(function (k) { return pd.completedChapters[k]; }).length;
+const minDone = Object.keys(pd.completedMinisterial || {}).filter(function (k) { return pd.completedMinisterial[k]; }).length;
+const pct = Math.min(100, Math.round(((chDone + minDone) / 18) * 100));
+const exams = Array.isArray(pd.examHistory) ? pd.examHistory : [];
+const avgScore = exams.length
+? Math.round(exams.reduce(function (acc, x) { return acc + (Number(x.pct) || 0); }, 0) / exams.length)
+: null;
+return { chDone: chDone, minDone: minDone, pct: pct, examsCount: exams.length, avgScore: avgScore, exams: exams };
+}
+function getMergedStudents() {
+const map = Object.create(null);
+function mergeOne(item, sourceTag) {
+if (!item || (!item.id && !item.identifier)) return;
+const ah = authHelper();
+const normIdent = ah.normalizeIdentifier ? ah.normalizeIdentifier(item.identifier || "") : String(item.identifier || "").trim().toLowerCase();
+const key = normIdent || item.id;
+const prev = map[key];
+if (!prev) {
+const copy = deepClone(item);
+copy.identifier = normIdent || item.identifier || "";
+copy._source = sourceTag;
+map[key] = copy;
+} else {
+const prevTs = prev.updatedAt || prev.adminUpdatedAt || prev.lastStudyDate || "";
+const curTs = item.updatedAt || item.adminUpdatedAt || item.lastStudyDate || "";
+if (curTs > prevTs) {
+const merged = Object.assign({}, prev, deepClone(item));
+if (typeof prev.vip === "boolean" && typeof item.vip !== "boolean") merged.vip = prev.vip;
+if (typeof prev.blocked === "boolean" && typeof item.blocked !== "boolean") merged.blocked = prev.blocked;
+merged._source = prev._source === "cloud" || sourceTag === "cloud" ? "cloud" : sourceTag;
+map[key] = merged;
+} else {
+if (sourceTag === "cloud") prev._source = "cloud";
+if (!prev.platformData && item.platformData) prev.platformData = deepClone(item.platformData);
+}
+}
+}
+const reg = (siteData && Array.isArray(siteData.studentsRegistry)) ? siteData.studentsRegistry : [];
+reg.forEach(function (s) { mergeOne(s, "registry"); });
+try {
+const localList = JSON.parse(localStorage.getItem("awael_accounts_v1") || "[]");
+if (Array.isArray(localList)) localList.forEach(function (s) { mergeOne(s, "local"); });
+} catch (_) {}
+if (Array.isArray(cloudStudentsCache)) {
+cloudStudentsCache.forEach(function (s) { mergeOne(s, "cloud"); });
+}
+const arr = Object.keys(map).map(function (k) { return map[k]; });
+arr.sort(function (a, b) {
+const ta = a.updatedAt || a.createdAt || "";
+const tb = b.updatedAt || b.createdAt || "";
+return tb.localeCompare(ta);
+});
+updateSidebarStudentBadge(arr.length);
+return arr;
+}
+function getMergedEnrollRequests() {
+const map = Object.create(null);
+function mergeReq(r) {
+if (!r || !r.id) return;
+map[r.id] = Object.assign({}, map[r.id] || {}, deepClone(r));
+}
+const regEnr = (siteData && Array.isArray(siteData.enrollRequests)) ? siteData.enrollRequests : [];
+regEnr.forEach(mergeReq);
+try {
+const locEnr = JSON.parse(localStorage.getItem("awael_enroll_requests_v1") || "[]");
+if (Array.isArray(locEnr)) locEnr.forEach(mergeReq);
+} catch (_) {}
+if (Array.isArray(cloudEnrollsCache)) cloudEnrollsCache.forEach(mergeReq);
+return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+});
+}
+function updateSidebarStudentBadge(countOverride) {
+const badge = document.getElementById("navStudentsCountBadge");
+if (!badge) return;
+const n = typeof countOverride === "number" ? countOverride : 0;
+badge.textContent = String(n);
+}
+function persistStudentMutation(stuObj) {
+if (!stuObj || !stuObj.id) return;
+const ah = authHelper();
+stuObj.identifier = ah.normalizeIdentifier ? ah.normalizeIdentifier(stuObj.identifier) : String(stuObj.identifier || "").trim().toLowerCase();
+stuObj.updatedAt = new Date().toISOString();
+stuObj.adminUpdatedAt = stuObj.updatedAt;
+siteData.studentsRegistry = Array.isArray(siteData.studentsRegistry) ? siteData.studentsRegistry : [];
+const rIdx = siteData.studentsRegistry.findIndex(function (x) { return x && (x.id === stuObj.id || x.identifier === stuObj.identifier); });
+const cleanCopy = deepClone(stuObj);
+delete cleanCopy._source;
+if (rIdx >= 0) siteData.studentsRegistry[rIdx] = cleanCopy;
+else siteData.studentsRegistry.unshift(cleanCopy);
+try {
+const localList = JSON.parse(localStorage.getItem("awael_accounts_v1") || "[]");
+const lIdx = localList.findIndex(function (x) { return x && (x.id === stuObj.id || x.identifier === stuObj.identifier); });
+if (lIdx >= 0) localList[lIdx] = cleanCopy;
+else localList.unshift(cleanCopy);
+localStorage.setItem("awael_accounts_v1", JSON.stringify(localList));
+} catch (_) {}
+const cIdx = cloudStudentsCache.findIndex(function (x) { return x && (x.id === stuObj.id || x.identifier === stuObj.identifier); });
+if (cIdx >= 0) cloudStudentsCache[cIdx] = cleanCopy;
+saveDraft();
+if (ah.cloudUpsertStudent) ah.cloudUpsertStudent(cleanCopy);
+}
+function deleteStudentEverywhere(stuObj) {
+if (!stuObj) return;
+const ah = authHelper();
+siteData.studentsRegistry = (siteData.studentsRegistry || []).filter(function (x) {
+return x && x.id !== stuObj.id && x.identifier !== stuObj.identifier;
+});
+cloudStudentsCache = cloudStudentsCache.filter(function (x) {
+return x && x.id !== stuObj.id && x.identifier !== stuObj.identifier;
+});
+try {
+const localList = JSON.parse(localStorage.getItem("awael_accounts_v1") || "[]").filter(function (x) {
+return x && x.id !== stuObj.id && x.identifier !== stuObj.identifier;
+});
+localStorage.setItem("awael_accounts_v1", JSON.stringify(localList));
+} catch (_) {}
+saveDraft();
+if (ah.cloudDeleteStudent) ah.cloudDeleteStudent(stuObj.id);
+}
+function persistEnrollRequestsList(list) {
+siteData.enrollRequests = deepClone(list);
+try { localStorage.setItem("awael_enroll_requests_v1", JSON.stringify(list)); } catch (_) {}
+saveDraft();
+}
+async function syncFromCloudNow(silent) {
+const ah = authHelper();
+const cfg = siteData && siteData.cloudDb;
+if (!cfg || !cfg.enabled || !cfg.url || !ah.cloudFetchAllStudents) {
+getMergedStudents();
+if (!silent) renderActiveTab();
+return;
+}
+if (isSyncingCloud) return;
+isSyncingCloud = true;
+try {
+const [remoteStudents, remoteEnrolls] = await Promise.all([
+ah.cloudFetchAllStudents(),
+ah.cloudFetchEnrollRequests ? ah.cloudFetchEnrollRequests() : Promise.resolve([])
+]);
+if (Array.isArray(remoteStudents)) cloudStudentsCache = remoteStudents;
+if (Array.isArray(remoteEnrolls)) cloudEnrollsCache = remoteEnrolls;
+lastCloudSyncTime = new Date().toLocaleTimeString("ar-IQ");
+getMergedStudents();
+if (!silent) {
+toast("تم جلب أحدث بيانات الطلاب والاشتراكات من السحابة بنجاح!", "ok");
+renderActiveTab();
+} else if (activeTab === "students" || activeTab === "overview") {
+renderActiveTab();
+}
+} catch (e) {
+if (!silent) toast("تعذر الاتصال بالسحابة، تأكد من الرابط.", "err");
+} finally {
+isSyncingCloud = false;
+}
+}
+function exportStudentsToExcelCsv(students) {
+const headers = [
+"كود الطالب", "الاسم الثلاثي", "الهاتف / الإيميل", "المحافظة", "نظام الدراسة",
+"الحالة", "نقاط الخبرة XP", "الأيام المتتالية", "إتمام المنهج %",
+"عدد الامتحانات", "معدل الامتحانات %", "تاريخ التسجيل", "آخر نشاط"
+];
+function csvCell(v) {
+const s = String(v == null ? "" : v).replace(/"/g, '""');
+return '"' + s + '"';
+}
+const rows = [headers.map(csvCell).join(",")];
+students.forEach(function (stu) {
+const m = getStudentMetrics(stu);
+const statusTxt = stu.blocked ? "محظور" : (stu.vip ? "مشترك VIP دورة 2027" : "نشط");
+rows.push([
+stu.id || "",
+stu.name || "",
+stu.identifier || "",
+stu.gov || "",
+stu.track || "",
+statusTxt,
+stu.xp || 50,
+stu.streak || 1,
+m.pct + "%",
+m.examsCount,
+m.avgScore != null ? (m.avgScore + "%") : "—",
+stu.createdAt || "",
+stu.lastStudyDate || ""
+].map(csvCell).join(","));
+});
+const bom = "\uFEFF";
+downloadTextFile("awael-students-" + new Date().toISOString().slice(0, 10) + ".csv", bom + rows.join("\r\n"), "text/csv;charset=utf-8");
+}
+const GOOGLE_APPS_SCRIPT_TEMPLATE = [
+"// الصق هذا الكود في Google Sheets -> Extensions -> Apps Script ثم اضغط Deploy -> New deployment -> Web app (Who has access: Anyone)",
+"function doGet(e) {",
+"  var action = (e && e.parameter && e.parameter.action) || 'list_students';",
+"  var props = PropertiesService.getScriptProperties();",
+"  if (action === 'list_enrolls') {",
+"    var enr = JSON.parse(props.getProperty('ENR_DB') || '{}');",
+"    return ContentService.createTextOutput(JSON.stringify({ enrollRequests: Object.keys(enr).map(function(k){return enr[k];}) })).setMimeType(ContentService.MimeType.JSON);",
+"  }",
+"  var db = JSON.parse(props.getProperty('STU_DB') || '{}');",
+"  return ContentService.createTextOutput(JSON.stringify({ students: Object.keys(db).map(function(k){return db[k];}) })).setMimeType(ContentService.MimeType.JSON);",
+"}",
+"function doPost(e) {",
+"  var body = JSON.parse(e.postData.contents || '{}');",
+"  var props = PropertiesService.getScriptProperties();",
+"  if (body.action === 'upsert_student' && body.student) {",
+"    var db = JSON.parse(props.getProperty('STU_DB') || '{}');",
+"    db[body.student.id] = body.student;",
+"    props.setProperty('STU_DB', JSON.stringify(db));",
+"  } else if (body.action === 'delete_student' && body.id) {",
+"    var db2 = JSON.parse(props.getProperty('STU_DB') || '{}');",
+"    delete db2[body.id];",
+"    props.setProperty('STU_DB', JSON.stringify(db2));",
+"  } else if (body.action === 'upsert_enroll' && body.request) {",
+"    var enr = JSON.parse(props.getProperty('ENR_DB') || '{}');",
+"    enr[body.request.id] = body.request;",
+"    props.setProperty('ENR_DB', JSON.stringify(enr));",
+"  } else if (body.action === 'send_reset_otp' && body.email && body.otp) {",
+"    MailApp.sendEmail(body.email, 'كود استعادة كلمة المرور - بوابة أوائل العراق', 'مرحباً ' + (body.name || '') + '\\nكود استعادة كلمة المرور المؤقت الخاص بك (صالح لمرة واحدة): ' + body.otp);",
+"  }",
+"  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);",
+"}"
+].join("\n");
 function renderOverviewTab(container) {
+const allStudents = getMergedStudents();
+const vipStudents = allStudents.filter(function (s) { return s && s.vip && !s.blocked; });
+const allEnrolls = getMergedEnrollRequests();
+const newEnrolls = allEnrolls.filter(function (r) { return !r.status || r.status === "new"; });
 const easyBar = el("div", "easy-steps-bar");
 [
-{ n: "1", t: "اختر أي قسم من القائمة", d: "عدّل النصوص، الحفلات، المكتبات، أو الدومين بكل سهولة." },
-{ n: "2", t: "الحفظ التلقائي شغّال", d: "أي تعديل تكتبه يُحفظ فوراً في المسودة بدون ضياع." },
-{ n: "3", t: "اضغط زر النشر الأخضر", d: "نشر واحد يرفع التحديث لـ GitHub ويحدّث الموقع للجميع." }
+{ n: "1", t: "إدارة شاملة للطلاب والمحتوى", d: "تابع جميع الطلاب المسجلين، درجاتهم، وطلبات دورة 2027 من مكان واحد." },
+{ n: "2", t: "الحفظ التلقائي شغّال", d: "أي تعديل تكتبه أو حساب تفعّله يُحفظ فوراً بدون ضياع." },
+{ n: "3", t: "اضغط زر النشر الأخضر", d: "نشر واحد يرفع التحديثات وحسابات VIP لـ GitHub لكل الأجهزة." }
 ].forEach(function (st) {
 const p = el("div", "easy-step-pill");
 p.appendChild(el("span", "easy-step-num", st.n));
@@ -419,21 +674,64 @@ const seo = siteData.seo || {};
 const gh = getGhSession();
 const cnameHost = (seo.cnameHost || extractCnameHost(seo.baseUrl));
 const storesCount = (siteData.bookstores && siteData.bookstores.stores ? siteData.bookstores.stores.length : 0);
-const chaptersCount = (siteData.chapters && siteData.chapters.items ? siteData.chapters.items.length : 0);
 const postsCount = (siteData.posts || []).length;
-const grid = el("div", "dash-grid-4");
+const kpiGrid = el("div", "crm-kpi-grid");
 [
-{ val: String(SITEMAP_PATHS.length), label: "صفحة عامة مفهرسة (Sitemap)" },
-{ val: String(chaptersCount), label: "فصول المنهج والكورسات" },
-{ val: String(storesCount), label: "مركز بيع ملازم ومكتبة" },
-{ val: String(postsCount), label: "منشورات وتبليغات" }
+{ val: String(allStudents.length), label: "إجمالي الطلاب المسجلين", sub: vipStudents.length + " مشترك VIP دورة 2027", icon: "fa-user-graduate", tab: "students" },
+{ val: String(newEnrolls.length), label: "طلبات اشتراك دورة 2027", sub: "إجمالي الطلبات: " + allEnrolls.length, icon: "fa-crown", tab: "students" },
+{ val: String(SITEMAP_PATHS.length), label: "صفحة مفهرسة (SEO)", sub: "جاهزة لمحركات البحث", icon: "fa-globe", tab: "seo" },
+{ val: String(storesCount), label: "مكتبة ومركز بيع ملازم", sub: "في محافظات العراق", icon: "fa-store", tab: "bookstores" },
+{ val: String(postsCount), label: "منشورات وتبليغات", sub: "على الصفحة الرئيسية", icon: "fa-bullhorn", tab: "posts" }
 ].forEach(function (k) {
-const card = el("div", "kpi-card");
+const card = el("div", "crm-kpi-card is-clickable");
+const top = el("div", "crm-kpi-top");
+top.appendChild(el("span", "", k.label));
+const ic = el("span", "crm-kpi-ic");
+ic.innerHTML = '<i class="fas ' + k.icon + '"></i>';
+top.appendChild(ic);
+card.appendChild(top);
 card.appendChild(el("strong", "", k.val));
-card.appendChild(el("span", "", k.label));
-grid.appendChild(card);
+card.appendChild(el("small", "", k.sub));
+card.addEventListener("click", function () { switchTab(k.tab); });
+kpiGrid.appendChild(card);
 });
-container.appendChild(grid);
+container.appendChild(kpiGrid);
+const stuPreview = el("div", "dash-card accent");
+const spHead = el("div", "item-row-head");
+spHead.style.marginBottom = "12px";
+const spTitle = el("h3", "");
+spTitle.style.marginBottom = "0";
+spTitle.innerHTML = '<i class="fas fa-users"></i> أحدث الطلاب المسجلين في المنصة (' + allStudents.length + ')';
+spHead.appendChild(spTitle);
+const spBtns = el("div", "admin-topbar-actions");
+spBtns.appendChild(btnEl("btn btn-outline btn-sm", '<i class="fas fa-sync-alt"></i> تحديث القائمة', function () { syncFromCloudNow(false); }));
+spBtns.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-external-link-alt"></i> فتح سجل الطلاب والاشتراكات الكامل', function () { switchTab("students"); }));
+spHead.appendChild(spBtns);
+stuPreview.appendChild(spHead);
+if (!allStudents.length) {
+const emptyBox = el("div", "checklist-item");
+emptyBox.innerHTML = '<span>لا يوجد طلاب مسجلون بعد — بمجرد تسجيل أي طالب من صفحة الدخول أو إضافته من قبلك سيظهر هنا فوراً بكامل درجاته وبياناته.</span>';
+emptyBox.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-user-plus"></i> إضافة أول طالب الآن', function () { switchTab("students"); }));
+stuPreview.appendChild(emptyBox);
+} else {
+allStudents.slice(0, 5).forEach(function (stu) {
+const m = getStudentMetrics(stu);
+const row = el("div", "checklist-item");
+const left = el("div", "crm-stu-cell");
+left.appendChild(el("span", "crm-ava", (stu.name || "ط").charAt(0)));
+const meta = el("div", "crm-stu-meta");
+meta.appendChild(el("strong", "", (stu.name || "") + (stu.vip ? " 👑" : "")));
+meta.appendChild(el("small", "", (stu.id || "") + " • " + (stu.gov || "") + " • " + (stu.identifier || "") + " • إنجاز " + m.pct + "%"));
+left.appendChild(meta);
+row.appendChild(left);
+row.appendChild(btnEl("btn btn-outline btn-sm", '<i class="fas fa-eye"></i> الملف والدرجات', function () {
+switchTab("students");
+openStudentInspectorModal(stu);
+}));
+stuPreview.appendChild(row);
+});
+}
+container.appendChild(stuPreview);
 const readyCard = el("div", "dash-card accent");
 readyCard.appendChild(el("h3", "", "")).innerHTML = '<i class="fas fa-clipboard-check"></i> قائمة جاهزية الدومين والاستضافة (قبل الرفع)';
 const checks = [
@@ -1488,6 +1786,672 @@ lgCard.appendChild(llist);
 }
 container.appendChild(lgCard);
 }
+function openStudentInspectorModal(stu) {
+const old = document.getElementById("adminStudentInspectorBackdrop");
+if (old) old.remove();
+const backdrop = el("div", "crm-modal-backdrop");
+backdrop.id = "adminStudentInspectorBackdrop";
+backdrop.addEventListener("click", function (ev) {
+if (ev.target === backdrop) backdrop.remove();
+});
+const modal = el("div", "crm-modal");
+const m = getStudentMetrics(stu);
+const pd = stu.platformData || {};
+const waPhone = formatWaPhone(stu.identifier);
+const head = el("div", "crm-modal-head");
+const hInfo = el("div", "crm-stu-cell");
+hInfo.appendChild(el("span", "crm-ava", (stu.name || "ط").charAt(0)));
+const hMeta = el("div", "crm-stu-meta");
+hMeta.appendChild(el("strong", "", (stu.name || "") + " (" + (stu.id || "") + ")"));
+hMeta.appendChild(el("small", "", "تاريخ التسجيل: " + (stu.createdAt || "—") + " • آخر نشاط: " + (stu.lastStudyDate || "—") + (stu.deviceHint ? " • الجهاز: " + stu.deviceHint : "")));
+hInfo.appendChild(hMeta);
+head.appendChild(hInfo);
+head.appendChild(btnEl("btn btn-outline btn-sm", '<i class="fas fa-times"></i> إغلاق', function () { backdrop.remove(); }));
+modal.appendChild(head);
+const editState = {
+name: stu.name || "",
+identifier: stu.identifier || "",
+gov: stu.gov || "بغداد",
+track: stu.track || "دفعة 2027 — الدورة الإلكترونية",
+bonusXp: typeof stu.bonusXp === "number" ? stu.bonusXp : 50,
+newPassword: "",
+vip: !!stu.vip,
+blocked: !!stu.blocked,
+adminNote: stu.adminNote || ""
+};
+const formGrid = el("div", "dash-grid-3");
+formGrid.appendChild(makeField({ label: "الاسم الثلاثي للطالب", value: editState.name, onChange: function (v) { editState.name = v; } }));
+formGrid.appendChild(makeField({ label: "رقم الهاتف / البريد الإلكتروني", value: editState.identifier, ltr: true, onChange: function (v) { editState.identifier = v; } }));
+formGrid.appendChild(makeField({
+label: "المحافظة",
+type: "select",
+value: editState.gov,
+options: IRAQ_GOVS.map(function (g) { return { value: g, label: g }; }),
+onChange: function (v) { editState.gov = v; }
+}));
+formGrid.appendChild(makeField({ label: "نظام الدراسة / الدفعة", value: editState.track, onChange: function (v) { editState.track = v; } }));
+formGrid.appendChild(makeField({ label: "نقاط المكافأة (Bonus XP)", type: "number", ltr: true, value: String(editState.bonusXp), onChange: function (v) { editState.bonusXp = parseInt(v, 10) || 0; } }));
+formGrid.appendChild(makeField({ label: "تعيين كلمة مرور جديدة (اتركه فارغاً للإبقاء)", type: "text", ltr: true, placeholder: "مثال: 2027", onChange: function (v) { editState.newPassword = v.trim(); } }));
+modal.appendChild(formGrid);
+modal.appendChild(makeField({ label: "ملاحظة إدارية خاصة بالأستاذ حول الطالب", value: editState.adminNote, placeholder: "مثال: تم تسديد القسط الأول / طالب متميز...", onChange: function (v) { editState.adminNote = v; } }));
+const togglesRow = el("div", "admin-topbar-actions");
+togglesRow.style.marginBottom = "16px";
+togglesRow.appendChild(makeCheckbox("👑 تفعيل شارة مشترك رسمي VIP (دورة 2027)", editState.vip, function (v) { editState.vip = v; }));
+togglesRow.appendChild(makeCheckbox("🚫 إيقاف / حظر الحساب مؤقتاً", editState.blocked, function (v) { editState.blocked = v; }));
+modal.appendChild(togglesRow);
+const saveRow = el("div", "admin-topbar-actions");
+saveRow.style.marginBottom = "20px";
+saveRow.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-save"></i> حفظ تعديلات الطالب', function () {
+const ah = authHelper();
+stu.name = editState.name.trim() || stu.name;
+stu.identifier = ah.normalizeIdentifier ? ah.normalizeIdentifier(editState.identifier) : editState.identifier.trim();
+stu.gov = editState.gov;
+stu.track = editState.track;
+stu.bonusXp = editState.bonusXp;
+stu.vip = editState.vip;
+stu.blocked = editState.blocked;
+stu.adminNote = editState.adminNote;
+if (editState.newPassword) {
+stu.passHash = ah.hashStudentPass ? ah.hashStudentPass(stu.identifier, editState.newPassword) : "";
+}
+stu.xp = Math.max(stu.bonusXp, stu.xp || 50);
+persistStudentMutation(stu);
+backdrop.remove();
+renderActiveTab();
+toast("تم حفظ وتحديث بيانات الطالب بنجاح!", "ok");
+}));
+if (waPhone) {
+const reportText =
+"مرحباً بالطالب " + stu.name + " (بوابة أوائل العراق — أ. مؤيد سليم الزيدي):\n" +
+"• كود الطالب: " + stu.id + "\n" +
+"• نسبة إنجاز المنهج: " + m.pct + "%\n" +
+"• عدد الامتحانات المؤداة: " + m.examsCount + (m.avgScore != null ? " (بمعدل " + m.avgScore + "%)" : "") + "\n" +
+"• نقاط الخبرة: " + (stu.xp || 50) + " XP";
+const waLink = document.createElement("a");
+waLink.href = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(reportText);
+waLink.target = "_blank";
+waLink.rel = "noopener noreferrer";
+waLink.className = "btn btn-success btn-sm";
+waLink.innerHTML = '<i class="fab fa-whatsapp"></i> إرسال تقرير المستوى للطالب / ولي الأمر';
+saveRow.appendChild(waLink);
+}
+saveRow.appendChild(btnEl("btn btn-outline btn-sm", '<i class="fas fa-key"></i> نسخ كود استعادة السر (6 أرقام)', function () {
+const ah = authHelper();
+const otp = ah.getAdminResetOtp ? ah.getAdminResetOtp(stu) : "";
+if (!otp) { toast("تعذر توليد الكود.", "err"); return; }
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(otp).catch(function () {});
+}
+toast("🔑 كود استعادة كلمة المرور المؤقت لمرة واحدة هو: " + otp + " (تم نسخه!)", "ok");
+}));
+if (waPhone) {
+const ah = authHelper();
+const otpNow = ah.getAdminResetOtp ? ah.getAdminResetOtp(stu) : "";
+if (otpNow) {
+const otpWa = document.createElement("a");
+otpWa.href = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(
+"مرحباً " + stu.name + " (بوابة أوائل العراق):\nكود استعادة كلمة المرور المؤقت الخاص بك (صالح لمرة واحدة فقط) هو:\n" + otpNow + "\nأدخله في خانة «نسيت السر؟ -> كود الاستعادة المؤقت» لتعيين كلمة مرور جديدة."
+);
+otpWa.target = "_blank";
+otpWa.rel = "noopener noreferrer";
+otpWa.className = "btn btn-outline btn-sm";
+otpWa.innerHTML = '<i class="fab fa-whatsapp"></i> إرسال كود الاستعادة (' + otpNow + ')';
+saveRow.appendChild(otpWa);
+}
+}
+saveRow.appendChild(btnEl("btn btn-outline btn-sm", '<i class="fas fa-copy"></i> نسخ كود التفعيل (AWAEL1)', function () {
+const ah = authHelper();
+const code = ah.exportSyncCode ? ah.exportSyncCode(stu) : ("AWAEL1:" + btoa(unescape(encodeURIComponent(JSON.stringify(stu)))));
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(code).then(function () { toast("تم نسخ كود التفعيل AWAEL1 الخاص بالطالب!", "ok"); });
+}
+}));
+modal.appendChild(saveRow);
+const chTitle = el("h3", "");
+chTitle.innerHTML = '<i class="fas fa-book-open"></i> تفصيل إنجاز الفصول التسعة (' + m.pct + '%)';
+modal.appendChild(chTitle);
+const chGrid = el("div", "crm-ch-grid");
+CHAPTER_TITLES.forEach(function (ct, idx) {
+const chNum = idx + 1;
+const lecOk = !!(pd.completedChapters && pd.completedChapters[chNum]);
+const minOk = !!(pd.completedMinisterial && pd.completedMinisterial[chNum]);
+const weakCnt = (pd.weakChapters && pd.weakChapters[chNum]) || 0;
+const pill = el("div", "crm-ch-pill" + (weakCnt > 0 ? " is-weak" : ""));
+pill.appendChild(el("strong", "", ct));
+pill.appendChild(el("div", "",
+(lecOk ? "✅ المحاضرات " : "⬜ المحاضرات ") + " • " +
+(minOk ? "✅ الوزاريات" : "⬜ الوزاريات") +
+(weakCnt > 0 ? " • ⚠️ نقاط ضعف (" + weakCnt + ")" : "")
+));
+chGrid.appendChild(pill);
+});
+modal.appendChild(chGrid);
+const exTitle = el("h3", "");
+exTitle.innerHTML = '<i class="fas fa-clipboard-check"></i> سجل الامتحانات الإلكترونية (' + m.examsCount + ')';
+modal.appendChild(exTitle);
+if (!m.exams.length) {
+modal.appendChild(el("p", "", "لم يؤدِّ الطالب أي امتحان إلكتروني بعد.")).style.color = "var(--a-mut)";
+} else {
+const exList = el("div", "item-list");
+m.exams.slice(0, 12).forEach(function (ex) {
+const er = el("div", "checklist-item");
+er.appendChild(el("strong", "", (ex.label || "امتحان فيزياء") + " — " + (ex.date || "")));
+er.appendChild(el("span", (ex.pct >= 70 ? "badge-ok" : "badge-warn"), (ex.pct || 0) + "% (" + (ex.score || 0) + "/" + (ex.total || 0) + ")"));
+exList.appendChild(er);
+});
+modal.appendChild(exList);
+}
+document.body.appendChild(backdrop);
+backdrop.appendChild(modal);
+}
+function renderStudentsCrmTab(container) {
+siteData.cloudDb = siteData.cloudDb || { enabled: false, provider: "apps_script", url: "", apiKey: "" };
+const allStudents = getMergedStudents();
+const allEnrolls = getMergedEnrollRequests();
+const todayStr = new Date().toISOString().slice(0, 10);
+const vipCount = allStudents.filter(function (s) { return s.vip && !s.blocked; }).length;
+const activeToday = allStudents.filter(function (s) { return s.lastStudyDate === todayStr; }).length;
+let totalExamsAll = 0;
+let scoreSum = 0;
+let scoredCount = 0;
+allStudents.forEach(function (s) {
+const m = getStudentMetrics(s);
+totalExamsAll += m.examsCount;
+if (m.avgScore != null) { scoreSum += m.avgScore; scoredCount++; }
+});
+const globalAvg = scoredCount ? Math.round(scoreSum / scoredCount) : 0;
+const pendingEnrolls = allEnrolls.filter(function (r) { return !r.status || r.status === "new"; }).length;
+const kpiGrid = el("div", "crm-kpi-grid");
+[
+{ val: String(allStudents.length), label: "إجمالي الطلاب المسجلين", sub: "في قاعدة بيانات المنصة", icon: "fa-users" },
+{ val: String(vipCount), label: "مشتركو دورة 2027 (VIP)", sub: "حسابات مفعّلة رسمياً", icon: "fa-crown" },
+{ val: String(activeToday), label: "نشطون اليوم (" + todayStr + ")", sub: "دخلوا ودرسوا اليوم", icon: "fa-fire" },
+{ val: String(totalExamsAll), label: "امتحانات مؤداة", sub: scoredCount ? ("متوسط الدرجات: " + globalAvg + "%") : "بانتظار أول امتحان", icon: "fa-clipboard-check" },
+{ val: String(pendingEnrolls), label: "طلبات اشتراك 2027 جديدة", sub: "إجمالي الطلبات: " + allEnrolls.length, icon: "fa-paper-plane" }
+].forEach(function (k) {
+const card = el("div", "crm-kpi-card");
+const top = el("div", "crm-kpi-top");
+top.appendChild(el("span", "", k.label));
+const ic = el("span", "crm-kpi-ic");
+ic.innerHTML = '<i class="fas ' + k.icon + '"></i>';
+top.appendChild(ic);
+card.appendChild(top);
+card.appendChild(el("strong", "", k.val));
+card.appendChild(el("small", "", k.sub));
+kpiGrid.appendChild(card);
+});
+container.appendChild(kpiGrid);
+const cloudLive = !!(siteData.cloudDb && siteData.cloudDb.enabled && siteData.cloudDb.url);
+const syncBanner = el("div", "crm-sync-banner");
+const syncInfo = el("div", "crm-sync-info");
+syncInfo.appendChild(el("span", "crm-sync-dot" + (cloudLive ? " is-live" : "")));
+const syncTxt = el("div");
+syncTxt.appendChild(el("strong", "", cloudLive
+? "☁️ المزامنة السحابية الحية مفعّلة — كل طالب يسجل من هاتفه أو الآيباد يظهر هنا تلقائياً"
+: "💾 وضع المزامنة عبر المستودع والجهاز — فعّل الربط السحابي المجاني بالأسفل لاستقبال التسجيلات الذاتية من كل الهواتف فوراً"));
+syncTxt.appendChild(el("span", "", cloudLive
+? ("المصدر المتصل: " + siteData.cloudDb.url.slice(0, 52) + (lastCloudSyncTime ? " • آخر تحديث: " + lastCloudSyncTime : ""))
+: "أي طالب تضيفه أو تفعّله هنا وتنشره على GitHub يستطيع تسجيل الدخول من أي هاتف أو آيباد في العراق فوراً."));
+syncInfo.appendChild(syncTxt);
+syncBanner.appendChild(syncInfo);
+const syncActs = el("div", "crm-sync-actions");
+syncActs.appendChild(btnEl("btn btn-success btn-sm", '<i class="fas fa-sync-alt"></i> تحديث وجلب الطلاب الآن', function () {
+syncFromCloudNow(false);
+}));
+const toggleCloudBtn = btnEl("btn btn-outline btn-sm", '<i class="fas fa-cloud"></i> إعداد قاعدة البيانات السحابية', function () {
+cloudCfgCard.hidden = !cloudCfgCard.hidden;
+});
+toggleCloudBtn.style.color = "#fff";
+toggleCloudBtn.style.borderColor = "rgba(245,222,147,0.6)";
+syncActs.appendChild(toggleCloudBtn);
+syncBanner.appendChild(syncActs);
+container.appendChild(syncBanner);
+const cloudCfgCard = el("div", "dash-card accent");
+cloudCfgCard.hidden = true;
+cloudCfgCard.innerHTML = '<h3><i class="fas fa-cloud"></i> ربط قاعدة البيانات السحابية المركزية (لاستقبال تسجيلات الطلاب من جميع الأجهزة لحظياً)</h3>' +
+'<p style="font-size:0.86rem;margin-bottom:12px;">اختر إما <strong>Google Sheets Web App</strong> (مجاني 100% مدى الحياة بدون بطاقة بنكية — انسخ الكود الجاهز بضغطة زر) أو <strong>Firebase Realtime Database</strong>، ثم اضغط حفظ ونشر ليتم ربط كل هواتف الطلاب بلوحتك:</p>';
+const cg = el("div", "dash-grid-3");
+cg.appendChild(makeField({
+label: "نوع السحابة",
+type: "select",
+value: siteData.cloudDb.provider || "apps_script",
+options: [
+{ value: "apps_script", label: "Google Sheets Web App (مجاني 100%)" },
+{ value: "firebase", label: "Firebase Realtime Database" },
+{ value: "rest", label: "Supabase / Custom REST API" }
+],
+onChange: function (v) { siteData.cloudDb.provider = v; }
+}));
+cg.appendChild(makeField({
+label: "رابط قاعدة البيانات (URL)",
+value: siteData.cloudDb.url || "",
+ltr: true,
+placeholder: "https://script.google.com/macros/s/.../exec أو https://...firebaseio.com",
+onChange: function (v) {
+siteData.cloudDb.url = v.trim();
+siteData.cloudDb.enabled = !!siteData.cloudDb.url;
+try { localStorage.setItem("awael_cloud_cfg_v1", JSON.stringify(siteData.cloudDb)); } catch (_) {}
+}
+}));
+cg.appendChild(makeField({
+label: "مفتاح سري / Auth Token (اختياري)",
+type: "password",
+value: siteData.cloudDb.apiKey || "",
+ltr: true,
+placeholder: "اتركه فارغاً لـ Google Sheets",
+onChange: function (v) {
+siteData.cloudDb.apiKey = v.trim();
+try { localStorage.setItem("awael_cloud_cfg_v1", JSON.stringify(siteData.cloudDb)); } catch (_) {}
+}
+}));
+cloudCfgCard.appendChild(cg);
+cloudCfgCard.appendChild(makeCheckbox("تفعيل المزامنة السحابية التلقائية لجميع الطلاب", siteData.cloudDb.enabled !== false && !!siteData.cloudDb.url, function (v) {
+siteData.cloudDb.enabled = v;
+try { localStorage.setItem("awael_cloud_cfg_v1", JSON.stringify(siteData.cloudDb)); } catch (_) {}
+}));
+const cBtns = el("div", "admin-topbar-actions");
+cBtns.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-plug"></i> حفظ وفحص الاتصال السحابي الآن', async function () {
+if (!siteData.cloudDb.url) { toast("أدخل رابط قاعدة البيانات أولاً.", "err"); return; }
+siteData.cloudDb.enabled = true;
+try { localStorage.setItem("awael_cloud_cfg_v1", JSON.stringify(siteData.cloudDb)); } catch (_) {}
+saveDraft();
+await syncFromCloudNow(false);
+}));
+cBtns.appendChild(btnEl("btn btn-outline btn-sm", '<i class="fas fa-copy"></i> نسخ كود Google Sheets المجاني الجاهز', function () {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(GOOGLE_APPS_SCRIPT_TEMPLATE).then(function () {
+toast("تم نسخ كود Google Apps Script! الصقه في Google Sheets -> Extensions -> Apps Script وانشره كـ Web App.", "ok");
+});
+}
+}));
+cloudCfgCard.appendChild(cBtns);
+container.appendChild(cloudCfgCard);
+const addDrawer = el("div", "dash-card");
+addDrawer.hidden = true;
+addDrawer.innerHTML = '<h3><i class="fas fa-user-plus"></i> إضافة وتفعيل حساب طالب جديد (يعمل على جميع الأجهزة)</h3>';
+const newStu = { name: "", gov: "بغداد", identifier: "", password: "2027", track: "دفعة 2027 — الدورة الإلكترونية", bonusXp: 200, vip: true };
+const ng = el("div", "dash-grid-3");
+ng.appendChild(makeField({ label: "الاسم الثلاثي للطالب", value: "", placeholder: "مثال: علي حسين الزيدي", onChange: function (v) { newStu.name = v; } }));
+ng.appendChild(makeField({ label: "رقم هاتف الطالب أو الإيميل (للدخول)", value: "", ltr: true, placeholder: "07701234567", onChange: function (v) { newStu.identifier = v; } }));
+ng.appendChild(makeField({ label: "كلمة مرور الطالب", value: "2027", ltr: true, onChange: function (v) { newStu.password = v; } }));
+ng.appendChild(makeField({
+label: "المحافظة",
+type: "select",
+value: "بغداد",
+options: IRAQ_GOVS.map(function (g) { return { value: g, label: g }; }),
+onChange: function (v) { newStu.gov = v; }
+}));
+ng.appendChild(makeField({
+label: "نظام الدراسة",
+type: "select",
+value: newStu.track,
+options: [
+{ value: "دفعة 2027 — الدورة الإلكترونية", label: "دفعة 2027 — الدورة الإلكترونية" },
+{ value: "دفعة 2027 — طالب حضوري (بغداد)", label: "دفعة 2027 — طالب حضوري (بغداد)" },
+{ value: "طالب منصة بوابة أوائل العراق (دراسة ذاتية)", label: "دراسة ذاتية مجانية" }
+],
+onChange: function (v) { newStu.track = v; }
+}));
+ng.appendChild(makeField({ label: "نقاط XP الترحيبية", type: "number", ltr: true, value: "200", onChange: function (v) { newStu.bonusXp = parseInt(v, 10) || 50; } }));
+addDrawer.appendChild(ng);
+addDrawer.appendChild(makeCheckbox("👑 منح شارة مشترك رسمي VIP في دورة 2027", true, function (v) { newStu.vip = v; }));
+addDrawer.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-check-circle"></i> إنشاء الحساب وحفظه في السجل', function () {
+if (newStu.name.trim().length < 3 || newStu.identifier.trim().length < 5) {
+toast("يرجى إدخال اسم الطالب الثلاثي ورقم الهاتف أو الإيميل.", "err");
+return;
+}
+const ah = authHelper();
+const normId = ah.normalizeIdentifier ? ah.normalizeIdentifier(newStu.identifier) : newStu.identifier.trim();
+if (ah.findDuplicateAccount) {
+const dup = ah.findDuplicateAccount(allStudents, normId.indexOf("@") === -1 ? normId : "", normId.indexOf("@") !== -1 ? normId : "");
+if (dup) {
+toast("⚠️ هذا الرقم أو الإيميل مسجّل مسبقاً للطالب (" + (dup.matched.name || dup.matched.id) + ") ولا يمكن تكراره!", "err");
+return;
+}
+}
+const today = new Date().toISOString().slice(0, 10);
+const created = {
+id: "AW-2027-" + Math.floor(1000 + Math.random() * 9000),
+name: newStu.name.trim(),
+identifier: normId,
+phone: normId.indexOf("@") === -1 ? normId : "",
+email: normId.indexOf("@") !== -1 ? normId : "",
+passHash: ah.hashStudentPass ? ah.hashStudentPass(normId, newStu.password || "2027") : "",
+gov: newStu.gov,
+track: newStu.track,
+vip: !!newStu.vip,
+blocked: false,
+bonusXp: newStu.bonusXp,
+xp: newStu.bonusXp,
+streak: 1,
+notes: ["مرحباً بك في بوابة أوائل العراق — دفعة 2027 مع الأستاذ مؤيد سليم الزيدي!"],
+createdAt: today,
+lastStudyDate: today,
+platformData: { profile: { name: newStu.name.trim(), gov: newStu.gov }, completedChapters: {}, completedMinisterial: {}, examHistory: [], weakChapters: {}, backlogPlan: null, flashcards: {}, leagueScore: 0, leagueRuns: 0 }
+};
+persistStudentMutation(created);
+addDrawer.hidden = true;
+renderActiveTab();
+toast("تم إنشاء وتفعيل حساب الطالب (" + created.name + ") بنجاح!", "ok");
+}));
+const importDrawer = el("div", "dash-card");
+importDrawer.hidden = true;
+importDrawer.innerHTML = '<h3><i class="fas fa-file-import"></i> استيراد حساب طالب عبر كود المزامنة (AWAEL1)</h3>';
+let rawImportCode = "";
+importDrawer.appendChild(makeField({ label: "الصق كود AWAEL1 المرسل من جهاز الطالب", type: "textarea", rows: 2, ltr: true, placeholder: "AWAEL1:eyJpZCI6...", onChange: function (v) { rawImportCode = v; } }));
+importDrawer.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-download"></i> استيراد وإضافة لسجل الطلاب', function () {
+const ah = authHelper();
+if (!ah.importSyncCode) return;
+const res = ah.importSyncCode(rawImportCode, true);
+if (!res.ok) { toast(res.error, "err"); return; }
+persistStudentMutation(res.student);
+importDrawer.hidden = true;
+renderActiveTab();
+toast("تم استيراد حساب الطالب (" + res.student.name + ") ودرجاته بنجاح!", "ok");
+}));
+const dirCard = el("div", "dash-card");
+const dirHead = el("div", "item-row-head");
+dirHead.style.marginBottom = "14px";
+const dirTitle = el("h3", "");
+dirTitle.style.marginBottom = "0";
+dirTitle.innerHTML = '<i class="fas fa-user-graduate"></i> سجل الطلاب المسجلين الشامل (' + allStudents.length + ' طالب)';
+dirHead.appendChild(dirTitle);
+const actStrip = el("div", "crm-actions-strip");
+actStrip.style.marginBottom = "0";
+actStrip.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-user-plus"></i> إضافة / تفعيل طالب', function () {
+addDrawer.hidden = !addDrawer.hidden;
+importDrawer.hidden = true;
+}));
+actStrip.appendChild(btnEl("btn btn-outline btn-sm", '<i class="fas fa-key"></i> استيراد كود طالب', function () {
+importDrawer.hidden = !importDrawer.hidden;
+addDrawer.hidden = true;
+}));
+actStrip.appendChild(btnEl("btn btn-success btn-sm", '<i class="fas fa-file-excel"></i> تصدير Excel (CSV)', function () {
+if (!allStudents.length) { toast("لا يوجد طلاب لتصديرهم حالياً.", "err"); return; }
+exportStudentsToExcelCsv(allStudents);
+toast("تم تنزيل ملف Excel (CSV) بجميع بيانات ودرجات الطلاب!", "ok");
+}));
+dirHead.appendChild(actStrip);
+dirCard.appendChild(dirHead);
+container.appendChild(addDrawer);
+container.appendChild(importDrawer);
+const toolbar = el("div", "crm-toolbar");
+const searchWrap = el("div", "form-group");
+searchWrap.style.marginBottom = "0";
+searchWrap.appendChild(el("label", "", "بحث فوري (الاسم، الهاتف، الإيميل، الكود)"));
+const searchInp = document.createElement("input");
+searchInp.type = "text";
+searchInp.className = "form-control";
+searchInp.id = "crmStudentSearchInput";
+searchInp.placeholder = "ابحث عن طالب...";
+searchInp.value = studentSearchQuery;
+searchWrap.appendChild(searchInp);
+toolbar.appendChild(searchWrap);
+const govOpts = [{ value: "الكل", label: "كل المحافظات (" + allStudents.length + ")" }]
+.concat(IRAQ_GOVS.map(function (g) { return { value: g, label: g }; }));
+const govField = makeField({
+label: "المحافظة",
+type: "select",
+value: studentFilterGov,
+options: govOpts,
+onChange: function (v) { studentFilterGov = v; renderTableRows(); }
+});
+govField.style.marginBottom = "0";
+toolbar.appendChild(govField);
+const stField = makeField({
+label: "حالة الحساب / المسار",
+type: "select",
+value: studentFilterStatus,
+options: [
+{ value: "all", label: "جميع الطلاب" },
+{ value: "vip", label: "👑 مشتركو VIP دورة 2027" },
+{ value: "regular", label: "طلاب المنصة (مجاني / ذاتي)" },
+{ value: "blocked", label: "🚫 الحسابات الموقوفة" }
+],
+onChange: function (v) { studentFilterStatus = v; renderTableRows(); }
+});
+stField.style.marginBottom = "0";
+toolbar.appendChild(stField);
+const countPill = el("div", "badge-ok");
+countPill.style.padding = "10px 14px";
+countPill.style.textAlign = "center";
+toolbar.appendChild(countPill);
+dirCard.appendChild(toolbar);
+const tableWrap = el("div", "crm-table-wrap");
+const table = el("table", "crm-table");
+table.innerHTML =
+"<thead><tr>" +
+"<th>الطالب والكود</th>" +
+"<th>الهاتف / التواصل</th>" +
+"<th>المحافظة والمسار</th>" +
+"<th>إنجاز المنهج والامتحانات</th>" +
+"<th>النقاط والالتزام</th>" +
+"<th>إجراءات التحكم</th>" +
+"</tr></thead>";
+const tbody = document.createElement("tbody");
+table.appendChild(tbody);
+tableWrap.appendChild(table);
+dirCard.appendChild(tableWrap);
+container.appendChild(dirCard);
+function renderTableRows() {
+tbody.innerHTML = "";
+const q = studentSearchQuery.trim().toLowerCase();
+const filtered = allStudents.filter(function (stu) {
+if (studentFilterGov !== "الكل" && stu.gov !== studentFilterGov) return false;
+if (studentFilterStatus === "vip" && (!stu.vip || stu.blocked)) return false;
+if (studentFilterStatus === "regular" && (stu.vip || stu.blocked)) return false;
+if (studentFilterStatus === "blocked" && !stu.blocked) return false;
+if (q) {
+const hay = [stu.id, stu.name, stu.identifier, stu.gov, stu.track, stu.adminNote].join(" ").toLowerCase();
+if (hay.indexOf(q) === -1) return false;
+}
+return true;
+});
+countPill.textContent = "المعروض: " + filtered.length + " طالب";
+if (!filtered.length) {
+const trEmpty = document.createElement("tr");
+const tdEmpty = document.createElement("td");
+tdEmpty.colSpan = 6;
+tdEmpty.className = "crm-empty no-mobile-lbl";
+tdEmpty.textContent = allStudents.length
+? "لا يوجد طلاب مطابقون لخيارات البحث أو التصفية الحالية."
+: "لا يوجد طلاب مسجلون حالياً — اضغط «إضافة / تفعيل طالب» أو سجل من واجهة الطالب ليظهر هنا فوراً.";
+trEmpty.appendChild(tdEmpty);
+tbody.appendChild(trEmpty);
+return;
+}
+filtered.forEach(function (stu) {
+const m = getStudentMetrics(stu);
+const waPhone = formatWaPhone(stu.identifier);
+const tr = document.createElement("tr");
+const td1 = el("td", "no-mobile-lbl");
+const cell1 = el("div", "crm-stu-cell");
+cell1.appendChild(el("span", "crm-ava", (stu.name || "ط").charAt(0)));
+const meta1 = el("div", "crm-stu-meta");
+meta1.appendChild(el("strong", "", stu.name || "(بدون اسم)"));
+meta1.appendChild(el("small", "", stu.id || ""));
+const bRow = el("div", "crm-badges-row");
+if (stu.blocked) bRow.appendChild(el("span", "crm-badge blocked", "🚫 موقوف"));
+else if (stu.vip) bRow.appendChild(el("span", "crm-badge vip", "👑 VIP 2027"));
+else bRow.appendChild(el("span", "crm-badge active", "✓ طالب نشط"));
+if (stu._source === "cloud") bRow.appendChild(el("span", "crm-badge new", "☁️ سحابي"));
+meta1.appendChild(bRow);
+cell1.appendChild(meta1);
+td1.appendChild(cell1);
+tr.appendChild(td1);
+const td2 = el("td");
+td2.setAttribute("data-label", "الهاتف / الإيميل");
+const box2 = el("div");
+const idTxt = el("div", "", stu.phone || stu.identifier || "—");
+idTxt.style.direction = "ltr";
+idTxt.style.fontFamily = '"Fira Code", monospace';
+idTxt.style.fontWeight = "800";
+box2.appendChild(idTxt);
+if (stu.email && stu.email !== (stu.phone || stu.identifier)) {
+const emTxt = el("div", "", stu.email);
+emTxt.style.direction = "ltr";
+emTxt.style.fontSize = "0.74rem";
+emTxt.style.color = "var(--a-mut)";
+box2.appendChild(emTxt);
+}
+if (waPhone) {
+const wa = document.createElement("a");
+wa.href = "https://wa.me/" + waPhone;
+wa.target = "_blank";
+wa.rel = "noopener noreferrer";
+wa.className = "crm-wa-btn";
+wa.innerHTML = '<i class="fab fa-whatsapp"></i> مراسلة واتساب';
+box2.appendChild(wa);
+}
+td2.appendChild(box2);
+tr.appendChild(td2);
+const td3 = el("td");
+td3.setAttribute("data-label", "المحافظة والمسار");
+const box3 = el("div");
+box3.appendChild(el("strong", "", stu.gov || "بغداد"));
+const trk = el("div", "", stu.track || "منصة بوابة أوائل العراق");
+trk.style.fontSize = "0.77rem";
+trk.style.color = "var(--a-mut)";
+box3.appendChild(trk);
+td3.appendChild(box3);
+tr.appendChild(td3);
+const td4 = el("td");
+td4.setAttribute("data-label", "الإنجاز والامتحانات");
+const box4 = el("div");
+box4.appendChild(el("div", "", "المنهج: " + m.pct + "% • " + m.examsCount + " امتحانات" + (m.avgScore != null ? " (معدل " + m.avgScore + "%)" : "")));
+box4.firstChild.style.fontWeight = "800";
+box4.firstChild.style.fontSize = "0.8rem";
+const bar = el("div", "crm-prog-track");
+const fill = el("span");
+fill.style.width = m.pct + "%";
+bar.appendChild(fill);
+box4.appendChild(bar);
+td4.appendChild(box4);
+tr.appendChild(td4);
+const td5 = el("td");
+td5.setAttribute("data-label", "النقاط وآخر نشاط");
+const box5 = el("div");
+box5.appendChild(el("strong", "", (stu.xp || 50) + " XP • 🔥 " + (stu.streak || 1)));
+const dt = el("div", "", "آخر دخول: " + (stu.lastStudyDate || stu.createdAt || "—"));
+dt.style.fontSize = "0.75rem";
+dt.style.color = "var(--a-mut)";
+box5.appendChild(dt);
+td5.appendChild(box5);
+tr.appendChild(td5);
+const td6 = el("td", "no-mobile-lbl");
+const acts = el("div", "crm-row-acts");
+acts.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-eye"></i> الملف والدرجات', function () {
+openStudentInspectorModal(stu);
+}));
+acts.appendChild(btnEl("btn btn-outline btn-sm", '<i class="fas fa-key"></i>', function () {
+const ah = authHelper();
+const otp = ah.getAdminResetOtp ? ah.getAdminResetOtp(stu) : "";
+if (navigator.clipboard && navigator.clipboard.writeText && otp) {
+navigator.clipboard.writeText(otp).catch(function () {});
+}
+toast("🔑 كود استعادة السر المؤقت (لمرة واحدة) للطالب " + stu.name + " هو: " + otp, "ok");
+}));
+acts.appendChild(btnEl("btn btn-outline btn-sm", stu.vip ? "إلغاء VIP" : "👑 VIP", function () {
+stu.vip = !stu.vip;
+persistStudentMutation(stu);
+renderActiveTab();
+toast(stu.vip ? "تم منح شارة VIP 2027 للطالب " + stu.name : "تم إلغاء شارة VIP.", "ok");
+}));
+acts.appendChild(btnEl("btn btn-outline btn-sm", stu.blocked ? "فك الحظر" : "🚫", function () {
+stu.blocked = !stu.blocked;
+persistStudentMutation(stu);
+renderActiveTab();
+toast(stu.blocked ? "تم إيقاف حساب الطالب مؤقتاً." : "تمت إعادة تفعيل حساب الطالب.", "ok");
+}));
+acts.appendChild(btnEl("btn btn-danger btn-sm", '<i class="fas fa-trash"></i>', function () {
+if (!window.confirm("هل أنت متأكد من حذف حساب الطالب (" + stu.name + ") نهائياً؟")) return;
+deleteStudentEverywhere(stu);
+renderActiveTab();
+toast("تم حذف حساب الطالب.", "ok");
+}));
+td6.appendChild(acts);
+tr.appendChild(td6);
+tbody.appendChild(tr);
+});
+}
+searchInp.addEventListener("input", function () {
+studentSearchQuery = searchInp.value;
+renderTableRows();
+});
+renderTableRows();
+const enrCard = el("div", "dash-card accent");
+enrCard.innerHTML = '<h3><i class="fas fa-inbox"></i> صندوق طلبات الاشتراك في الدورة الإلكترونية 2027 (' + allEnrolls.length + ')</h3>' +
+'<p style="font-size:0.85rem;margin-bottom:12px;">كل طلب يرسله الطالب من صفحة <code>enroll.html</code> يُحفظ تلقائياً هنا لمتابعته وتفعيله كحساب طالب VIP بضغطة زر:</p>';
+if (!allEnrolls.length) {
+enrCard.appendChild(el("div", "checklist-item", "لا توجد طلبات اشتراك جديدة حتى الآن."));
+} else {
+const eList = el("div", "item-list");
+allEnrolls.forEach(function (req, idx) {
+const rCard = el("div", "item-row-card");
+const rHead = el("div", "item-row-head");
+const stBadgeCls = req.status === "approved" ? "badge-ok" : "badge-warn";
+const stLabel = req.status === "approved" ? "✅ تم التفعيل" : (req.status === "contacted" ? "📞 تم التواصل" : "🆕 طلب جديد");
+const left = el("div");
+left.appendChild(el("strong", "", (req.name || "طالب") + " — " + (req.gov || "") + " (" + (req.phone || "") + ")"));
+const sub = el("div", "", (req.pkg || "الدورة الإلكترونية 2027") + " • " + (req.createdAt || ""));
+sub.style.fontSize = "0.8rem";
+sub.style.color = "var(--a-mut)";
+left.appendChild(sub);
+rHead.appendChild(left);
+const rActs = el("div", "crm-row-acts");
+rActs.appendChild(el("span", stBadgeCls, stLabel));
+const waP = formatWaPhone(req.phone);
+if (waP) {
+const waBtn = document.createElement("a");
+waBtn.href = "https://wa.me/" + waP + "?text=" + encodeURIComponent("مرحباً " + (req.name || "") + "، تواصل معك مكتب الأستاذ مؤيد سليم الزيدي بخصوص طلب اشتراكك في: " + (req.pkg || "دورة 2027"));
+waBtn.target = "_blank";
+waBtn.rel = "noopener noreferrer";
+waBtn.className = "btn btn-success btn-sm";
+waBtn.innerHTML = '<i class="fab fa-whatsapp"></i> واتساب';
+rActs.appendChild(waBtn);
+}
+if (req.status !== "approved") {
+rActs.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-bolt"></i> تفعيل كطالب VIP (كلمة السر: 2027)', function () {
+const ah = authHelper();
+const normId = ah.normalizeIdentifier ? ah.normalizeIdentifier(req.phone || "") : String(req.phone || "").trim();
+const today = new Date().toISOString().slice(0, 10);
+const vipStu = {
+id: "AW-2027-" + Math.floor(1000 + Math.random() * 9000),
+name: req.name || "طالب دورة 2027",
+identifier: normId || ("stu_" + Date.now()),
+passHash: ah.hashStudentPass ? ah.hashStudentPass(normId, "2027") : "",
+gov: (req.gov || "بغداد").split("-")[0].trim() || "بغداد",
+track: req.pkg || "دفعة 2027 — الدورة الإلكترونية",
+vip: true,
+blocked: false,
+bonusXp: 250,
+xp: 250,
+streak: 1,
+notes: ["تم تفعيل اشتراكك الرسمي في دورة 2027!"],
+createdAt: today,
+lastStudyDate: today,
+platformData: { profile: { name: req.name || "", gov: "بغداد" }, completedChapters: {}, completedMinisterial: {}, examHistory: [], weakChapters: {}, backlogPlan: null, flashcards: {}, leagueScore: 0, leagueRuns: 0 }
+};
+persistStudentMutation(vipStu);
+allEnrolls[idx].status = "approved";
+persistEnrollRequestsList(allEnrolls);
+renderActiveTab();
+toast("تم تحويل الطلب إلى حساب طالب VIP مفعل بكلمة مرور (2027)!", "ok");
+}));
+}
+rActs.appendChild(btnEl("btn btn-danger btn-sm", '<i class="fas fa-trash"></i>', function () {
+allEnrolls.splice(idx, 1);
+persistEnrollRequestsList(allEnrolls);
+renderActiveTab();
+}));
+rHead.appendChild(rActs);
+rCard.appendChild(rHead);
+eList.appendChild(rCard);
+});
+enrCard.appendChild(eList);
+}
+container.appendChild(enrCard);
+}
 function renderNotificationsAndStudentsTab(container) {
 siteData.notifications = siteData.notifications || [];
 const nCard = el("div", "dash-card accent");
@@ -1526,78 +2490,20 @@ nList.appendChild(row);
 });
 nCard.appendChild(nList);
 container.appendChild(nCard);
-const stuCard = el("div", "dash-card");
-stuCard.innerHTML = '<h3><i class="fas fa-users"></i> إنشاء حساب طالب VIP وتوليد كود تفعيل فوري</h3>' +
-'<p style="color:var(--text-dim);font-size:0.86rem;margin-bottom:12px;">يمكنك إنشاء حساب جاهز لأي طالب مشترك في الدورة الإلكترونية 2027 ونسخ «كود التفعيل AWAEL1» لإرساله له عبر واتساب أو تليكرام ليفتح حسابه مباشرة.</p>';
-const newStu = { name: "", gov: "بغداد", identifier: "", pass: "2027", bonusXp: 250 };
-const sg = el("div", "dash-grid-4");
-sg.appendChild(makeField({ label: "اسم الطالب الثلاثي", value: "", onChange: function (v) { newStu.name = v; } }));
-sg.appendChild(makeField({ label: "المحافظة", value: newStu.gov, onChange: function (v) { newStu.gov = v; } }));
-sg.appendChild(makeField({ label: "رقم هاتف الطالب", value: "", ltr: true, onChange: function (v) { newStu.identifier = v; } }));
-sg.appendChild(makeField({ label: "نقاط XP الترحيبية", type: "number", value: "250", ltr: true, onChange: function (v) { newStu.bonusXp = parseInt(v, 10) || 100; } }));
-stuCard.appendChild(sg);
-const codeBox = el("div", "form-group");
-codeBox.hidden = true;
-const codeArea = document.createElement("textarea");
-codeArea.rows = 2;
-codeArea.readOnly = true;
-codeArea.className = "form-control ltr-input";
-codeBox.appendChild(el("label", "", "كود تفعيل حساب الطالب (انسخه وأرسله للطالب):"));
-codeBox.appendChild(codeArea);
-stuCard.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-id-card"></i> إنشاء الحساب وتوليد كود التفعيل', function () {
-if (!newStu.name.trim() || !newStu.identifier.trim()) { toast("أدخل اسم الطالب ورقم هاتفه.", "err"); return; }
-const accObj = {
-id: "AW-2027-" + Math.floor(1000 + Math.random() * 9000),
-name: newStu.name.trim(),
-identifier: newStu.identifier.trim().replace(/\s+/g, ""),
-passHash: "",
-gov: newStu.gov,
-track: "دفعة 2027 — مشترك رسمي معتمد",
-bonusXp: newStu.bonusXp,
-xp: newStu.bonusXp,
-streak: 1,
-notes: ["مرحباً بك في الدورة الإلكترونية 2027 مع الأستاذ مؤيد سليم الزيدي!"],
-createdAt: new Date().toISOString().slice(0, 10),
-lastStudyDate: new Date().toISOString().slice(0, 10),
-platformData: { profile: { name: newStu.name.trim(), gov: newStu.gov }, completedChapters: {}, completedMinisterial: {}, examHistory: [], weakChapters: {}, backlogPlan: null, flashcards: {}, leagueScore: 0, leagueRuns: 0 }
-};
-try {
-const rawList = JSON.parse(localStorage.getItem("awael_accounts_v1") || "[]");
-rawList.unshift(accObj);
-localStorage.setItem("awael_accounts_v1", JSON.stringify(rawList));
-} catch (_) {}
-const syncCode = "AWAEL1:" + btoa(unescape(encodeURIComponent(JSON.stringify(accObj))));
-codeArea.value = syncCode;
-codeBox.hidden = false;
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(syncCode).catch(function () {});
-}
-toast("تم إنشاء حساب الطالب ونسخ كود التفعيل!", "ok");
+const crmShortcut = el("div", "dash-card");
+const allCount = getMergedStudents().length;
+crmShortcut.innerHTML = '<h3><i class="fas fa-user-graduate"></i> إدارة جميع الطلاب المسجلين وطلبات دورة 2027 (' + allCount + ' طالب)</h3>' +
+'<p style="font-size:0.88rem;margin-bottom:12px;">تم تخصيص قسم متكامل لإدارة الطلاب المسجلين، متابعة امتحاناتهم وتقدمهم في الفصول التسعة، تفعيل حسابات VIP، وتصدير السجل لملف Excel:</p>';
+crmShortcut.appendChild(btnEl("btn btn-primary btn-sm", '<i class="fas fa-users"></i> فتح سجل الطلاب المسجلين والاشتراكات الكامل', function () {
+switchTab("students");
 }));
-stuCard.appendChild(codeBox);
-let localAccounts = [];
-try { localAccounts = JSON.parse(localStorage.getItem("awael_accounts_v1") || "[]"); } catch (_) {}
-const regTitle = el("h4", "", "الحسابات المسجلة على هذا الجهاز (" + localAccounts.length + ")");
-regTitle.style.margin = "18px 0 10px";
-stuCard.appendChild(regTitle);
-const sList = el("div", "item-list");
-localAccounts.forEach(function (ac, idx) {
-const r = el("div", "checklist-item");
-r.appendChild(el("span", "", (ac.id || "") + " — " + (ac.name || "") + " (" + (ac.gov || "") + " • " + (ac.xp || 50) + " XP)"));
-r.appendChild(btnEl("btn btn-danger btn-sm", '<i class="fas fa-trash"></i> حذف', function () {
-localAccounts.splice(idx, 1);
-try { localStorage.setItem("awael_accounts_v1", JSON.stringify(localAccounts)); } catch (_) {}
-renderActiveTab();
-}));
-sList.appendChild(r);
-});
-stuCard.appendChild(sList);
-container.appendChild(stuCard);
+container.appendChild(crmShortcut);
 }
 const TAB_META = {
-overview: { title: "نظرة عامة وجاهزية الدومين والاستضافة", sub: "ملخص حي لمحتوى الموقع ومؤشرات الربط والنشر", render: renderOverviewTab },
+overview: { title: "نظرة عامة وجاهزية الدومين والاستضافة", sub: "ملخص حي للطلاب المسجلين، محتوى الموقع، ومؤشرات الربط والنشر", render: renderOverviewTab },
+students: { title: "إدارة الطلاب المسجلين وطلبات دورة 2027", sub: "سجل كامل لجميع الطلاب، درجات الامتحانات، إنجاز الفصول، تفعيل VIP، والمزامنة السحابية", render: renderStudentsCrmTab },
 posts: { title: "إدارة المنشورات وشريط التبليغ", sub: "أنشئ التبليغات والمحاضرات والملازم المثبتة مع رفع الصور", render: renderPostsTab },
-notifications: { title: "إشعارات الجرس العاجلة وحسابات الطلاب", sub: "إرسال تنبيهات الامتحانات والمحاضرات للطلاب وإدارة حسابات المشتركين", render: renderNotificationsAndStudentsTab },
+notifications: { title: "إدارة إشعارات الجرس العاجلة", sub: "إرسال وتعديل تنبيهات الامتحانات والمحاضرات التي تظهر للطلاب أعلى الموقع", render: renderNotificationsAndStudentsTab },
 platform: { title: "إدارة المنصة التفاعلية، الامتحانات، وأينشتاين", sub: "إضافة وتعديل وحذف أسئلة الامتحانات، البطاقات، المتصدرين، وذاكرة أينشتاين", render: renderPlatformTab },
 chapters: { title: "إدارة الفصول التسعة وكورسات اليوتيوب", sub: "تحكم بجميع الفصول وأوزانها الوزارية وروابط كورسات @Mouid92", render: renderChaptersTab },
 bookstores: { title: "إدارة مراكز بيع الملازم والمكتبات", sub: "إضافة وتعديل وحذف وكلاء دار المشرق في كل محافظات العراق", render: renderBookstoresTab },
@@ -1616,7 +2522,9 @@ document.querySelectorAll("#dashSidebar .nav-tab-btn").forEach(function (b) {
 b.classList.toggle("active", b.dataset.tab === tabKey);
 });
 const sb = document.getElementById("dashSidebar");
+const sbBd = document.getElementById("dashSidebarBackdrop");
 if (sb) sb.classList.remove("open");
+if (sbBd) sbBd.hidden = true;
 renderActiveTab();
 }
 function renderActiveTab() {
@@ -1661,9 +2569,27 @@ btn.addEventListener("click", function () { switchTab(btn.dataset.tab); });
 });
 const toggleBtn = document.getElementById("dashSidebarToggleBtn");
 const sidebar = document.getElementById("dashSidebar");
+const sidebarBackdrop = document.getElementById("dashSidebarBackdrop");
 if (toggleBtn && sidebar) {
-toggleBtn.addEventListener("click", function () { sidebar.classList.toggle("open"); });
+toggleBtn.addEventListener("click", function () {
+const nextOpen = !sidebar.classList.contains("open");
+sidebar.classList.toggle("open", nextOpen);
+if (sidebarBackdrop) sidebarBackdrop.hidden = !nextOpen;
+});
 }
+if (sidebarBackdrop && sidebar) {
+sidebarBackdrop.addEventListener("click", function () {
+sidebar.classList.remove("open");
+sidebarBackdrop.hidden = true;
+});
+}
+window.addEventListener("storage", function (ev) {
+if (!ev || !ev.key) return;
+if (ev.key === "awael_accounts_v1" || ev.key === "awael_enroll_requests_v1" || ev.key === "awael_student_v1") {
+getMergedStudents();
+if (activeTab === "students" || activeTab === "overview") renderActiveTab();
+}
+});
 const ghStatusBtn = document.getElementById("dashGhStatusBtn");
 if (ghStatusBtn) ghStatusBtn.addEventListener("click", function () { switchTab("publish"); });
 const pubBtn = document.getElementById("dashPublishBtn");
@@ -1681,7 +2607,9 @@ window.location.reload();
 });
 }
 refreshTopStatus();
+getMergedStudents();
 renderActiveTab();
+syncFromCloudNow(true);
 }
 window.__RP_ADMIN_PANEL__ = { init: init, switchTab: switchTab };
 })();

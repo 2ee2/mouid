@@ -33,20 +33,35 @@ function initMobileMenu() {
 const btn = document.getElementById("mobileMenuBtn");
 const drawer = document.getElementById("mobileNavDrawer");
 if (!btn || !drawer) return;
+const syncBtnIcon = () => {
+const isOpen = !drawer.hidden;
+btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+btn.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+};
 const toggle = (force) => {
 const nextOpen = typeof force === "boolean" ? force : drawer.hidden;
 drawer.hidden = !nextOpen;
-btn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
-btn.innerHTML = nextOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+syncBtnIcon();
 };
 btn.addEventListener("click", (e) => {
 e.stopPropagation();
 toggle();
 });
-drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggle(false)));
-document.addEventListener("click", (e) => {
-if (!drawer.hidden && !drawer.contains(e.target) && e.target !== btn) toggle(false);
+drawer.addEventListener("click", (e) => {
+if (e.target.closest("a")) toggle(false);
 });
+document.addEventListener("click", (e) => {
+if (!drawer.hidden && !drawer.contains(e.target) && !btn.contains(e.target)) toggle(false);
+});
+document.addEventListener("keydown", (e) => {
+if (e.key === "Escape" && !drawer.hidden) toggle(false);
+});
+window.addEventListener("resize", () => {
+if (window.innerWidth > 1200 && !drawer.hidden) toggle(false);
+}, { passive: true });
+if ("MutationObserver" in window) {
+new MutationObserver(syncBtnIcon).observe(drawer, { attributes: true, attributeFilter: ["hidden"] });
+}
 }
 function initSmoothNavigation() {
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
